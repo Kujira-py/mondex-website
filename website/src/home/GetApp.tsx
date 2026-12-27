@@ -18,7 +18,7 @@ export function GetApp({
       <div className="mx-store-row">
         <AppStoreBadge className="mx-badge" locale={locale} placement={placement} />
         <span className="mx-qr">
-          <img src="/assets/app-store-qr.svg" alt={store.qrAlt} width={76} height={76} />
+          <img src="/assets/app-store-qr.svg" alt={store.qrAlt} width={84} height={84} />
           <span>{store.qr}</span>
         </span>
       </div>

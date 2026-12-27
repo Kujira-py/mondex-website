@@ -105,9 +105,10 @@ for (const path of paths) {
   const html = readFileSync(`out/${path ? path + '/' : ''}index.html`, 'utf8');
   const lang = path.startsWith('de/') ? 'de' : 'us';
   assert(
-    html.includes(`https://apps.apple.com/${lang}/app/id6808037045`),
-    `${path}: App Store link`,
+    html.includes(`https://apps.apple.com/${lang}/app/id6808037045?pt=128891405&amp;ct=web-`),
+    `${path}: App Store link with its campaign`,
   );
+  assert.match(html, /name="google-site-verification" content="TV9g/, `${path}: Search Console`);
   assert.match(html, /name="apple-itunes-app" content="app-id=6808037045"/, `${path}: app banner`);
   assert.doesNotMatch(
     html,

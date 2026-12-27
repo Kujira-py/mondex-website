@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://mondextcg.com'),
   robots: { index: true, follow: true },
   icons: { icon: '/assets/orbit.svg', apple: '/assets/mondex-logo-512.png' },
+  // Google Search Console: proves the site is ours. Keep it, or Google drops the property.
+  verification: { google: 'TV9gBCB3ENN3Vp4J4RM5SNEtfimw0rNx1f21DN4tWfI' },
   // Safari's Smart App Banner.
   other: { 'apple-itunes-app': `app-id=${APP_STORE_ID}` },
 };

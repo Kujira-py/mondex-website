@@ -11,7 +11,7 @@ English is the default, with a German language switch.
   iPhone and the MonDex screens in HTML (no screenshots), `copy.ts` holds every word.
 - Scroll-linked parts read `--p` from their `[data-scene]`; loops run only while on screen;
   with Reduce Motion the page is still and complete (`motionScript.ts` decides before paint).
-- `src/lib/app-store.ts` is the one place with the App Store link. Set `APP_STORE_PROVIDER` (App Store Connect → Analytics → Campaigns, the number after `pt=`) to see which button brought a download. Badges in `public/assets/badges/` are Apple's own artwork: never edit them. `public/assets/app-store-qr.svg` holds `https://apps.apple.com/app/id6808037045`.
+- `src/lib/app-store.ts` is the one place with the App Store link. Each link names its place on the site (`ct=web-…`), so App Store Connect → Analytics → Campaigns shows which button brought a download. Badges in `public/assets/badges/` are Apple's own artwork: never edit them. `public/assets/app-store-qr.svg` holds `https://apps.apple.com/app/id6808037045?pt=128891405&ct=web-qr&mt=8`.
 - Smoothness check: `npm run build:pages`, serve `out/`, then `npm run qa:scroll -- http://127.0.0.1:<port>/ 4`
 - Set logos (catalogue section): `node scripts/prepare-sets.mjs` fetches the chosen English and Japanese logos and the set counts from MonDex's API into `public/assets/sets/` and `src/home/sets.ts`
   (CPU throttled 4x, reports frames over 20 ms).
@@ -37,5 +37,5 @@ material until the owner supplies those facts.
 - **Structured data** (`src/lib/structured-data.ts`): Organization, WebSite, MobileApplication (free download and both Plus prices as shown on the page), FAQPage on the home page; WebPage + BreadcrumbList + FAQPage on guides. Only facts the page shows; no ratings until the App Store has real ones.
 - `lang="de"` is written into German pages by `scripts/prepare-pages.mjs` (the root layout renders `en`); old German URLs redirect to their German page.
 - Link previews: `public/og.jpg`, `public/og-de.jpg` (`node scripts/make-og.mjs` with a static server on `out/`).
-- After each deploy the workflow sends the sitemap's URLs to IndexNow (Bing, and the AI search tools built on it). Google reads the sitemap through Search Console.
+- After each deploy the workflow sends the sitemap's URLs to IndexNow (Bing, and the AI search tools built on it). Google reads the sitemap through Search Console (URL-prefix property, verified by the meta tag in `src/app/layout.tsx`).
 - No superlatives we cannot prove (German UWG) and no competitor names.
