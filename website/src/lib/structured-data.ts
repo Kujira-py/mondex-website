@@ -2,9 +2,9 @@
 // what it costs, and the questions the page answers. Every value here must be
 // visible on the page it is embedded in (Google's rule for structured data):
 // prices and answers come from the same copy the page shows. No ratings or
-// download counts until the App Store has real ones.
+// download counts: the page shows none.
 import { homeCopy } from '@/home/copy';
-import { APP_STORE_LIVE, appStoreUrl } from './launch';
+import { appStoreListing } from './app-store';
 
 export const SITE = 'https://mondextcg.com';
 const ORG = `${SITE}/#organization`;
@@ -42,9 +42,7 @@ const website = (locale: Locale): Json => ({
 export function appEntity(locale: Locale): Json {
   const de = locale === 'de';
   const currency = de ? 'EUR' : 'USD';
-  const availability = APP_STORE_LIVE
-    ? 'https://schema.org/InStock'
-    : 'https://schema.org/PreOrder';
+  const availability = 'https://schema.org/InStock';
   const plan = (name: string, price: string, duration: string): Json => ({
     '@type': 'Offer',
     name,
@@ -62,12 +60,14 @@ export function appEntity(locale: Locale): Json {
     '@type': 'MobileApplication',
     '@id': APP,
     name: 'MonDex',
-    alternateName: de ? 'MonDex – Pokémon-Karten-Scanner' : 'MonDex – Pokémon card scanner',
+    alternateName: de ? 'MonDex: TCG Karten Scanner' : 'MonDex: TCG Card Value Scanner',
     description: homeCopy[locale].meta.description,
-    operatingSystem: 'iOS',
-    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'iOS 15.1 or later',
+    applicationCategory: 'ReferenceApplication',
     inLanguage: ['en', 'de'],
-    url: APP_STORE_LIVE ? appStoreUrl(locale, 'schema') : `${SITE}${de ? '/de/' : '/'}`,
+    url: `${SITE}${de ? '/de/' : '/'}`,
+    downloadUrl: appStoreListing(locale),
+    sameAs: appStoreListing(locale),
     image: `${SITE}/${de ? 'og-de.jpg' : 'og.jpg'}`,
     publisher: { '@id': ORG },
     featureList: de
@@ -112,7 +112,7 @@ function faqPage(locale: Locale): Json {
     mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item[0],
-      acceptedAnswer: { '@type': 'Answer', text: APP_STORE_LIVE && item[2] ? item[2] : item[1] },
+      acceptedAnswer: { '@type': 'Answer', text: item[1] },
     })),
   };
 }

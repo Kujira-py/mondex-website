@@ -1,13 +1,17 @@
 // The guide pages and where each language lives. English pages keep their
 // first URLs; German pages have their own URLs with German words, so they can
 // be found for German searches (hreflang links each pair).
-export type GuideId = 'scanner' | 'value' | 'collection';
+export type GuideId = 'scanner' | 'value' | 'collection' | 'japanese';
 export type Locale = 'en' | 'de';
 
 export const GUIDE_PATHS: Record<GuideId, Record<Locale, string>> = {
   scanner: { en: '/pokemon-tcg-scanner/', de: '/de/pokemon-karten-scanner/' },
   value: { en: '/pokemon-card-value/', de: '/de/pokemon-karten-wert/' },
   collection: { en: '/pokemon-card-collection-tracker/', de: '/de/pokemon-karten-sammlung/' },
+  japanese: {
+    en: '/japanese-pokemon-card-scanner/',
+    de: '/de/japanische-pokemon-karten-scannen/',
+  },
 };
 
 /** Pages that exist in both languages, for the language switch and the sitemap. */

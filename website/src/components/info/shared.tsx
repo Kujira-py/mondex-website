@@ -15,7 +15,7 @@ export const operator = {
   responsible: 'Vigan Mustafa',
 };
 export const COPYRIGHT_YEAR = '2026';
-export const PRIVACY_LAST_UPDATED = '2026-09-30';
+export const PRIVACY_LAST_UPDATED = '2026-12-27';
 export const TERMS_LAST_UPDATED = '2026-09-30';
 
 export function Fill({ children }: { children: string }) {

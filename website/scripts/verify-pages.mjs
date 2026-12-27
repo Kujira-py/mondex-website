@@ -9,6 +9,8 @@ const paths = [
   'de/pokemon-karten-scanner',
   'de/pokemon-karten-wert',
   'de/pokemon-karten-sammlung',
+  'japanese-pokemon-card-scanner',
+  'de/japanische-pokemon-karten-scannen',
   'kontakt',
   'datenschutz',
   'impressum',
@@ -27,7 +29,10 @@ for (const path of paths) {
     assert(existsSync(file), `${path}: missing ${file}`);
   }
   // Old German URLs still lead somewhere (English pages only: German ones are /de/ already).
-  if (!path.startsWith('de/') && path !== 'pokemon-card-value')
+  if (
+    !path.startsWith('de/') &&
+    !['pokemon-card-value', 'japanese-pokemon-card-scanner'].includes(path)
+  )
     assert(existsSync(`out/de/${path ? path + '/' : ''}index.html`));
 }
 // Search: German pages say they are German before any script runs, every page
@@ -37,6 +42,7 @@ const pairs = [
   ['pokemon-tcg-scanner/', 'de/pokemon-karten-scanner/'],
   ['pokemon-card-value/', 'de/pokemon-karten-wert/'],
   ['pokemon-card-collection-tracker/', 'de/pokemon-karten-sammlung/'],
+  ['japanese-pokemon-card-scanner/', 'de/japanische-pokemon-karten-scannen/'],
 ];
 for (const [en, de] of pairs) {
   for (const [path, lang] of [
@@ -78,21 +84,39 @@ assert.match(sitemap, /xhtml:link/, 'sitemap: language alternates');
 assert(existsSync('out/.nojekyll'));
 assert.equal(readFileSync('out/CNAME', 'utf8').trim(), 'mondextcg.com');
 assert(existsSync('out/404.html'));
-// Invitation links: the page, and 404.html sending /i/<code> to it first thing.
+// Invitation links: the page, and 404.html sending /i/<code> to the account site first thing.
 const invite = readFileSync('out/i/index.html', 'utf8');
 assert.equal([...invite.matchAll(/<h1\b/g)].length, 1, 'i: one heading');
 assert.match(invite, /<meta name="robots" content="noindex, nofollow"/);
 const notFound = readFileSync('out/404.html', 'utf8');
-assert(notFound.indexOf("location.replace('/i/?'") > -1, '404.html: invitation redirect');
 assert(
-  notFound.indexOf("location.replace('/i/?'") < notFound.indexOf('<script src='),
+  notFound.indexOf("location.replace('https://app.mondextcg.com/i/'") > -1,
+  '404.html: invitation redirect',
+);
+assert(
+  notFound.indexOf("location.replace('https://app.mondextcg.com/i/'") <
+    notFound.indexOf('<script src='),
   '404.html: redirect before the app',
 );
 assert(existsSync('out/sitemap.xml'));
 assert(existsSync('out/robots.txt'));
-assert.match(readFileSync('out/index.html', 'utf8'), /class="mx-form[^"]*"/);
+// MonDex is on the App Store: every page leads there, and nothing says it is still to come.
+for (const path of paths) {
+  const html = readFileSync(`out/${path ? path + '/' : ''}index.html`, 'utf8');
+  const lang = path.startsWith('de/') ? 'de' : 'us';
+  assert(
+    html.includes(`https://apps.apple.com/${lang}/app/id6808037045`),
+    `${path}: App Store link`,
+  );
+  assert.match(html, /name="apple-itunes-app" content="app-id=6808037045"/, `${path}: app banner`);
+  assert.doesNotMatch(
+    html,
+    /waitlist|Warteliste|launch list|vormerken|coming to iPhone|kommt zuerst|PreOrder|in development/i,
+    `${path}: pre-launch wording`,
+  );
+}
 const german = readFileSync('out/de/index.html', 'utf8');
-assert.match(german, /<title>MonDex: Pokémon Karten Scanner, Wert &amp; Pokédex-App<\/title>/);
+assert.match(german, /<title>MonDex: Pokémon Karten Scanner &amp; Wert App fürs iPhone<\/title>/);
 assert.match(german, /Vervollständige/);
 for (const html of [readFileSync('out/index.html', 'utf8'), german]) {
   assert.match(html, /hreflang="de" href="https:\/\/mondextcg.com\/de\/"/i);
@@ -100,5 +124,5 @@ for (const html of [readFileSync('out/index.html', 'utf8'), german]) {
   assert.match(html, /property="og:image"/);
 }
 console.log(
-  'PASS: 11 pages (4 German), legacy German URLs, assets, internal links, hreflang pairs, JSON-LD, sitemap, waitlist form and invitation links.',
+  'PASS: 13 pages (5 German), legacy German URLs, assets, internal links, hreflang pairs, JSON-LD, sitemap, App Store links and invitation links.',
 );

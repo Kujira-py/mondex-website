@@ -3,52 +3,9 @@
 import { useLanguage } from './Language';
 import { Arrow, Brand } from './Primitives';
 import { siteContent } from '@/lib/site-content';
-import { GUIDE_PATHS } from '@/lib/guides';
-import { WaitlistForm } from './WaitlistForm';
-
-export function LaunchSection() {
-  const { locale } = useLanguage();
-  const c = siteContent[locale].launch;
-  return (
-    <section className="launch-section" id="vormerken" aria-labelledby="launch-title">
-      <div className="section-shell launch-inner">
-        <img src="/assets/orbit.svg" width="64" height="64" alt="" loading="lazy" />
-        <h2 id="launch-title">
-          {c.title}
-          <br />
-          <em>{c.accent}</em>
-        </h2>
-        <p className="launch-body">{c.body}</p>
-        <WaitlistForm />
-        <p className="launch-note">{c.note}</p>
-      </div>
-    </section>
-  );
-}
-
-export function FAQSection() {
-  const { locale } = useLanguage();
-  const c = siteContent[locale];
-  return (
-    <section className="faq-section section-shell" id="faq" aria-labelledby="faq-title">
-      <div className="faq-intro">
-        <h2 id="faq-title">{c.faqTitle}</h2>
-        <p>{c.faqIntro}</p>
-      </div>
-      <div className="faq-list">
-        {c.faq.map(([question, answer]) => (
-          <details key={question}>
-            <summary>
-              {question}
-              <span className="faq-symbol" aria-hidden="true" />
-            </summary>
-            <p>{answer}</p>
-          </details>
-        ))}
-      </div>
-    </section>
-  );
-}
+import { featureContent } from '@/lib/feature-content';
+import { GUIDE_PATHS, type GuideId } from '@/lib/guides';
+import { appStoreUrl } from '@/lib/app-store';
 
 export function SiteFooter({ home = false }: { home?: boolean }) {
   const { copy, locale } = useLanguage();
@@ -78,13 +35,9 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
         </nav>
         <nav aria-label={c.learn}>
           <h2>{c.learn}</h2>
-          {[
-            GUIDE_PATHS.scanner[locale],
-            GUIDE_PATHS.value[locale],
-            GUIDE_PATHS.collection[locale],
-          ].map((path, i) => (
-            <a key={path} href={path}>
-              {c.guides[i]}
+          {(Object.keys(GUIDE_PATHS) as GuideId[]).map((guide) => (
+            <a key={guide} href={GUIDE_PATHS[guide][locale]}>
+              {featureContent[guide][locale].label}
             </a>
           ))}
           <a href={`${root}#fragen`}>{c.faq}</a>
@@ -95,7 +48,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
           <a href="/datenschutz/">{c.privacy}</a>
           <a href="/nutzungsbedingungen/">{c.terms}</a>
           <a href="/impressum/">{c.legal}</a>
-          <a href={`${root}#holen`}>{c.waitlist}</a>
+          <a href={appStoreUrl(locale, 'footer')}>{c.download}</a>
         </nav>
       </div>
       <div className="footer-bottom">

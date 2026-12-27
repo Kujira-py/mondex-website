@@ -2,6 +2,7 @@
 import { useLanguage } from '../Language';
 import { InfoIntro, InfoSections } from './shared';
 import { Arrow } from '../Primitives';
+import { AppStoreBadge } from '../AppStoreBadge';
 import { featureContent } from '@/lib/feature-content';
 import { GUIDE_PATHS, type GuideId } from '@/lib/guides';
 
@@ -67,12 +68,9 @@ export function FeatureGuide({ id }: { id: GuideId }) {
         <p>{c.intro}</p>
       </InfoIntro>
       <div className="guide-actions">
-        <a className="button primary" href={`${home}#${c.anchor}`}>
+        <AppStoreBadge className="guide-badge" locale={locale} placement={`guide-${id}`} />
+        <a className="text-link" href={`${home}#${c.anchor}`}>
           {c.demo}
-          <Arrow />
-        </a>
-        <a className="text-link" href={`${home}#holen`}>
-          {locale === 'de' ? 'Zum Launch vormerken' : 'Join the launch list'}
           <Arrow />
         </a>
       </div>

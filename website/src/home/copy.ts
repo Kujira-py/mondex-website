@@ -1,12 +1,12 @@
 // Every word on the home page, English (US) and German. Facts follow the app
-// on main (6 Oct 2026); prices, counts and progress in the scenes are examples.
+// on main (27 Dec 2026); prices, counts and progress in the scenes are examples.
 // In `statement`, {card:x} and {orbit} are pictures between words.
 export const homeCopy = {
   en: {
     meta: {
-      title: 'MonDex: Pokémon Card Scanner, Value & Pokédex App',
+      title: 'MonDex: Pokémon TCG Card Scanner & Value App for iPhone',
       description:
-        'Scan Pokémon cards and see what they’re worth instantly: TCGplayer, eBay and Cardmarket prices, English and Japanese cards, and a Pokédex that fills as you collect.',
+        'TCG scanner for iPhone (iOS): scan Pokémon cards, see TCGplayer, eBay and Cardmarket prices and fill your Pokédex. English and Japanese cards. Free to download.',
     },
     skip: 'Skip to content',
     nav: {
@@ -15,8 +15,7 @@ export const homeCopy = {
       prices: 'Prices',
       plus: 'Plus',
       faq: 'FAQ',
-      cta: 'Get MonDex',
-      ctaLive: 'Download',
+      cta: 'Download',
     },
     hero: {
       badge: 'Pokémon card scanner for iPhone',
@@ -212,8 +211,11 @@ export const homeCopy = {
       items: [
         [
           'Which phones does MonDex run on?',
-          'MonDex is coming to iPhone first. Android follows soon.',
-          'MonDex is on the App Store for iPhone. Android follows soon.',
+          'MonDex is on the App Store for iPhone with iOS 15.1 or later. Android follows soon.',
+        ],
+        [
+          'Is MonDex a scanner for every TCG?',
+          'No. MonDex is a TCG scanner made for Pokémon cards, English and Japanese. Other trading card games are not supported.',
         ],
         [
           'Which cards does it know?',
@@ -225,7 +227,7 @@ export const homeCopy = {
         ],
         [
           'Where do the prices come from?',
-          'TCGplayer market prices, Cardmarket in euros for English cards, and eBay sales, updated daily and shown in your currency.',
+          'TCGplayer market prices, updated daily, plus recent eBay sales and, for English cards, Cardmarket prices in euros. Shown in your currency.',
         ],
         [
           'Can I scan without a connection?',
@@ -243,24 +245,13 @@ export const homeCopy = {
     },
     final: {
       title: ['Your next discovery.', 'Starts here.'],
-      body: 'Be the first to know when MonDex is on the App Store.',
-      bodyLive: 'Free to download, with a free week of MonDex Plus.',
+      body: 'Free to download, with a free week of MonDex Plus.',
     },
-    waitlist: {
-      email: 'Email address',
-      action: 'Notify me',
-      sending: 'Joining…',
-      proof: '{n}+ collectors are waiting.',
-      success: 'You’re on the list.',
-      successBody: 'We’ll email you once, when MonDex is ready.',
-      emailError: 'Please enter a valid email address.',
-      rateError: 'Too many attempts. Please try again in a few minutes.',
-      serverError: 'That didn’t work. Please try again.',
-      consent: 'One email when MonDex launches. Withdraw anytime.',
-      privacy: 'Privacy',
-      platforms: 'iPhone first · Android soon',
+    store: {
+      note: 'Free · iPhone with iOS 15.1 or later',
+      qr: 'Scan with your iPhone',
+      qrAlt: 'QR code: MonDex on the App Store',
     },
-    store: { badge: 'Download on the App Store', note: 'Free · iPhone' },
     footer: {
       tagline: 'Your Pokémon collection. Complete.',
       contact: 'Contact',
@@ -269,14 +260,14 @@ export const homeCopy = {
       imprint: 'Legal notice',
       note: 'Screens show MonDex on iPhone. Prices and progress on this page are examples.',
       legal:
-        'Pokémon and Pokémon card names and images are trademarks of their respective owners. MonDex is an independent app and is not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company.',
+        'Pokémon and Pokémon card names and images are trademarks of their respective owners. MonDex is an independent app and is not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Apple, the Apple logo and iPhone are trademarks of Apple Inc. App Store is a service mark of Apple Inc.',
     },
   },
   de: {
     meta: {
-      title: 'MonDex: Pokémon Karten Scanner, Wert & Pokédex-App',
+      title: 'MonDex: Pokémon Karten Scanner & Wert App fürs iPhone',
       description:
-        'Pokémon-Karten scannen und den Wert sofort sehen: Cardmarket-Preise in Euro, TCGplayer und eBay, deutsche Kartennamen, japanische Karten und ein Pokédex zum Abhaken.',
+        'TCG-Scanner fürs iPhone (iOS): Pokémon-Karten scannen, Wert in Euro sehen, Pokédex füllen. Mit Cardmarket, TCGplayer und eBay. Kostenlos laden.',
     },
     skip: 'Zum Inhalt',
     nav: {
@@ -285,8 +276,7 @@ export const homeCopy = {
       prices: 'Preise',
       plus: 'Plus',
       faq: 'Fragen',
-      cta: 'MonDex holen',
-      ctaLive: 'Laden',
+      cta: 'Laden',
     },
     hero: {
       badge: 'Pokémon-Karten-Scanner fürs iPhone',
@@ -482,8 +472,11 @@ export const homeCopy = {
       items: [
         [
           'Auf welchen Handys läuft MonDex?',
-          'MonDex kommt zuerst aufs iPhone. Android folgt bald.',
-          'MonDex gibt es im App Store fürs iPhone. Android folgt bald.',
+          'MonDex gibt es im App Store fürs iPhone ab iOS 15.1. Android folgt bald.',
+        ],
+        [
+          'Ist MonDex ein Scanner für alle Sammelkarten?',
+          'Nein. MonDex ist ein TCG-Scanner für Pokémon-Karten, englische und japanische. Andere Sammelkartenspiele werden nicht unterstützt.',
         ],
         [
           'Welche Karten kennt MonDex?',
@@ -495,7 +488,7 @@ export const homeCopy = {
         ],
         [
           'Woher kommen die Preise?',
-          'Cardmarket in Euro für englische Karten, TCGplayer-Marktpreise und eBay-Verkäufe, täglich aktualisiert und in deiner Währung.',
+          'TCGplayer-Marktpreise, täglich aktualisiert, dazu die letzten eBay-Verkäufe und für englische Karten Cardmarket-Preise in Euro. Angezeigt in deiner Währung.',
         ],
         [
           'Kann ich ohne Verbindung scannen?',
@@ -513,24 +506,13 @@ export const homeCopy = {
     },
     final: {
       title: ['Deine nächste Entdeckung.', 'Beginnt hier.'],
-      body: 'Erfahre als Erstes, wenn MonDex im App Store ist.',
-      bodyLive: 'Kostenlos laden, mit einer Gratis-Woche MonDex Plus.',
+      body: 'Kostenlos laden, mit einer Gratis-Woche MonDex Plus.',
     },
-    waitlist: {
-      email: 'E-Mail-Adresse',
-      action: 'Vormerken',
-      sending: 'Wird eingetragen…',
-      proof: 'Schon {n}+ Sammler warten.',
-      success: 'Du stehst auf der Liste.',
-      successBody: 'Wir schreiben dir einmal, sobald MonDex bereit ist.',
-      emailError: 'Bitte gib eine gültige E-Mail-Adresse ein.',
-      rateError: 'Zu viele Versuche. Bitte versuche es in ein paar Minuten erneut.',
-      serverError: 'Das hat nicht geklappt. Bitte versuche es erneut.',
-      consent: 'Eine E-Mail zum Start von MonDex. Jederzeit widerrufbar.',
-      privacy: 'Datenschutz',
-      platforms: 'Zuerst iPhone · Android bald',
+    store: {
+      note: 'Kostenlos · iPhone ab iOS 15.1',
+      qr: 'Mit dem iPhone scannen',
+      qrAlt: 'QR-Code: MonDex im App Store',
     },
-    store: { badge: 'Laden im App Store', note: 'Kostenlos · iPhone' },
     footer: {
       tagline: 'Deine Pokémon-Sammlung. Komplett.',
       contact: 'Kontakt',
@@ -539,7 +521,7 @@ export const homeCopy = {
       imprint: 'Impressum',
       note: 'Die Bildschirme zeigen MonDex auf dem iPhone. Preise und Fortschritte auf dieser Seite sind Beispiele.',
       legal:
-        'Pokémon sowie Namen und Bilder von Pokémon-Karten sind Marken ihrer jeweiligen Inhaber. MonDex ist eine unabhängige App und steht in keiner Verbindung zu Nintendo, Creatures, GAME FREAK oder The Pokémon Company.',
+        'Pokémon sowie Namen und Bilder von Pokémon-Karten sind Marken ihrer jeweiligen Inhaber. MonDex ist eine unabhängige App und steht in keiner Verbindung zu Nintendo, Creatures, GAME FREAK oder The Pokémon Company. Apple, das Apple-Logo und iPhone sind Marken von Apple Inc. App Store ist eine Dienstleistungsmarke von Apple Inc.',
     },
   },
 };

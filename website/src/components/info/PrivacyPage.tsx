@@ -48,7 +48,7 @@ const copy: Record<Locale, PrivacyCopy> = {
     framework: <>This policy follows the EU General Data Protection Regulation (GDPR).</>,
     summaryTitle: 'The short version',
     summary:
-      'The website’s demos work without an account or camera access. Your language choice is stored in a preference cookie. App accounts, collections, MonDex Plus and the launch waitlist are described separately below.',
+      'The website’s demos work without an account or camera access. Your language choice is stored in a preference cookie. App accounts, collections and MonDex Plus are described separately below.',
     toc: 'On this page',
     sections: [
       {
@@ -69,7 +69,7 @@ const copy: Record<Locale, PrivacyCopy> = {
       },
       {
         id: 'website',
-        title: 'The website and the waitlist',
+        title: 'The website',
         body: (
           <>
             <h3>Hosting</h3>
@@ -79,37 +79,6 @@ const copy: Record<Locale, PrivacyCopy> = {
               and the requested URL. See the{' '}
               <Out href={GITHUB_PRIVACY}>GitHub General Privacy Statement</Out> for more
               information.
-            </p>
-            <h3>The launch waitlist</h3>
-            <p>
-              When you submit the waitlist form on this website, your browser sends the following
-              directly to the MonDex server (see{' '}
-              <a className="info-link" href="#providers">
-                section 11
-              </a>
-              ):
-            </p>
-            <ul>
-              <li>your email address</li>
-              <li>your first name and your platform (iPhone or Android), if you give them</li>
-              <li>
-                where on the site you signed up, or the campaign name if you arrived through a
-                campaign link
-              </li>
-              <li>your selected website language, so the launch email can be in your language</li>
-            </ul>
-            <p>
-              Joining the waitlist doesn’t create a MonDex account. We use these details for one
-              thing: telling you when MonDex launches. We keep them until six months after MonDex
-              launches. You can remove yourself at any time by emailing{' '}
-              <Mail subject="Remove me from the waitlist" />.
-            </p>
-            <h3>Keeping bots out</h3>
-            <p>
-              The form contains a hidden field that people don’t see but bots tend to fill in. To
-              limit repeated requests, our server briefly holds your IP address in memory. This
-              rate-limit entry is not written to the waitlist database. Infrastructure request logs
-              are separate; see the retention section.
             </p>
             <h3>Language preference and website resources</h3>
             <p>
@@ -371,10 +340,7 @@ const copy: Record<Locale, PrivacyCopy> = {
             </p>
             <Rows
               items={[
-                [
-                  'Render',
-                  <>App server and database, including the waitlist. Region: Oregon, USA.</>,
-                ],
+                ['Render', 'App server and database. Region: Oregon, USA.'],
                 [
                   'Titan Email',
                   'Sending sign-up codes, password-reset codes and collection exports, and receiving the emails you send us.',
@@ -465,10 +431,7 @@ const copy: Record<Locale, PrivacyCopy> = {
               <li>a code when you reset your password</li>
               <li>your collection export, when you ask for one</li>
             </ul>
-            <p>
-              There are no marketing emails. The one exception: if you joined the waitlist, you’ll
-              get a single email when MonDex launches.
-            </p>
+            <p>There are no marketing emails.</p>
           </>
         ),
       },
@@ -502,16 +465,6 @@ const copy: Record<Locale, PrivacyCopy> = {
               [
                 'Push tokens',
                 'Until you sign out on that phone, Apple or Google report the token as invalid, or you delete your account.',
-              ],
-              [
-                'Waitlist',
-                <>
-                  See{' '}
-                  <a className="info-link" href="#website">
-                    section 2
-                  </a>
-                  .
-                </>,
               ],
               ['Server logs', '7 days.'],
             ]}
@@ -603,7 +556,7 @@ const copy: Record<Locale, PrivacyCopy> = {
     framework: <>Diese Erklärung richtet sich nach der EU-Datenschutz-Grundverordnung (DSGVO).</>,
     summaryTitle: 'Kurz gesagt',
     summary:
-      'Die Website-Demos funktionieren ohne Konto und ohne Kamerazugriff. Deine Sprachwahl wird in einem Einstellungs-Cookie gespeichert. App-Konten, Sammlungen, MonDex Plus und die Launch-Warteliste werden unten getrennt beschrieben.',
+      'Die Website-Demos funktionieren ohne Konto und ohne Kamerazugriff. Deine Sprachwahl wird in einem Einstellungs-Cookie gespeichert. App-Konten, Sammlungen und MonDex Plus werden unten getrennt beschrieben.',
     toc: 'Auf dieser Seite',
     sections: [
       {
@@ -626,7 +579,7 @@ const copy: Record<Locale, PrivacyCopy> = {
       },
       {
         id: 'website',
-        title: 'Website und Warteliste',
+        title: 'Die Website',
         body: (
           <>
             <h3>Hosting</h3>
@@ -635,43 +588,6 @@ const copy: Record<Locale, PrivacyCopy> = {
               verarbeitet GitHub technische Anfragedaten wie deine IP-Adresse, Browserinformationen
               und die aufgerufene URL. Weitere Informationen findest du in der{' '}
               <Out href={GITHUB_PRIVACY}>Datenschutzerklärung von GitHub</Out>.
-            </p>
-            <h3>Die Launch-Warteliste</h3>
-            <p>
-              Wenn du das Wartelistenformular auf dieser Website absendest, sendet dein Browser
-              Folgendes direkt an den MonDex-Server (siehe{' '}
-              <a className="info-link" href="#providers">
-                Abschnitt 11
-              </a>
-              ):
-            </p>
-            <ul>
-              <li>deine E-Mail-Adresse</li>
-              <li>
-                deinen Vornamen und deine Plattform (iPhone oder Android), falls du sie angibst
-              </li>
-              <li>
-                an welcher Stelle der Website du dich eingetragen hast, oder den Kampagnennamen,
-                wenn du über einen Kampagnenlink gekommen bist
-              </li>
-              <li>
-                die ausgewählte Website-Sprache, damit die Launch-E-Mail in deiner Sprache kommt
-              </li>
-            </ul>
-            <p>
-              Mit dem Eintrag in die Warteliste wird kein MonDex-Konto angelegt. Wir nutzen diese
-              Angaben für genau eine Sache: dir Bescheid zu geben, wenn MonDex startet. Wir bewahren
-              sie bis sechs Monate nach dem Launch von MonDex auf. Du kannst dich jederzeit
-              austragen lassen, indem du an <Mail subject="Bitte von der Warteliste entfernen" />{' '}
-              schreibst.
-            </p>
-            <h3>Schutz vor Bots</h3>
-            <p>
-              Das Formular enthält ein verstecktes Feld, das Menschen nicht sehen, Bots aber gern
-              ausfüllen. Um wiederholte Anfragen zu begrenzen, hält unser Server deine IP-Adresse
-              kurz im Arbeitsspeicher. Dieser Eintrag zur Anfragebegrenzung wird nicht in die
-              Wartelisten-Datenbank geschrieben. Technische Infrastruktur-Logs sind davon getrennt;
-              siehe Speicherfristen.
             </p>
             <h3>Sprachwahl und Website-Ressourcen</h3>
             <p>
@@ -940,12 +856,7 @@ const copy: Record<Locale, PrivacyCopy> = {
             </p>
             <Rows
               items={[
-                [
-                  'Render',
-                  <>
-                    App-Server und Datenbank, einschließlich der Warteliste. Region: Oregon, USA.
-                  </>,
-                ],
+                ['Render', 'App-Server und Datenbank. Region: Oregon, USA.'],
                 [
                   'Titan Email',
                   'Versand von Registrierungscodes, Codes zum Zurücksetzen des Passworts und Sammlungsexporten sowie Empfang der E-Mails, die du uns schickst.',
@@ -1040,10 +951,7 @@ const copy: Record<Locale, PrivacyCopy> = {
               <li>ein Code, wenn du dein Passwort zurücksetzt</li>
               <li>dein Sammlungsexport, wenn du ihn anforderst</li>
             </ul>
-            <p>
-              Es gibt keine Marketing-E-Mails. Die einzige Ausnahme: Wenn du dich in die Warteliste
-              eingetragen hast, bekommst du eine einzige E-Mail, wenn MonDex startet.
-            </p>
+            <p>Es gibt keine Marketing-E-Mails.</p>
           </>
         ),
       },
@@ -1074,16 +982,6 @@ const copy: Record<Locale, PrivacyCopy> = {
               [
                 'Push-Tokens',
                 'Bis du dich auf diesem Handy abmeldest, Apple bzw. Google das Token als ungültig melden oder du dein Konto löschst.',
-              ],
-              [
-                'Warteliste',
-                <>
-                  Siehe{' '}
-                  <a className="info-link" href="#website">
-                    Abschnitt 2
-                  </a>
-                  .
-                </>,
               ],
               ['Server-Logs', '7 Tage.'],
             ]}

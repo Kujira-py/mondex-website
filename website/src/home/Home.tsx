@@ -6,7 +6,7 @@
 import { useEffect, useRef } from 'react';
 import { Brand } from '@/components/Primitives';
 import { LanguageSwitch, useLanguage } from '@/components/Language';
-import { APP_STORE_LIVE, appStoreUrl } from '@/lib/launch';
+import { appStoreUrl } from '@/lib/app-store';
 import { homeCopy } from './copy';
 import { featureContent } from '@/lib/feature-content';
 import { GUIDE_PATHS, type GuideId } from '@/lib/guides';
@@ -35,7 +35,6 @@ export default function Home() {
   useEffect(() => {
     document.title = c.meta.title;
   }, [c.meta.title]);
-  const cta = APP_STORE_LIVE ? appStoreUrl(locale, 'header') : '#holen';
   return (
     <div className="mx" ref={page} data-tone="light">
       <a className="mx-skip" href="#inhalt">
@@ -54,8 +53,8 @@ export default function Home() {
             <a href="#fragen">{c.nav.faq}</a>
           </nav>
           <LanguageSwitch />
-          <a className="nav-cta" href={cta} data-magnet>
-            <span>{APP_STORE_LIVE ? c.nav.ctaLive : c.nav.cta}</span>
+          <a className="nav-cta" href={appStoreUrl(locale, 'header')} data-magnet>
+            <span>{c.nav.cta}</span>
           </a>
         </div>
       </header>
@@ -78,7 +77,7 @@ export default function Home() {
             />
             <p className="lead hero-lead">{c.hero.body}</p>
             <div className="hero-cta">
-              <GetApp c={c.waitlist} store={c.store} locale={locale} placement="hero" proof />
+              <GetApp store={c.store} locale={locale} placement="hero" />
             </div>
           </div>
           <HeroStage c={c} />
@@ -148,17 +147,17 @@ export default function Home() {
           <div className="sec-head">
             <Heading parts={[c.faq.title]} className="hd-small" />
           </div>
-          <Faq items={c.faq.items} live={APP_STORE_LIVE} />
+          <Faq items={c.faq.items} />
         </section>
 
         <section className="fin is-night" id="holen" data-tone="night">
           <FinalOrbit>
             <Heading parts={c.final.title} />
             <p className="lead" data-reveal>
-              {APP_STORE_LIVE ? c.final.bodyLive : c.final.body}
+              {c.final.body}
             </p>
             <div className="fin-cta" data-reveal>
-              <GetApp c={c.waitlist} store={c.store} locale={locale} placement="final" dark />
+              <GetApp store={c.store} locale={locale} placement="final" dark />
             </div>
           </FinalOrbit>
         </section>
@@ -168,7 +167,7 @@ export default function Home() {
         <div className="ft-top">
           <p>{c.footer.tagline}</p>
           <nav aria-label={locale === 'de' ? 'Ratgeber' : 'Guides'}>
-            {(['scanner', 'value', 'collection'] as GuideId[]).map((guide) => (
+            {(Object.keys(GUIDE_PATHS) as GuideId[]).map((guide) => (
               <a key={guide} href={GUIDE_PATHS[guide][locale]}>
                 {featureContent[guide][locale].label}
               </a>

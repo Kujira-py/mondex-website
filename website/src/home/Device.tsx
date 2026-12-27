@@ -150,6 +150,7 @@ export function HomeScreen({ t }: { t: HomeText }) {
             alt=""
             width={300}
             height={419}
+            fetchPriority="low"
             decoding="async"
           />
           <img
@@ -157,6 +158,7 @@ export function HomeScreen({ t }: { t: HomeText }) {
             alt=""
             width={300}
             height={419}
+            fetchPriority="low"
             decoding="async"
           />
           <img
@@ -164,6 +166,7 @@ export function HomeScreen({ t }: { t: HomeText }) {
             alt=""
             width={300}
             height={419}
+            fetchPriority="low"
             decoding="async"
           />
         </div>

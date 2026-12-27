@@ -229,17 +229,13 @@ const en = {
       'Today’s holdings at historical prices. This chart does not reconstruct past ownership.',
     change: 'since Oct 2025',
     coming: 'Coming soon',
-    launch: 'MonDex is taking shape.',
-    launchBody:
-      'Explore the collection experience while we get ready. Download and beta access are not available here yet.',
-    launchAction: 'Try the collection demo',
   },
   footer: {
     home: 'MonDex – back to the top',
     top: 'Back to top',
     tagline: 'Your Pokémon collection. With MonDex.',
     legal:
-      'Pokémon and Pokémon card artwork belong to their respective rights holders. MonDex is an independent project.',
+      'Pokémon and Pokémon card artwork belong to their respective rights holders. MonDex is an independent project. Apple, the Apple logo and iPhone are trademarks of Apple Inc. App Store is a service mark of Apple Inc.',
   },
 };
 export type Messages = typeof en;
@@ -410,17 +406,13 @@ const de: Messages = {
       'Heutiger Bestand zu historischen Preisen. Dieser Verlauf rekonstruiert keinen früheren Besitz.',
     change: 'seit Okt. 2025',
     coming: 'Bald verfügbar',
-    launch: 'MonDex nimmt Form an.',
-    launchBody:
-      'Entdecke schon jetzt, wie sich Sammeln mit MonDex anfühlt. Download und Beta-Zugang sind hier noch nicht verfügbar.',
-    launchAction: 'Sammlungsdemo ausprobieren',
   },
   footer: {
     home: 'MonDex – zurück zum Anfang',
     top: 'Zurück nach oben',
     tagline: 'Deine Pokémon-Sammlung. Mit MonDex.',
     legal:
-      'Pokémon und Pokémon-Kartenmotive gehören ihren jeweiligen Rechteinhabern. MonDex ist ein unabhängiges Projekt.',
+      'Pokémon und Pokémon-Kartenmotive gehören ihren jeweiligen Rechteinhabern. MonDex ist ein unabhängiges Projekt. Apple, das Apple-Logo und iPhone sind Marken von Apple Inc. App Store ist eine Dienstleistungsmarke von Apple Inc.',
   },
 };
 export const messages: Record<Locale, Messages> = { en, de };

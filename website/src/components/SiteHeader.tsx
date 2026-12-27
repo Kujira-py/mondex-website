@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Arrow, Brand } from './Primitives';
 import { LanguageSwitch, useLanguage } from './Language';
-import { APP_STORE_LIVE, appStoreUrl } from '@/lib/launch';
+import { appStoreUrl } from '@/lib/app-store';
 
 const SECTIONS = {
   en: [
@@ -22,14 +22,8 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
   const { copy, locale } = useLanguage();
   // The home page exists in both languages; its sections share their ids.
   const homeHref = home ? '' : locale === 'de' ? '/de/' : '/';
-  const cta = APP_STORE_LIVE ? appStoreUrl(locale, 'info-header') : `${homeHref}#holen`;
-  const ctaLabel = APP_STORE_LIVE
-    ? locale === 'de'
-      ? 'Laden'
-      : 'Download'
-    : locale === 'de'
-      ? 'MonDex holen'
-      : 'Get MonDex';
+  const cta = appStoreUrl(locale, 'info-header');
+  const ctaLabel = locale === 'de' ? 'Laden' : 'Download';
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -65,7 +59,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
               {label}
             </a>
           ))}
-          <a className="mobile-waitlist-link" href={cta} onClick={() => setOpen(false)}>
+          <a className="mobile-download-link" href={cta} onClick={() => setOpen(false)}>
             {ctaLabel}
           </a>
           <a className="mobile-contact-link" href="/kontakt/" onClick={() => setOpen(false)}>

@@ -100,6 +100,9 @@ export function Holo({
           width={w}
           height={Math.round(w * 1.395)}
           loading={lazy ? 'lazy' : 'eager'}
+          // The hero's cards are the largest thing on a phone's first screen: they
+          // load at normal priority, the ones further down after everything else.
+          fetchPriority={lazy ? 'low' : 'auto'}
           decoding="async"
         />
         <span className="holo-foil" />
@@ -811,7 +814,7 @@ export function Plans({ c }: { c: HomeCopy['plus'] }) {
 }
 
 // ——— FAQ ———
-export function Faq({ items, live }: { items: readonly (readonly string[])[]; live: boolean }) {
+export function Faq({ items }: { items: readonly (readonly string[])[] }) {
   const [open, setOpen] = useState<number | null>(0);
   const id = useId();
   return (
@@ -831,7 +834,7 @@ export function Faq({ items, live }: { items: readonly (readonly string[])[]; li
           </h3>
           <div className="fq-body" id={`${id}-${i}`} role="region">
             <div>
-              <p>{(live && item[2]) || item[1]}</p>
+              <p>{item[1]}</p>
             </div>
           </div>
         </div>

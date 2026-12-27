@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import './base.css';
 import { LanguageProvider } from '@/components/Language';
-import { APP_STORE_ID, APP_STORE_LIVE } from '@/lib/launch';
+import { APP_STORE_ID } from '@/lib/app-store';
 export const metadata: Metadata = {
   metadataBase: new URL('https://mondextcg.com'),
   robots: { index: true, follow: true },
-  icons: { icon: '/assets/orbit.svg', apple: '/assets/orbit.svg' },
-  // Safari's Smart App Banner, once MonDex is on the App Store.
-  other: APP_STORE_LIVE ? { 'apple-itunes-app': `app-id=${APP_STORE_ID}` } : undefined,
+  icons: { icon: '/assets/orbit.svg', apple: '/assets/mondex-logo-512.png' },
+  // Safari's Smart App Banner.
+  other: { 'apple-itunes-app': `app-id=${APP_STORE_ID}` },
 };
 export const viewport: Viewport = { themeColor: '#f7f6fa' };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

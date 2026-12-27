@@ -23,14 +23,14 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
   scanner: {
     en: {
       meta: {
-        title: 'Pokémon Card Scanner App: Scan Cards & See Value | MonDex',
+        title: 'Pokémon Card Scanner App for iPhone (iOS) | MonDex',
         description:
-          'Scan Pokémon cards with your iPhone. MonDex recognises English and Japanese cards in about 0.3 seconds, even offline, with TCGplayer, eBay and Cardmarket prices.',
+          'TCG scanner for iPhone: MonDex recognises English and Japanese Pokémon cards in about 0.3 seconds, even offline, with TCGplayer, eBay and Cardmarket prices.',
       },
       label: 'Pokémon card scanner',
       title: 'Pokémon card scanner: hold up a card, see what it is and what it’s worth.',
       intro:
-        'MonDex is a Pokémon card scanner app for iPhone, with Android to follow. Hold a card in front of the camera and MonDex recognises it in about 0.3 seconds, English or Japanese. It finds the right set and printing, shows today’s prices and adds the Pokémon to your Pokédex.',
+        'MonDex is a TCG scanner app for Pokémon cards, on the App Store for iPhone (iOS). Hold a card in front of the camera and MonDex recognises it in about 0.3 seconds, English or Japanese. It finds the right set and printing, shows today’s prices and adds the Pokémon to your Pokédex.',
       demo: 'See the scanner',
       anchor: 'scanner',
       sections: [
@@ -63,7 +63,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
         {
           title: 'What is my Pokémon card worth?',
           paragraphs: [
-            'Every scanned card shows its market value: the TCGplayer market price, the last eBay sale of a raw copy and of a PSA 10, and the Cardmarket price trend in euros. Prices are updated daily and shown in your currency: US dollars, euros, pounds, Canadian or Australian dollars, or yen.',
+            'Every scanned card shows its market value: the TCGplayer market price, the last eBay sale and the last PSA 10 sale, and for English cards the Cardmarket price trend in euros. TCGplayer prices are updated daily; eBay and Cardmarket prices are refreshed every few days when you open a card. Everything is shown in your currency: US dollars, euros, pounds, Canadian or Australian dollars, or yen.',
             'Set a price alert on any card and MonDex sends a notification when it rises above or falls below your target. If you would rather not see prices at all, one switch hides them everywhere.',
           ],
         },
@@ -107,20 +107,27 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
           'Does the scanner grade my card’s condition?',
           'No. You set a copy’s condition yourself. For graded cards you can record the grading company, grade and certificate number.',
         ],
-        ['Which phones does it run on?', 'MonDex is coming to iPhone first. Android follows soon.'],
+        [
+          'Which phones does it run on?',
+          'MonDex is on the App Store for iPhone with iOS 15.1 or later. Android follows soon.',
+        ],
+        [
+          'Does the TCG scanner work with other card games?',
+          'No. MonDex is made for Pokémon cards. Other trading card games are not supported.',
+        ],
       ],
     },
     de: {
       meta: {
-        title: 'Pokémon Karten Scanner App: Wert sofort sehen | MonDex',
+        title: 'Pokémon Karten Scanner App fürs iPhone (iOS) | MonDex',
         description:
-          'Pokémon-Karten mit dem iPhone scannen: MonDex erkennt englische und japanische Karten in rund 0,3 Sekunden, auch offline, mit Cardmarket-, TCGplayer- und eBay-Preisen.',
+          'TCG-Scanner fürs iPhone: MonDex erkennt Pokémon-Karten in rund 0,3 Sekunden, auch offline, und zeigt ihren Wert bei Cardmarket, TCGplayer und eBay.',
       },
       label: 'Pokémon-Karten-Scanner',
       title:
         'Pokémon-Karten scannen: Karte vors Handy halten, sehen, was sie ist und was sie wert ist.',
       intro:
-        'MonDex ist eine Scanner-App für Pokémon-Karten, zuerst fürs iPhone, Android folgt. Halte eine Karte vor die Kamera und MonDex erkennt sie in rund 0,3 Sekunden, ob englisch oder japanisch. Die App findet Set und Druckvariante, zeigt den aktuellen Wert und trägt das Pokémon in deinen Pokédex ein.',
+        'MonDex ist ein TCG-Scanner für Pokémon-Karten, im App Store fürs iPhone (iOS). Halte eine Karte vor die Kamera und MonDex erkennt sie in rund 0,3 Sekunden, ob englisch oder japanisch. Die App findet Set und Druckvariante, zeigt den aktuellen Wert und trägt das Pokémon in deinen Pokédex ein.',
       demo: 'Den Scanner ansehen',
       anchor: 'scanner',
       sections: [
@@ -153,7 +160,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
         {
           title: 'Was ist meine Pokémon-Karte wert?',
           paragraphs: [
-            'Zu jeder gescannten Karte siehst du ihren Wert: den Cardmarket-Preistrend in Euro, den TCGplayer-Marktpreis und den letzten eBay-Verkauf, ungegradet und als PSA 10. Die Preise werden täglich aktualisiert und in deiner Währung angezeigt, etwa Euro, Dollar, Pfund oder Yen.',
+            'Zu jeder gescannten Karte siehst du ihren Wert: den TCGplayer-Marktpreis, den letzten eBay-Verkauf und den letzten Verkauf als PSA 10, bei englischen Karten auch den Cardmarket-Preistrend in Euro. TCGplayer-Preise werden täglich aktualisiert, eBay und Cardmarket alle paar Tage, wenn du eine Karte öffnest. Alles erscheint in deiner Währung, etwa Euro, Dollar, Pfund oder Yen.',
             'Mit einem Preisalarm meldet sich MonDex, sobald eine Karte über oder unter deinen Zielpreis fällt. Wer lieber gar keine Preise sehen will, blendet sie mit einem Schalter überall aus.',
           ],
         },
@@ -198,6 +205,14 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
           'Ja. Lade das Offline-Paket, solange du online bist; Scans ohne Verbindung werden später abgeglichen.',
         ],
         [
+          'Auf welchen Handys läuft der Scanner?',
+          'MonDex gibt es im App Store fürs iPhone ab iOS 15.1. Android folgt bald.',
+        ],
+        [
+          'Kann ich auch andere Sammelkarten scannen?',
+          'Nein. MonDex ist für Pokémon-Karten gemacht. Andere Sammelkartenspiele werden nicht unterstützt.',
+        ],
+        [
           'Bewertet der Scanner den Zustand meiner Karte?',
           'Nein. Den Zustand legst du selbst fest. Für gegradete Karten kannst du Grading-Firma, Note und Zertifikatsnummer eintragen.',
         ],
@@ -240,7 +255,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
         {
           title: 'Graded cards and PSA 10',
           paragraphs: [
-            'A graded card is sealed in a case with a grade from a grading company such as PSA, CGC or Beckett. A PSA 10, the top grade, can sell for several times the price of an ungraded copy. That is why MonDex shows the last eBay sale of a PSA 10 next to the last sale of a raw copy.',
+            'A graded card is sealed in a case with a grade from a grading company such as PSA, CGC or Beckett. A PSA 10, the top grade, can sell for several times the price of an ungraded copy. That is why MonDex shows the last eBay sale of a PSA 10 separately.',
           ],
         },
         {
@@ -259,7 +274,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
         {
           title: 'Check your cards with MonDex',
           paragraphs: [
-            'Scan a card and MonDex shows its TCGplayer market price, its last eBay sales raw and as PSA 10, and its Cardmarket trend in euros. Add it to your collection and the app keeps your total up to date every day. A price alert tells you when a card reaches your target.',
+            'Scan a card and MonDex shows its TCGplayer market price, its last eBay sale, its last PSA 10 sale and, for English cards, its Cardmarket trend in euros. Add it to your collection and the app keeps your total up to date every day. A price alert tells you when a card reaches your target.',
           ],
         },
       ],
@@ -276,7 +291,10 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
           'Are non-English Pokémon cards worth less?',
           'Often, yes: English and Japanese cards have the largest markets. There are exceptions, especially among rare older cards.',
         ],
-        ['How often does MonDex update prices?', 'Every day.'],
+        [
+          'How often does MonDex update prices?',
+          'TCGplayer market prices every day. eBay and Cardmarket prices are refreshed every few days, when you open the card.',
+        ],
         [
           'Does MonDex adjust the price for condition?',
           'No. MonDex shows near mint market prices. For played copies the real value is usually lower.',
@@ -318,7 +336,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
         {
           title: 'Gegradete Karten und PSA 10',
           paragraphs: [
-            'Eine gegradete Karte steckt versiegelt in einem Case mit einer Note von einer Grading-Firma wie PSA, CGC oder Beckett. Eine PSA 10, die Bestnote, kann ein Vielfaches einer ungegradeten Karte kosten. Deshalb zeigt MonDex den letzten eBay-Verkauf als PSA 10 neben dem letzten Verkauf einer ungegradeten Karte.',
+            'Eine gegradete Karte steckt versiegelt in einem Case mit einer Note von einer Grading-Firma wie PSA, CGC oder Beckett. Eine PSA 10, die Bestnote, kann ein Vielfaches einer ungegradeten Karte kosten. Deshalb zeigt MonDex den letzten eBay-Verkauf als PSA 10 gesondert.',
           ],
         },
         {
@@ -337,7 +355,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
         {
           title: 'Den Wert deiner Karten mit MonDex prüfen',
           paragraphs: [
-            'Scanne eine Karte und MonDex zeigt den Cardmarket-Trendpreis in Euro, den TCGplayer-Marktpreis und die letzten eBay-Verkäufe, ungegradet und als PSA 10. Füge sie deiner Sammlung hinzu und die App hält den Gesamtwert täglich aktuell. Ein Preisalarm meldet sich, sobald eine Karte deinen Zielpreis erreicht.',
+            'Scanne eine Karte und MonDex zeigt den TCGplayer-Marktpreis, den letzten eBay-Verkauf, den letzten Verkauf als PSA 10 und bei englischen Karten den Cardmarket-Trendpreis in Euro. Füge sie deiner Sammlung hinzu und die App hält den Gesamtwert täglich aktuell. Ein Preisalarm meldet sich, sobald eine Karte deinen Zielpreis erreicht.',
           ],
         },
       ],
@@ -358,7 +376,10 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
           'Lohnt sich Grading?',
           'Bei wertvollen Karten in sehr gutem Zustand oft, weil gegradete Exemplare höher gehandelt werden. Bei günstigen Karten übersteigen die Grading-Kosten meist den Mehrwert.',
         ],
-        ['Wie oft aktualisiert MonDex die Preise?', 'Täglich.'],
+        [
+          'Wie oft aktualisiert MonDex die Preise?',
+          'TCGplayer-Marktpreise täglich. eBay- und Cardmarket-Preise alle paar Tage, wenn du die Karte öffnest.',
+        ],
       ],
     },
   },
@@ -372,7 +393,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
       label: 'Pokémon card collection tracker',
       title: 'A Pokémon card collection tracker that shows what you own and what’s missing.',
       intro:
-        'MonDex keeps your whole Pokémon card collection in one place: every copy with its printing, condition and language, your progress through each set, and a Pokédex of all 1,025 Pokémon that fills as you collect. It is coming to iPhone first, with Android to follow.',
+        'MonDex keeps your whole Pokémon card collection in one place: every copy with its printing, condition and language, your progress through each set, and a Pokédex of all 1,025 Pokémon that fills as you collect. It is on the App Store for iPhone.',
       demo: 'See the Pokédex',
       anchor: 'pokedex',
       sections: [
@@ -445,7 +466,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
       label: 'Pokémon-Karten-Sammlung',
       title: 'Deine Pokémon-Karten-Sammlung: sehen, was du hast und was noch fehlt.',
       intro:
-        'MonDex hält deine ganze Pokémon-Karten-Sammlung an einem Ort: jedes Exemplar mit Druckvariante, Zustand und Sprache, deinen Fortschritt in jedem Set und einen Pokédex mit allen 1.025 Pokémon, der sich beim Sammeln füllt. Die App kommt zuerst aufs iPhone, Android folgt.',
+        'MonDex hält deine ganze Pokémon-Karten-Sammlung an einem Ort: jedes Exemplar mit Druckvariante, Zustand und Sprache, deinen Fortschritt in jedem Set und einen Pokédex mit allen 1.025 Pokémon, der sich beim Sammeln füllt. Die App gibt es im App Store fürs iPhone.',
       demo: 'Den Pokédex ansehen',
       anchor: 'pokedex',
       sections: [
@@ -506,6 +527,156 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
         [
           'Kann ich den Wert meiner Sammlung ausblenden?',
           'Ja. Ein Schalter blendet jeden Preis und Wert in der App aus.',
+        ],
+      ],
+    },
+  },
+  japanese: {
+    en: {
+      meta: {
+        title: 'Japanese Pokémon Card Scanner: Set & Value | MonDex',
+        description:
+          'Scan Japanese Pokémon cards with your iPhone and see the English name, the Japanese set, the number and today’s price. 440+ Japanese sets, also offline.',
+      },
+      label: 'Japanese Pokémon card scanner',
+      title: 'Japanese Pokémon card scanner: know the card without reading Japanese.',
+      intro:
+        'Hold a Japanese Pokémon card in front of your iPhone and MonDex tells you which one it is: its English name, the Japanese set it comes from, its number and what it is worth. Japanese cards are a catalogue of their own in MonDex, with their own sets and prices.',
+      demo: 'See the scanner',
+      anchor: 'scanner',
+      sections: [
+        {
+          title: 'How to scan a Japanese Pokémon card',
+          paragraphs: [
+            'You don’t have to tell MonDex that a card is Japanese. English and Japanese cards go through the same scanner, one after another.',
+          ],
+          steps: [
+            'Open the scanner and choose Auto.',
+            'Hold the card in front of the camera, with the whole card in view.',
+            'MonDex shows the name in English, the Japanese set, the number and the price.',
+            'Add it to your collection. It is saved as a Japanese copy.',
+          ],
+        },
+        {
+          title: 'Same artwork, different card',
+          paragraphs: [
+            'Many Japanese cards share their artwork with an English card, sometimes even the number. They are still different cards, with different sets and prices. When the artwork alone cannot decide, MonDex reads the printed text on the card. If it is still not certain, it shows both and you choose.',
+          ],
+        },
+        {
+          title: 'How to read a Japanese card yourself',
+          paragraphs: [
+            'Look at the bottom of the card. On recent cards you find a short set code, such as SV2a for the Japanese 151 set, next to the collector number, such as 201/165. A number higher than the total means a secret rare.',
+            'The letters after the number are the rarity: C, U and R for common, uncommon and rare, RR for double rare, AR for art rare, SR for super rare, SAR for special art rare and UR for ultra rare.',
+          ],
+        },
+        {
+          title: 'What is a Japanese Pokémon card worth?',
+          paragraphs: [
+            'Japanese cards have a market of their own, so the English price is the wrong guide in both directions. MonDex shows the TCGplayer market price of the Japanese card and its last eBay sales, in your currency. Cardmarket prices are shown for English cards only.',
+          ],
+        },
+        {
+          title: 'Collect Japanese sets',
+          paragraphs: [
+            'MonDex knows more than 440 Japanese sets and shows how far you are in each one. A Japanese card also counts for your Pokédex: a Japanese Pikachu fills Pikachu’s place just like an English one.',
+          ],
+        },
+      ],
+      faq: [
+        [
+          'Can I scan Japanese and English cards together?',
+          'Yes. Scan them in one go. MonDex sorts each card into its own language.',
+        ],
+        [
+          'Does it work offline?',
+          'Yes. The offline pack holds English and Japanese cards. Scans made without a connection sync later.',
+        ],
+        [
+          'Does MonDex show the Japanese name?',
+          'Yes, where it is known: the card opens with its English name and the printed Japanese name below it.',
+        ],
+        [
+          'Can it scan Korean or Chinese cards?',
+          'MonDex has no Korean or Chinese catalogue. If the artwork matches an English or Japanese card, it recognises that card, and you can set your copy’s language.',
+        ],
+        [
+          'Is it free?',
+          'MonDex is free to download. Scanning is included in a free Welcome Week of MonDex Plus; after that it is part of MonDex Plus, $3.99 a month or $29.99 a year.',
+        ],
+      ],
+    },
+    de: {
+      meta: {
+        title: 'Japanische Pokémon Karten scannen: Set & Wert | MonDex',
+        description:
+          'Japanische Pokémon-Karten mit dem iPhone scannen und Name, japanisches Set, Nummer und Wert sehen. Über 440 japanische Sets, auch offline.',
+      },
+      label: 'Japanische Pokémon-Karten',
+      title: 'Japanische Pokémon-Karten scannen, ohne Japanisch zu lesen.',
+      intro:
+        'Halte eine japanische Pokémon-Karte vor dein iPhone und MonDex sagt dir, welche es ist: Name, japanisches Set, Nummer und Wert. Japanische Karten sind in MonDex ein eigener Katalog, mit eigenen Sets und eigenen Preisen.',
+      demo: 'Den Scanner ansehen',
+      anchor: 'scanner',
+      sections: [
+        {
+          title: 'So scannst du eine japanische Pokémon-Karte',
+          paragraphs: [
+            'Du musst MonDex nicht sagen, dass eine Karte japanisch ist. Englische, deutsche und japanische Karten gehen durch denselben Scanner, eine nach der anderen.',
+          ],
+          steps: [
+            'Öffne den Scanner und wähle Auto.',
+            'Halte die ganze Karte vor die Kamera.',
+            'MonDex zeigt Name, japanisches Set, Nummer und Preis.',
+            'Füge sie deiner Sammlung hinzu. Gespeichert wird sie als japanisches Exemplar.',
+          ],
+        },
+        {
+          title: 'Gleiche Illustration, andere Karte',
+          paragraphs: [
+            'Viele japanische Karten teilen sich die Illustration mit einer englischen Karte, manchmal sogar die Nummer. Trotzdem sind es verschiedene Karten mit eigenem Set und eigenem Preis. Reicht die Illustration nicht aus, liest MonDex den gedruckten Text. Ist es dann noch nicht sicher, zeigt es beide und du wählst.',
+          ],
+        },
+        {
+          title: 'Eine japanische Karte selbst bestimmen',
+          paragraphs: [
+            'Schau unten auf die Karte. Bei neueren Karten steht dort ein kurzer Set-Code, etwa SV2a für das japanische 151-Set, neben der Kartennummer, etwa 201/165. Ist die Nummer höher als die Gesamtzahl, ist es eine Secret Rare.',
+            'Die Buchstaben hinter der Nummer sind die Seltenheit: C, U und R für Common, Uncommon und Rare, RR für Double Rare, AR für Art Rare, SR für Super Rare, SAR für Special Art Rare und UR für Ultra Rare.',
+          ],
+        },
+        {
+          title: 'Was sind japanische Pokémon-Karten wert?',
+          paragraphs: [
+            'Japanische Karten haben einen eigenen Markt. Der Preis der englischen Karte hilft dir deshalb nicht weiter. MonDex zeigt den TCGplayer-Marktpreis der japanischen Karte und die letzten eBay-Verkäufe, in Euro oder deiner Währung. Cardmarket-Preise gibt es in MonDex nur für englische Karten.',
+          ],
+        },
+        {
+          title: 'Japanische Sets sammeln',
+          paragraphs: [
+            'MonDex kennt über 440 japanische Sets und zeigt dir bei jedem, wie weit du bist. Auch dein Pokédex wächst mit: Ein japanisches Pikachu füllt den Platz von Pikachu genauso wie ein deutsches oder englisches.',
+          ],
+        },
+      ],
+      faq: [
+        [
+          'Kann ich japanische und deutsche Karten zusammen scannen?',
+          'Ja. Scanne sie einfach nacheinander. MonDex ordnet jede japanische Karte ihrem japanischen Set zu.',
+        ],
+        [
+          'Funktioniert das offline?',
+          'Ja. Das Offline-Paket enthält englische und japanische Karten. Scans ohne Verbindung werden später abgeglichen.',
+        ],
+        [
+          'Zeigt MonDex den japanischen Namen?',
+          'Ja, wo er bekannt ist: Er steht auf der Kartenseite unter dem Namen.',
+        ],
+        [
+          'Erkennt der Scanner koreanische oder chinesische Karten?',
+          'Einen koreanischen oder chinesischen Katalog hat MonDex nicht. Passt die Illustration zu einer englischen oder japanischen Karte, erkennt MonDex diese, und du stellst die Sprache deines Exemplars ein.',
+        ],
+        [
+          'Ist das kostenlos?',
+          'MonDex lädst du kostenlos. Scannen ist in einer kostenlosen Willkommenswoche von MonDex Plus enthalten, danach gehört es zu MonDex Plus: 3,99 € im Monat oder 29,99 € im Jahr.',
         ],
       ],
     },
