@@ -19,8 +19,8 @@ import {
 const GITHUB_PRIVACY =
   'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
 const APPLE_PRIVACY = 'https://www.apple.com/legal/privacy/';
-const GOOGLE_PRIVACY = 'https://policies.google.com/privacy';
 const REVENUECAT_PRIVACY = 'https://www.revenuecat.com/privacy';
+const ACCOUNT_SITE = 'https://app.mondextcg.com/';
 
 type PrivacyCopy = {
   label: string;
@@ -48,7 +48,7 @@ const copy: Record<Locale, PrivacyCopy> = {
     framework: <>This policy follows the EU General Data Protection Regulation (GDPR).</>,
     summaryTitle: 'The short version',
     summary:
-      'The website’s demos work without an account or camera access. Your language choice is stored in a preference cookie. App accounts, collections and MonDex Plus are described separately below.',
+      'The website works without an account and only remembers your language. For the app, we store your account, your collection and how scanning and MonDex Plus are used on our server. We don’t keep the pictures you scan. There is no advertising, and we don’t sell your data.',
     toc: 'On this page',
     sections: [
       {
@@ -57,12 +57,54 @@ const copy: Record<Locale, PrivacyCopy> = {
         body: (
           <>
             <p>
-              MonDex is run by <Fill>{operator.name}</Fill>, <Fill>{operator.address}</Fill>. We’re
-              responsible for the personal data described on this page.
+              <Fill>{operator.name}</Fill>, <Fill>{operator.address}</Fill>, is responsible for the
+              personal data described on this page. It covers the MonDex app, mondextcg.com and
+              app.mondextcg.com.
+            </p>
+            <p>
+              We are based in Kosovo, outside the EU and Switzerland. The European Commission has
+              not decided that data protection in Kosovo is equivalent to the EU’s. We follow the
+              GDPR all the same.
             </p>
             <p>
               You can reach us about anything in this policy at <Mail subject="Privacy" />. Our full
               details are in the <Local to="/impressum">Legal Notice</Local>.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: 'legal-basis',
+        title: 'Why we may use your data',
+        body: (
+          <>
+            <ul>
+              <li>
+                <strong>To provide MonDex to you</strong> (Art. 6(1)(b) GDPR): account, collection,
+                scanning, price alerts, the Welcome Week, MonDex Plus, invitations and support.
+              </li>
+              <li>
+                <strong>Because we have a legitimate interest</strong> in a safe app that keeps
+                improving (Art. 6(1)(f) GDPR): error reports, usage statistics, protection against
+                misuse and running this website.
+              </li>
+              <li>
+                <strong>With your consent</strong> (Art. 6(1)(a) GDPR): news from MonDex by
+                notification, and the email when MonDex comes to Android. You can withdraw your
+                consent at any time. What we did before that stays lawful.
+              </li>
+            </ul>
+            <p>
+              For an account we need an email address or Sign in with Apple or Google. Everything
+              else you enter is optional. We don’t make automated decisions that have legal effects
+              for you.
+            </p>
+            <h3>You can object</h3>
+            <p>
+              <strong>
+                Where we use data because of a legitimate interest, you can object at any time, for
+                reasons that arise from your situation. Email us at <Mail subject="Data request" />.
+              </strong>
             </p>
           </>
         ),
@@ -74,20 +116,47 @@ const copy: Record<Locale, PrivacyCopy> = {
           <>
             <h3>Hosting</h3>
             <p>
-              mondextcg.com is a static website hosted on GitHub Pages. To deliver the website,
-              GitHub processes technical request data such as your IP address, browser information
-              and the requested URL. See the{' '}
-              <Out href={GITHUB_PRIVACY}>GitHub General Privacy Statement</Out> for more
+              mondextcg.com is hosted on GitHub Pages. To deliver it, GitHub processes technical
+              request data such as your IP address, browser information and the requested address.
+              See the <Out href={GITHUB_PRIVACY}>GitHub General Privacy Statement</Out> for more
               information.
             </p>
-            <h3>Language preference and website resources</h3>
+            <h3>Language</h3>
             <p>
               When you choose English or German, this website saves the cookie “mondex-language” for
-              up to one year. It contains only your language choice and is not used for tracking.
-              You can remove it through your browser settings; English is the default. Fonts, card
-              images and application scripts are served with the website. Our website code adds no
-              advertising or analytics tools. The card and portfolio demos use sample data and do
-              not access your camera or create an account.
+              up to one year. It contains only your language and is not used for tracking. You can
+              delete it in your browser settings.
+            </p>
+            <p>
+              Fonts, pictures and scripts come from our own website. We use no advertising or
+              analytics services here.
+            </p>
+            <h3>Links to the App Store</h3>
+            <p>
+              Our links to the App Store carry a label: which button you tapped and, if the link
+              that brought you to us names where it was posted (for example “?from=tiktok”), that
+              too. We store nothing on your device for this. Apple only shows us totals, such as the
+              number of downloads, not who you are.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: 'android',
+        title: 'Email when MonDex comes to Android',
+        body: (
+          <>
+            <p>
+              On an Android phone you can leave your email address on this website so that we can
+              tell you when MonDex is available for Android. This is optional. In our database at
+              Render we store your email address, the language of the page, “Android” as the
+              platform, the time, and where the form was: the place on the website and, if the link
+              that brought you to us names it, where that link was posted. We use your address only
+              for this one message, and it doesn’t create an account.
+            </p>
+            <p>
+              The basis is your consent. To withdraw it, email us at <Mail subject="Android" /> and
+              we’ll delete your address.
             </p>
           </>
         ),
@@ -105,14 +174,15 @@ const copy: Record<Locale, PrivacyCopy> = {
             </p>
             <h3>Sign in with Apple or Google</h3>
             <p>
-              We receive your account identifier from Apple or Google and your verified email
-              address. We never see your Apple or Google password. If you use Apple’s “Hide My
+              We receive your account identifier, your verified email address and, if you share it,
+              your name. We never see your Apple or Google password. If you use Apple’s “Hide My
               Email”, we only see the relay address Apple creates for you.
             </p>
-            <h3>Your profile (optional)</h3>
+            <h3>Your profile</h3>
             <p>
-              If you like, you can add a display name, a short bio (up to 280 characters), a profile
-              photo, your display currency and your default card condition.
+              If you like, you can add a display name, a short bio (up to 280 characters) and a
+              profile photo. We also store your display currency, your default card condition and
+              when you last used MonDex.
             </p>
           </>
         ),
@@ -123,20 +193,45 @@ const copy: Record<Locale, PrivacyCopy> = {
         body: (
           <>
             <p>
-              Your collection is stored on our server, so it’s there on any device you sign in on.
-              It includes the cards you own and the details you enter:
+              Your collection is stored on our server, so it’s there on any phone you sign in on. It
+              includes the cards you own and the details you enter:
             </p>
             <ul>
-              <li>quantity, condition and language</li>
+              <li>quantity, condition, language and when you added a card</li>
               <li>grading company, grade and certificate number</li>
-              <li>purchase price and date</li>
+              <li>
+                purchase price and date, sales with price and costs, and what you paid for packs
+              </li>
               <li>notes</li>
-              <li>your physical binders and boxes, including which card sits in which slot</li>
+              <li>where a card is kept, if a file you import names it</li>
             </ul>
+            <p>We use purchase prices and sales only to show you your gains and losses.</p>
+            <h3>Importing from another app</h3>
             <p>
-              Purchase prices are used for one thing only: showing your gains and losses. Your cards
-              first, their price second.
+              When you import a file, our server reads it to find your cards. We don’t store the
+              file itself. The cards you add from it become part of your collection.
             </p>
+          </>
+        ),
+      },
+      {
+        id: 'on-device',
+        title: 'What is saved with your account, and what stays on your phone',
+        body: (
+          <>
+            <p>
+              So that a new phone finds everything again, we also store with your account: your
+              lists, favourites and achievements, the layout of your Home screen, your scan
+              automations, the “Hide market values” setting and what you told us you collect when
+              you set up MonDex.
+            </p>
+            <p>Some things stay only on your phone, for example:</p>
+            <ul>
+              <li>scans you haven’t saved yet</li>
+              <li>cover photos of your lists</li>
+              <li>scanner settings, filters and sorting</li>
+              <li>the data behind the widgets</li>
+            </ul>
           </>
         ),
       },
@@ -148,20 +243,57 @@ const copy: Record<Locale, PrivacyCopy> = {
             <h3>Camera and photo library</h3>
             <p>
               The app uses your camera only while you scan. It uses your photo library only when you
-              choose a picture yourself, such as a card image or your profile photo.
+              choose a picture yourself, such as a card photo, a list cover or your profile photo.
             </p>
             <h3>Recognising a card</h3>
             <p>
-              For online recognition, the app sends the photo to our server to compare it with the
-              card catalogue. Supported offline camera scans use a previously downloaded recognition
-              pack on your device. Scan photos aren’t saved on our server. We don’t use your photos
-              to identify you, and we don’t use them to train AI models.
+              MonDex recognises camera scans on your phone first, using a recognition pack it
+              downloaded earlier. If the result is uncertain or the card has special printings, the
+              app may send a crop of the card and recognition data to our server. Pictures you pick
+              from your library are sent to our server to be recognised.
             </p>
-            <h3>Grade</h3>
             <p>
-              The Grade feature estimates a card’s condition from photos of its front and back. That
-              analysis happens entirely on your phone, and nothing is uploaded. It’s an estimate,
-              not a professional grade.
+              We don’t store these pictures. We don’t use them to identify you, and we don’t use
+              them to train AI models.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: 'statistics',
+        title: 'Usage statistics and error reports',
+        body: (
+          <>
+            <p>To see whether MonDex works well, we store with your account:</p>
+            <ul>
+              <li>
+                the result of each scan: card, time, duration, how certain it was and which card you
+                saved. We delete it after 180 days.
+              </li>
+              <li>
+                steps on the MonDex Plus page, such as opening it, picking a plan and buying. We
+                delete them after 400 days.
+              </li>
+              <li>
+                details of imports: which app the file came from, how many cards we found and why
+                others were missing, and the column names of files we don’t know. We delete them
+                after 400 days.
+              </li>
+            </ul>
+            <p>
+              We use no outside analytics services for this and don’t share these statistics for
+              advertising.
+            </p>
+            <h3>Error reports</h3>
+            <p>
+              If something goes wrong in the app, it sends us an error report: the error message,
+              the place in the code, your platform and app version and, if you’re signed in, your
+              account ID. Email addresses and sign-in tokens are removed first.
+            </p>
+            <h3>Protection against misuse</h3>
+            <p>
+              Our server briefly counts how many requests come from one IP address, so that nobody
+              can overload it. These counts are kept in memory only.
             </p>
           </>
         ),
@@ -173,12 +305,10 @@ const copy: Record<Locale, PrivacyCopy> = {
           <>
             <h3>Buying Plus</h3>
             <p>
-              MonDex Plus is sold through the Apple App Store and Google Play. Apple or Google take
-              the payment and handle billing as independent providers, under their own privacy
-              policies (<Out href={APPLE_PRIVACY}>Apple</Out>,{' '}
-              <Out href={GOOGLE_PRIVACY}>Google</Out>). We never see your payment details. From the
-              store, we learn what you bought and its status: the product, the store, when it
-              started, when it renews or ends, and whether it was cancelled or refunded.
+              MonDex Plus is sold through the Apple App Store. Apple takes the payment and handles
+              billing under its own <Out href={APPLE_PRIVACY}>privacy policy</Out>. We never see
+              your payment details. We learn what you bought and its status: the product, the store,
+              when it started, when it renews or ends, and whether it was cancelled or refunded.
             </p>
             <p>
               The conditions for Plus are in our{' '}
@@ -187,15 +317,15 @@ const copy: Record<Locale, PrivacyCopy> = {
             <h3>RevenueCat</h3>
             <p>
               To check purchases and keep your Plus status up to date, we use RevenueCat
-              (RevenueCat, Inc., USA). The app signs in to RevenueCat with an anonymous app user ID:
-              your MonDex account ID, not your name or email address. For that ID, RevenueCat
-              receives the store’s purchase receipts and transaction data (the Apple receipt or the
-              Google Play purchase token) and when you last used the app. With each request it also
-              receives technical data: your device type, operating system and its version, app
-              version, locale, currency, store country and IP address. RevenueCat tells our server
-              when a subscription starts, renews, ends or is refunded. It processes this data on our
-              behalf and not for advertising. Transfers to RevenueCat in the USA are based on the EU
-              Standard Contractual Clauses. See{' '}
+              (RevenueCat, Inc., USA). When you’re signed in, the app signs in to RevenueCat with
+              the ID of your MonDex account, not with your name or email address, even if you don’t
+              buy anything. For that ID, RevenueCat receives Apple’s receipts and transaction data
+              and when you last used the app. With each request it also receives technical data:
+              your device type, operating system and its version, app version, locale, currency,
+              store country and IP address. RevenueCat tells our server when a subscription starts,
+              renews, ends or is refunded. It processes this data on our behalf and not for
+              advertising. Transfers to RevenueCat in the USA are based on the EU Standard
+              Contractual Clauses. See{' '}
               <Out href={REVENUECAT_PRIVACY}>RevenueCat’s privacy policy</Out>.
             </p>
             <h3>Welcome Week</h3>
@@ -203,15 +333,13 @@ const copy: Record<Locale, PrivacyCopy> = {
               Your Welcome Week starts with your first recognised scan. We store with your account
               when it started and when it ends.
             </p>
-            <h3>One per device: Apple DeviceCheck</h3>
+            <h3>One per iPhone: Apple DeviceCheck</h3>
             <p>
-              So that each iPhone gets only one Welcome Week and one invitation reward, the app uses
-              Apple’s DeviceCheck. Apple keeps two bits per device for us: “Welcome Week used” and
-              “invitation reward received”. The app creates a short-lived token on your phone, and
-              our server sends it to Apple to read or set these two bits. Apple doesn’t tell us
-              which device it is. The bits contain no personal data and identify no one. They stay
-              with the device, even if you reinstall MonDex or delete your account. On Android,
-              there is currently no equivalent check per device.
+              So that each iPhone gets only one Welcome Week, the app uses Apple’s DeviceCheck. The
+              app creates a short-lived token, and our server uses it to ask Apple whether a Welcome
+              Week has already started on this iPhone, and to note it there. Apple doesn’t tell us
+              which device it is. The note stays with Apple for the device, even if you reinstall
+              MonDex or delete your account.
             </p>
           </>
         ),
@@ -222,38 +350,35 @@ const copy: Record<Locale, PrivacyCopy> = {
         body: (
           <>
             <p>
-              When you invite a friend, you share your personal invitation link from your phone, for
-              example through the share sheet. MonDex doesn’t email your friends and doesn’t read
-              your contacts.
+              You find your invitation link on <Out href={ACCOUNT_SITE}>app.mondextcg.com</Out>, and
+              invitations are accepted there too. You sign in with your MonDex account. The site is
+              hosted by Render, and your sign-in is kept only until you close the tab. MonDex
+              doesn’t email your friends and doesn’t read your contacts.
             </p>
-            <p>When someone joins through an invitation, we store:</p>
+            <p>We store:</p>
             <ul>
-              <li>your personal invitation code</li>
+              <li>your invitation code</li>
               <li>who invited whom, and when</li>
+              <li>the invitation’s status and the extra Plus days granted</li>
               <li>
-                the invitation’s status (waiting, qualified, rewarded) and the extra Plus days
-                granted
+                for new accounts and invited friends, the days on which the app was opened in the
+                first weeks. For an invitation, we also count the recognised scans.
               </li>
               <li>
-                for the invited account, counters that show whether it has really been used, such as
-                the number of recognised scans and the days on which the app was opened
+                for each accepted invitation, a hash of the IP address it was accepted from, not the
+                address itself
               </li>
             </ul>
             <p>
-              We use this only to grant rewards and to prevent misuse, such as inviting yourself
-              with the same account, device or email address. For the device, we use the DeviceCheck
-              bits described in{' '}
-              <a className="info-link" href="#plus">
-                section 6
-              </a>
-              . The person who invited you doesn’t see your collection.
+              We use this only to grant rewards and to prevent misuse, such as inviting yourself.
+              Neither of you sees the other’s collection.
             </p>
           </>
         ),
       },
       {
         id: 'push',
-        title: 'Price alerts and push notifications',
+        title: 'Price alerts and notifications',
         body: (
           <>
             <p>
@@ -262,46 +387,21 @@ const copy: Record<Locale, PrivacyCopy> = {
               printing, the target and its currency.
             </p>
             <p>
-              The app asks for permission to send notifications only when you start a price alert.
-              If you allow it, your phone gets a device token from Apple Push Notification service
-              (on iPhone) or Firebase Cloud Messaging (on Android, a Google service). We store this
-              token with your account, together with the platform and the app’s language, so the
-              notification reaches this phone in your language. When an alert is reached, our server
-              sends the notification through Apple or Google, who deliver it to your phone. It
-              contains the card and its price.
+              After setup, the app asks whether it may send notifications. We use them for price
+              alerts, for a reminder before your Welcome Week ends and, only if you turn it on, for
+              news from MonDex. You can turn news off at any time in the app under Settings → News
+              from MonDex, and all notifications in your phone’s settings.
             </p>
             <p>
-              We delete a token when you sign out on that phone, when Apple or Google tell us it’s
-              no longer valid, and when you delete your account. You can turn notifications off at
-              any time in your phone’s settings. Price alerts in the sample collection never send
-              notifications and stay on your device.
+              If you allow notifications, we store with your account the device token Apple gives
+              your phone, together with the platform, the app’s language and your phone’s time zone.
+              This way notifications arrive in your language and the reminder arrives during the
+              day. Our server sends them through the Apple Push Notification service. A price alert
+              contains the card and its price; the reminder can mention how many cards you added.
             </p>
-          </>
-        ),
-      },
-      {
-        id: 'on-device',
-        title: 'Data that stays on your device',
-        body: (
-          <>
             <p>
-              Some things live only on your phone. They aren’t sent to us, which also means they
-              don’t sync between your devices:
-            </p>
-            <ul>
-              <li>favourites</li>
-              <li>lists: Wishlist, For Trade, To Grade and your own custom lists</li>
-              <li>binder designs and layouts</li>
-              <li>achievements and stars</li>
-              <li>your Home layout</li>
-              <li>the “hide values” setting</li>
-              <li>activity history</li>
-              <li>unsent scan drafts</li>
-              <li>the data behind the home-screen widgets</li>
-            </ul>
-            <p>
-              The sample collection (“preview mode”) needs no account and sends nothing to our
-              server.
+              We delete a token when you sign out on that phone, when Apple tells us it’s no longer
+              valid, and when you delete your account.
             </p>
           </>
         ),
@@ -310,23 +410,12 @@ const copy: Record<Locale, PrivacyCopy> = {
         id: 'what-we-dont-do',
         title: 'What we don’t do',
         body: (
-          <>
-            <ul>
-              <li>No advertising.</li>
-              <li>No tracking across apps or websites.</li>
-              <li>No analytics or advertising SDKs.</li>
-              <li>No selling or renting of your personal data.</li>
-            </ul>
-            <p>
-              RevenueCat (see{' '}
-              <a className="info-link" href="#plus">
-                section 6
-              </a>
-              ) only tells us whether you have MonDex Plus. It isn’t used for advertising or
-              tracking.
-            </p>
-            <p>The app’s privacy declaration to Apple says the same: no tracking.</p>
-          </>
+          <ul>
+            <li>No advertising.</li>
+            <li>No tracking across apps or websites of other companies.</li>
+            <li>No outside analytics or advertising services in the app or on this website.</li>
+            <li>No selling or renting of your personal data.</li>
+          </ul>
         ),
       },
       {
@@ -335,80 +424,67 @@ const copy: Record<Locale, PrivacyCopy> = {
         body: (
           <>
             <p>
-              A few service providers help us run MonDex. They handle data on our behalf, for the
-              purpose listed:
+              A few service providers help us run MonDex. They handle data for the purpose listed:
             </p>
             <Rows
               items={[
-                ['Render', 'App server and database. Region: Oregon, USA.'],
                 [
-                  'Titan Email',
-                  'Sending sign-up codes, password-reset codes and collection exports, and receiving the emails you send us.',
+                  'Render',
+                  'App server and database (region: Oregon, USA), and hosting of app.mondextcg.com.',
+                ],
+                [
+                  'Cloudflare',
+                  'Delivers the recognition pack to your phone and passes requests to api.mondextcg.com on to our server. Cloudflare sees your IP address.',
+                ],
+                [
+                  'Amazon Web Services',
+                  'Stores our own copies of card pictures (region: Frankfurt, Germany).',
+                ],
+                [
+                  'Titan',
+                  'Sends our emails, such as sign-up and password-reset codes, and receives the emails you send us.',
                 ],
                 [
                   'Sentry',
-                  'Error reports from our server, so we can find and fix problems. Names, email addresses, passwords, sign-in tokens and IP addresses are removed before a report is sent.',
+                  'Receives error reports from our server and the app, so we can find and fix problems. Email addresses, passwords, sign-in tokens, IP addresses and the content of your requests are removed or never sent.',
                 ],
-                ['Apple and Google', 'Sign-in, only if you choose Sign in with Apple or Google.'],
                 [
-                  'Apple App Store and Google Play',
-                  'Selling and billing MonDex Plus, under their own terms and privacy policies.',
+                  'Apple',
+                  'App Store and billing, notifications, DeviceCheck, and Sign in with Apple if you choose it.',
                 ],
+                ['Google', 'Sign in with Google, only if you choose it.'],
                 [
                   'RevenueCat',
                   <>
                     Subscription status for MonDex Plus (see{' '}
                     <a className="info-link" href="#plus">
-                      section 6
-                    </a>
-                    ). RevenueCat, Inc., USA.
-                  </>,
-                ],
-                [
-                  'Apple Push Notification service and Firebase Cloud Messaging',
-                  <>
-                    Delivering price-alert notifications to iPhone and Android (see{' '}
-                    <a className="info-link" href="#push">
-                      section 8
+                      MonDex Plus and purchases
                     </a>
                     ).
                   </>,
                 ],
-                [
-                  'Apple DeviceCheck',
-                  <>
-                    Two bits per iPhone for the Welcome Week and invitation rewards (see{' '}
-                    <a className="info-link" href="#plus">
-                      section 6
-                    </a>
-                    ).
-                  </>,
-                ],
-                [
-                  'GitHub Pages',
-                  <>
-                    Hosting this website (see{' '}
-                    <a className="info-link" href="#website">
-                      section 2
-                    </a>
-                    ).
-                  </>,
-                ],
+                ['GitHub', 'Hosts this website.'],
               ]}
             />
+            <h3>Card pictures</h3>
+            <p>
+              The app loads card pictures and set logos directly from the servers that offer them:
+              pokemontcg.io, TCGplayer, TCGdex, scrydex, Limitless TCG (DigitalOcean), Amazon Web
+              Services and our own server. If we don’t know a card’s illustrator, the app looks it
+              up in a public card list on GitHub. These providers see your IP address and which
+              picture or list is loaded, but not your MonDex account.
+            </p>
             <h3>Card data and prices</h3>
             <p>
-              Our card catalogue and prices come from pokemontcg.io, pokemonpricetracker.com and
-              exchangerate.host. Our server requests card data and exchange rates from them. None of
+              Our server gets card data, prices and exchange rates from pokemontcg.io, TCGdex,
+              TCGplayer (through tcgcsv.com), pokemonpricetracker.com and open.er-api.com. None of
               your personal data is sent to them.
             </p>
             <h3>International transfers</h3>
             <p>
-              Some of our service providers are based, or process data, outside the EU and
-              Switzerland, mainly in the USA: Render (app server and database), RevenueCat, Titan
-              (email), Sentry (error reports), Apple (App Store, push notifications, Sign in with
-              Apple), Google (Google Sign-In, Android push notifications, Google Play Billing) and
-              GitHub (website hosting).
+              Most of these service providers are based, or process data, outside the EU and
+              Switzerland, mainly in the USA: Render, Cloudflare, Amazon Web Services, Sentry,
+              Apple, Google, RevenueCat and GitHub. Titan is based in the Cayman Islands.
             </p>
             <p>
               Where the recipient is certified under the EU-US Data Privacy Framework (and, for data
@@ -428,10 +504,12 @@ const copy: Record<Locale, PrivacyCopy> = {
             <p>We only email you when there’s a reason to:</p>
             <ul>
               <li>a code to confirm your email address when you sign up</li>
+              <li>a note if you sign up with an address that already has an account</li>
               <li>a code when you reset your password</li>
-              <li>your collection export, when you ask for one</li>
+              <li>one message when MonDex comes to Android, if you asked for it on this website</li>
+              <li>an answer when you write to us</li>
             </ul>
-            <p>There are no marketing emails.</p>
+            <p>There are no marketing emails beyond that.</p>
           </>
         ),
       },
@@ -441,32 +519,41 @@ const copy: Record<Locale, PrivacyCopy> = {
         body: (
           <Rows
             items={[
-              ['Account and collection', 'Until you delete them.'],
+              [
+                'Account and collection',
+                'Until you delete them. The history of your additions, removals and sales stays until you delete your account.',
+              ],
+              ['Lists, favourites, achievements and settings', 'Until you delete your account.'],
               ['Sign-up codes', 'Expire after 15 minutes.'],
               ['Password-reset codes', 'Expire after 30 minutes.'],
+              ['Scan results', '180 days.'],
+              ['Steps on the MonDex Plus page and import details', '400 days.'],
               [
                 'MonDex Plus status',
                 <>
                   As long as your account exists. Deleting your MonDex account doesn’t delete your
-                  purchase history at RevenueCat, which stays stored under your anonymous app user
-                  ID. Email us at <Mail subject="Data request" /> and we’ll have it deleted there
-                  too.
+                  purchase history at RevenueCat, which stays stored there under the ID of your
+                  former account. Email us at <Mail subject="Data request" /> and we’ll have it
+                  deleted there too.
                 </>,
               ],
-              [
-                'Welcome Week and invitations',
-                <>
-                  As long as your account exists. When you delete your account, they are deleted
-                  immediately.
-                </>,
-              ],
-              ['DeviceCheck bits', 'Kept by Apple with the device, not with your account.'],
+              ['Welcome Week and invitations', 'Until you delete your account.'],
+              ['DeviceCheck', 'Kept by Apple with the device, not with your account.'],
               ['Price alerts', 'Until you remove the alert or delete your account.'],
               [
-                'Push tokens',
-                'Until you sign out on that phone, Apple or Google report the token as invalid, or you delete your account.',
+                'Device token for notifications',
+                'Until you sign out on that phone, Apple reports the token as invalid, or you delete your account.',
               ],
-              ['Server logs', '7 days.'],
+              ['Problem reports from the app', 'Until you delete your account.'],
+              [
+                'Email address for the Android message',
+                'Until the message has been sent or you withdraw your consent.',
+              ],
+              [
+                'Server logs',
+                'No more than 30 days. They contain, for example, your IP address, the time and the address requested.',
+              ],
+              ['Database backups', 'Deleted data can remain in backups for up to 7 days.'],
             ]}
           />
         ),
@@ -478,27 +565,29 @@ const copy: Record<Locale, PrivacyCopy> = {
           <>
             <p>You can do most of this yourself, right in the app:</p>
             <ul>
-              <li>Export your collection as CSV or JSON, or have a CSV emailed to you.</li>
+              <li>Export your collection as CSV or JSON.</li>
               <li>Edit your profile at any time.</li>
               <li>Deactivate your account. This is reversible: signing in again restores it.</li>
               <li>
-                Delete your account permanently. This removes your collection and your sign-in data.
-                If you use Sign in with Apple, we also revoke MonDex’s access with Apple.
+                Delete your account permanently. This removes your collection, your sign-in data and
+                the statistics stored with your account. If you use Sign in with Apple, we also
+                revoke MonDex’s access with Apple.
               </li>
               <li>
-                Cancel MonDex Plus in your App Store or Google Play account settings. Deleting your
-                MonDex account doesn’t cancel a store subscription.
+                Cancel MonDex Plus in your iPhone’s settings. Deleting your MonDex account doesn’t
+                cancel a subscription.
               </li>
               <li>
-                Turn notifications off in your phone’s settings, and remove price alerts in the app.
+                Turn off news in the app and notifications in your phone’s settings, and remove
+                price alerts.
               </li>
             </ul>
             <p>
               You can also email us at <Mail subject="Data request" /> to access, correct, delete or
-              port your data, or to object to how we use it. And you have the right to complain to a
-              data protection authority, in particular the one in the EU country where you live or,
-              if you live in Switzerland, the Federal Data Protection and Information Commissioner
-              (FDPIC).
+              port your data, to have its use restricted, to object to it or to withdraw your
+              consent. And you have the right to complain to a data protection authority, in
+              particular the one in the EU country where you live or, if you live in Switzerland,
+              the Federal Data Protection and Information Commissioner (FDPIC).
             </p>
           </>
         ),
@@ -507,23 +596,40 @@ const copy: Record<Locale, PrivacyCopy> = {
         id: 'security',
         title: 'Security',
         body: (
-          <>
-            <p>
-              All connections use HTTPS. Passwords are stored only as hashes, codes work only once,
-              and your sign-in tokens are kept in your phone’s secure storage.
-            </p>
-          </>
+          <p>
+            All connections use HTTPS. Passwords are stored only as hashes, codes work only once,
+            and your sign-in token is kept in your phone’s secure storage.
+          </p>
         ),
       },
       {
         id: 'children',
         title: 'Children',
         body: (
+          <p>
+            You need to be at least 16 to create a MonDex account. If you’re younger, you need the
+            consent of a parent or guardian. If you think a child under 16 has given us personal
+            data without that consent, email us at <Mail subject="Privacy" /> and we’ll delete it.
+          </p>
+        ),
+      },
+      {
+        id: 'contact',
+        title: 'Contacting us',
+        body: (
           <>
             <p>
-              You need to be at least 16 to create a MonDex account. If you’re younger, you need the
-              consent of a parent or guardian. If you think a child under 16 has given us personal
-              data without that consent, email us at <Mail subject="Privacy" /> and we’ll delete it.
+              Contact links on this website open your own email app. When you write to us, we use
+              your email address and your message to answer you. Only include what’s needed to
+              explain the issue, and never send your password.
+            </p>
+            <p>
+              Emails you send us are received and stored by our email provider, Titan. We don’t
+              delete them after a fixed period. If you’d like us to delete your emails, just ask.
+            </p>
+            <p>
+              If you report a problem in the app, we store your message with your account and also
+              send it to our own mailbox, with your name and email address so we can reply.
             </p>
           </>
         ),
@@ -532,12 +638,10 @@ const copy: Record<Locale, PrivacyCopy> = {
         id: 'changes',
         title: 'Changes to this policy',
         body: (
-          <>
-            <p>
-              When we change this policy, we’ll update the date at the top of this page. If a change
-              matters for how we handle your data, we’ll also tell you in the app.
-            </p>
-          </>
+          <p>
+            When we change this policy, we’ll update the date at the top of this page. If a change
+            matters for how we handle your data, we’ll also tell you in the app or by email.
+          </p>
         ),
       },
     ],
@@ -552,11 +656,11 @@ const copy: Record<Locale, PrivacyCopy> = {
         <Mail subject="Datenschutz" />.
       </>
     ),
-    updated: 'Zuletzt aktualisiert',
+    updated: 'Zuletzt geändert',
     framework: <>Diese Erklärung richtet sich nach der EU-Datenschutz-Grundverordnung (DSGVO).</>,
     summaryTitle: 'Kurz gesagt',
     summary:
-      'Die Website-Demos funktionieren ohne Konto und ohne Kamerazugriff. Deine Sprachwahl wird in einem Einstellungs-Cookie gespeichert. App-Konten, Sammlungen und MonDex Plus werden unten getrennt beschrieben.',
+      'Die Website funktioniert ohne Konto und merkt sich nur deine Sprache. Für die App speichern wir auf unserem Server dein Konto, deine Sammlung und wie Scanner und MonDex Plus genutzt werden. Die Bilder, die du scannst, behalten wir nicht. Es gibt keine Werbung, und wir verkaufen deine Daten nicht.',
     toc: 'Auf dieser Seite',
     sections: [
       {
@@ -565,14 +669,57 @@ const copy: Record<Locale, PrivacyCopy> = {
         body: (
           <>
             <p>
-              MonDex wird betrieben von <Fill>{operator.name}</Fill>,{' '}
-              <Fill>{operator.address}</Fill>. Wir sind für die auf dieser Seite beschriebenen
-              personenbezogenen Daten verantwortlich.
+              Für die personenbezogenen Daten, die diese Seite beschreibt, ist{' '}
+              <Fill>{operator.name}</Fill>, <Fill>{operator.address}</Fill>, verantwortlich. Sie
+              gilt für die MonDex-App, mondextcg.com und app.mondextcg.com.
+            </p>
+            <p>
+              Unser Sitz ist im Kosovo, außerhalb der EU und der Schweiz. Die EU-Kommission hat für
+              den Kosovo nicht festgestellt, dass der Datenschutz dort dem der EU gleichwertig ist.
+              Wir richten uns trotzdem nach der DSGVO.
             </p>
             <p>
               Bei allen Fragen zu dieser Erklärung erreichst du uns unter{' '}
               <Mail subject="Datenschutz" />. Alle Angaben zu uns findest du im{' '}
               <Local to="/impressum">Impressum</Local>.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: 'legal-basis',
+        title: 'Warum wir deine Daten nutzen dürfen',
+        body: (
+          <>
+            <ul>
+              <li>
+                <strong>Um dir MonDex anzubieten</strong> (Art. 6 Abs. 1 b DSGVO): Konto, Sammlung,
+                Scannen, Preisalarme, Welcome Week, MonDex Plus, Einladungen und Hilfe bei Fragen.
+              </li>
+              <li>
+                <strong>Weil wir ein berechtigtes Interesse</strong> an einer sicheren App haben,
+                die besser wird (Art. 6 Abs. 1 f DSGVO): Fehlerberichte, Nutzungsstatistik, Schutz
+                vor Missbrauch und der Betrieb dieser Website.
+              </li>
+              <li>
+                <strong>Mit deiner Einwilligung</strong> (Art. 6 Abs. 1 a DSGVO): Neuigkeiten von
+                MonDex per Mitteilung und die E-Mail, wenn MonDex für Android erscheint. Du kannst
+                deine Einwilligung jederzeit widerrufen. Was wir vorher getan haben, bleibt
+                rechtmäßig.
+              </li>
+            </ul>
+            <p>
+              Für ein Konto brauchen wir eine E-Mail-Adresse oder deine Anmeldung mit Apple oder
+              Google. Alles andere, was du einträgst, ist freiwillig. Entscheidungen, die für dich
+              rechtliche Folgen haben, treffen wir nicht automatisch.
+            </p>
+            <h3>Du kannst widersprechen</h3>
+            <p>
+              <strong>
+                Nutzen wir Daten wegen eines berechtigten Interesses, kannst du dem jederzeit
+                widersprechen, aus Gründen, die sich aus deiner Situation ergeben. Schreib uns an{' '}
+                <Mail subject="Datenanfrage" />.
+              </strong>
             </p>
           </>
         ),
@@ -584,20 +731,48 @@ const copy: Record<Locale, PrivacyCopy> = {
           <>
             <h3>Hosting</h3>
             <p>
-              mondextcg.com ist eine statische Website bei GitHub Pages. Beim Ausliefern der Website
-              verarbeitet GitHub technische Anfragedaten wie deine IP-Adresse, Browserinformationen
-              und die aufgerufene URL. Weitere Informationen findest du in der{' '}
+              mondextcg.com liegt bei GitHub Pages. Um die Website auszuliefern, verarbeitet GitHub
+              technische Anfragedaten wie deine IP-Adresse, Browserinformationen und die aufgerufene
+              Adresse. Weitere Informationen findest du in der{' '}
               <Out href={GITHUB_PRIVACY}>Datenschutzerklärung von GitHub</Out>.
             </p>
-            <h3>Sprachwahl und Website-Ressourcen</h3>
+            <h3>Sprache</h3>
             <p>
               Wenn du Englisch oder Deutsch auswählst, speichert diese Website das Cookie
-              „mondex-language“ für bis zu ein Jahr. Es enthält nur deine Sprachwahl und dient nicht
-              dem Tracking. Du kannst es über deine Browsereinstellungen löschen; Englisch ist die
-              Standardsprache. Schriften, Kartenbilder und Anwendungsskripte werden mit der Website
-              ausgeliefert. Unser Website-Code ergänzt keine Werbe- oder Analysewerkzeuge. Die
-              Karten- und Portfolio-Demos verwenden Beispieldaten, nutzen deine Kamera nicht und
-              erstellen kein Konto.
+              „mondex-language“ für bis zu ein Jahr. Es enthält nur deine Sprache und dient nicht
+              dem Tracking. Du kannst es in deinen Browsereinstellungen löschen.
+            </p>
+            <p>
+              Schriften, Bilder und Skripte kommen von unserer eigenen Website. Werbe- oder
+              Analysedienste nutzen wir hier nicht.
+            </p>
+            <h3>Links zum App Store</h3>
+            <p>
+              Unsere Links zum App Store enthalten eine Kennung: welchen Knopf du angetippt hast
+              und, wenn der Link zu uns nennt, wo er stand (zum Beispiel „?from=tiktok“), auch das.
+              Auf deinem Gerät speichern wir dafür nichts. Apple zeigt uns nur Summen, etwa die Zahl
+              der Downloads, nicht, wer du bist.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: 'android',
+        title: 'E-Mail, wenn MonDex für Android erscheint',
+        body: (
+          <>
+            <p>
+              Auf einem Android-Handy kannst du auf dieser Website deine E-Mail-Adresse
+              hinterlassen, damit wir dir schreiben, wenn es MonDex für Android gibt. Das ist
+              freiwillig. In unserer Datenbank bei Render speichern wir deine E-Mail-Adresse, die
+              Sprache der Seite, „Android“ als Plattform, den Zeitpunkt und wo das Formular stand:
+              die Stelle auf der Website und, wenn der Link zu uns das nennt, wo dieser Link stand.
+              Wir nutzen deine Adresse nur für diese eine Nachricht, und es entsteht dadurch kein
+              Konto.
+            </p>
+            <p>
+              Grundlage ist deine Einwilligung. Um sie zu widerrufen, schreib uns an{' '}
+              <Mail subject="Android" />, dann löschen wir deine Adresse.
             </p>
           </>
         ),
@@ -615,15 +790,16 @@ const copy: Record<Locale, PrivacyCopy> = {
             </p>
             <h3>Mit Apple oder Google anmelden</h3>
             <p>
-              Wir erhalten deine Konto-Kennung von Apple oder Google und deine bestätigte
-              E-Mail-Adresse. Dein Apple- oder Google-Passwort sehen wir nie. Wenn du Apples
+              Wir erhalten deine Konto-Kennung, deine bestätigte E-Mail-Adresse und, wenn du ihn
+              teilst, deinen Namen. Dein Apple- oder Google-Passwort sehen wir nie. Wenn du Apples
               „E-Mail-Adresse verbergen“ nutzt, sehen wir nur die Weiterleitungsadresse, die Apple
               für dich erstellt.
             </p>
-            <h3>Dein Profil (optional)</h3>
+            <h3>Dein Profil</h3>
             <p>
-              Wenn du möchtest, kannst du einen Anzeigenamen, eine kurze Bio (bis zu 280 Zeichen),
-              ein Profilfoto, deine Anzeigewährung und deinen Standard-Kartenzustand hinterlegen.
+              Wenn du möchtest, kannst du einen Anzeigenamen, eine kurze Bio (bis zu 280 Zeichen)
+              und ein Profilfoto hinterlegen. Außerdem speichern wir deine Anzeigewährung, deinen
+              Standard-Kartenzustand und wann du MonDex zuletzt genutzt hast.
             </p>
           </>
         ),
@@ -634,21 +810,49 @@ const copy: Record<Locale, PrivacyCopy> = {
         body: (
           <>
             <p>
-              Deine Sammlung wird auf unserem Server gespeichert, damit sie auf jedem Gerät da ist,
+              Deine Sammlung wird auf unserem Server gespeichert, damit sie auf jedem Handy da ist,
               auf dem du dich anmeldest. Dazu gehören die Karten, die du besitzt, und die Angaben,
               die du einträgst:
             </p>
             <ul>
-              <li>Anzahl, Zustand und Sprache</li>
-              <li>Grading-Firma, Grade und Zertifikatsnummer</li>
-              <li>Kaufpreis und Kaufdatum</li>
+              <li>Anzahl, Zustand, Sprache und wann du eine Karte hinzugefügt hast</li>
+              <li>Grading-Firma, Note und Zertifikatsnummer</li>
+              <li>
+                Kaufpreis und Kaufdatum, Verkäufe mit Preis und Kosten und was Packs gekostet haben
+              </li>
               <li>Notizen</li>
-              <li>deine echten Binder und Boxen, samt dem Fach, in dem jede Karte steckt</li>
+              <li>wo eine Karte liegt, wenn eine importierte Datei das nennt</li>
             </ul>
             <p>
-              Kaufpreise nutzen wir nur für eines: um dir deine Gewinne und Verluste zu zeigen.
-              Karten zuerst. Preise danach.
+              Kaufpreise und Verkäufe nutzen wir nur, um dir deine Gewinne und Verluste zu zeigen.
             </p>
+            <h3>Import aus einer anderen App</h3>
+            <p>
+              Wenn du eine Datei importierst, liest unser Server sie, um deine Karten zu finden. Die
+              Datei selbst speichern wir nicht. Die Karten, die du daraus hinzufügst, gehören dann
+              zu deiner Sammlung.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: 'on-device',
+        title: 'Was mit deinem Konto gespeichert wird und was auf dem Handy bleibt',
+        body: (
+          <>
+            <p>
+              Damit ein neues Handy alles wiederfindet, speichern wir bei deinem Konto auch: deine
+              Listen, Favoriten und Erfolge, den Aufbau deiner Startseite, deine Scan-Automationen,
+              die Einstellung „Marktwerte ausblenden“ und was du bei der Einrichtung zu deiner
+              Sammlung angegeben hast.
+            </p>
+            <p>Manches bleibt nur auf deinem Handy, zum Beispiel:</p>
+            <ul>
+              <li>Scans, die du noch nicht gespeichert hast</li>
+              <li>Titelbilder deiner Listen</li>
+              <li>Scanner-Einstellungen, Filter und Sortierung</li>
+              <li>die Daten der Widgets</li>
+            </ul>
           </>
         ),
       },
@@ -660,21 +864,59 @@ const copy: Record<Locale, PrivacyCopy> = {
             <h3>Kamera und Fotomediathek</h3>
             <p>
               Die App nutzt deine Kamera nur, während du scannst. Auf deine Fotomediathek greift sie
-              nur zu, wenn du selbst ein Bild auswählst, etwa ein Kartenbild oder dein Profilfoto.
+              nur zu, wenn du selbst ein Bild auswählst, etwa ein Kartenfoto, ein Titelbild für eine
+              Liste oder dein Profilfoto.
             </p>
             <h3>Eine Karte erkennen</h3>
             <p>
-              Für die Online-Erkennung sendet die App das Foto an unseren Server zum Vergleich mit
-              dem Kartenkatalog. Unterstützte Offline-Kamera-Scans nutzen ein zuvor geladenes
-              Erkennungspaket auf deinem Gerät. Scan-Fotos werden nicht auf unserem Server
-              gespeichert. Wir nutzen deine Fotos nicht, um dich zu identifizieren, und nicht, um
-              KI-Modelle zu trainieren.
+              Kamerascans erkennt MonDex zuerst auf deinem Handy, mit einem vorher geladenen
+              Erkennungspaket. Ist das Ergebnis unsicher oder gibt es von der Karte Sonderdrucke,
+              kann die App einen Ausschnitt mit der Karte und Erkennungsmerkmale an unseren Server
+              schicken. Bilder, die du aus deiner Mediathek auswählst, gehen zum Erkennen an unseren
+              Server.
             </p>
-            <h3>Grade</h3>
             <p>
-              Die Grade-Funktion schätzt den Zustand einer Karte anhand von Fotos der Vorder- und
-              Rückseite. Diese Analyse läuft vollständig auf deinem Handy, es wird nichts
-              hochgeladen. Das Ergebnis ist eine Schätzung, keine professionelle Bewertung.
+              Wir speichern diese Bilder nicht. Wir nutzen sie nicht, um dich zu identifizieren, und
+              trainieren damit keine KI-Modelle.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: 'statistics',
+        title: 'Nutzungsstatistik und Fehlerberichte',
+        body: (
+          <>
+            <p>Damit wir sehen, ob MonDex gut funktioniert, speichern wir bei deinem Konto:</p>
+            <ul>
+              <li>
+                das Ergebnis jedes Scans: Karte, Zeitpunkt, Dauer, wie sicher es war und welche
+                Karte du gespeichert hast. Nach 180 Tagen löschen wir es.
+              </li>
+              <li>
+                Schritte auf der MonDex-Plus-Seite, etwa Öffnen, Auswahl und Kauf. Nach 400 Tagen
+                löschen wir sie.
+              </li>
+              <li>
+                Angaben zu Importen: aus welcher App die Datei kam, wie viele Karten wir gefunden
+                haben und warum andere fehlten, und die Spaltennamen von Dateien, die wir nicht
+                kennen. Nach 400 Tagen löschen wir sie.
+              </li>
+            </ul>
+            <p>
+              Wir nutzen dafür keine fremden Analysedienste und geben diese Statistik nicht für
+              Werbung weiter.
+            </p>
+            <h3>Fehlerberichte</h3>
+            <p>
+              Geht in der App etwas schief, schickt sie uns einen Fehlerbericht: die Fehlermeldung,
+              die Stelle im Programm, Plattform und App-Version und, wenn du angemeldet bist, deine
+              Konto-ID. E-Mail-Adressen und Anmelde-Tokens werden vorher entfernt.
+            </p>
+            <h3>Schutz vor Missbrauch</h3>
+            <p>
+              Unser Server zählt kurz mit, wie viele Anfragen von einer IP-Adresse kommen, damit ihn
+              niemand überlastet. Diese Zahlen stehen nur im Arbeitsspeicher.
             </p>
           </>
         ),
@@ -686,13 +928,11 @@ const copy: Record<Locale, PrivacyCopy> = {
           <>
             <h3>Plus kaufen</h3>
             <p>
-              MonDex Plus wird über den Apple App Store und Google Play verkauft. Apple bzw. Google
-              wickeln Zahlung und Abrechnung als eigenständige Anbieter nach ihren eigenen
-              Datenschutzerklärungen ab (<Out href={APPLE_PRIVACY}>Apple</Out>,{' '}
-              <Out href={GOOGLE_PRIVACY}>Google</Out>). Deine Zahlungsdaten sehen wir nie. Vom Store
-              erfahren wir, was du gekauft hast und wie es darum steht: das Produkt, den Store, wann
-              es begonnen hat, wann es sich verlängert oder endet und ob es gekündigt oder erstattet
-              wurde.
+              MonDex Plus wird über den Apple App Store verkauft. Apple wickelt Zahlung und
+              Abrechnung nach seiner eigenen <Out href={APPLE_PRIVACY}>Datenschutzerklärung</Out>{' '}
+              ab. Deine Zahlungsdaten sehen wir nie. Wir erfahren, was du gekauft hast und wie es
+              darum steht: das Produkt, den Store, wann es begonnen hat, wann es sich verlängert
+              oder endet und ob es gekündigt oder erstattet wurde.
             </p>
             <p>
               Die Bedingungen für Plus stehen in unseren{' '}
@@ -701,33 +941,30 @@ const copy: Record<Locale, PrivacyCopy> = {
             <h3>RevenueCat</h3>
             <p>
               Um Käufe zu prüfen und deinen Plus-Status aktuell zu halten, nutzen wir RevenueCat
-              (RevenueCat, Inc., USA). Die App meldet sich bei RevenueCat mit einer anonymen
-              App-Nutzer-ID an: der ID deines MonDex-Kontos, nicht deinem Namen oder deiner
-              E-Mail-Adresse. Zu dieser ID erhält RevenueCat die Kaufbelege und Transaktionsdaten
-              des Stores (den Apple-Kaufbeleg bzw. das Kauf-Token von Google Play) und den
-              Zeitpunkt, zu dem du die App zuletzt genutzt hast. Mit jeder Anfrage erhält RevenueCat
-              außerdem technische Daten: Gerätetyp, Betriebssystem und dessen Version, App-Version,
-              Spracheinstellung, Währung, Store-Land und IP-Adresse. RevenueCat teilt unserem Server
-              mit, wenn ein Abo beginnt, sich verlängert, endet oder erstattet wird. RevenueCat
-              verarbeitet diese Daten in unserem Auftrag und nicht für Werbung. Die Übermittlung an
-              RevenueCat in die USA stützt sich auf die EU-Standardvertragsklauseln. Mehr dazu in
-              der <Out href={REVENUECAT_PRIVACY}>Datenschutzerklärung von RevenueCat</Out>.
+              (RevenueCat, Inc., USA). Wenn du angemeldet bist, meldet sich die App bei RevenueCat
+              mit der ID deines MonDex-Kontos an, nicht mit deinem Namen oder deiner E-Mail-Adresse,
+              auch wenn du nichts kaufst. Zu dieser ID erhält RevenueCat Apples Kaufbelege und
+              Transaktionsdaten und den Zeitpunkt, zu dem du die App zuletzt genutzt hast. Mit jeder
+              Anfrage erhält RevenueCat außerdem technische Daten: Gerätetyp, Betriebssystem und
+              dessen Version, App-Version, Spracheinstellung, Währung, Store-Land und IP-Adresse.
+              RevenueCat teilt unserem Server mit, wenn ein Abo beginnt, sich verlängert, endet oder
+              erstattet wird. RevenueCat verarbeitet diese Daten in unserem Auftrag und nicht für
+              Werbung. Die Übermittlung an RevenueCat in die USA stützt sich auf die
+              EU-Standardvertragsklauseln. Mehr dazu in der{' '}
+              <Out href={REVENUECAT_PRIVACY}>Datenschutzerklärung von RevenueCat</Out>.
             </p>
             <h3>Welcome Week</h3>
             <p>
               Deine Welcome Week beginnt mit deinem ersten erkannten Scan. Wir speichern bei deinem
               Konto, wann sie begonnen hat und wann sie endet.
             </p>
-            <h3>Eine pro Gerät: Apple DeviceCheck</h3>
+            <h3>Eine pro iPhone: Apple DeviceCheck</h3>
             <p>
-              Damit jedes iPhone nur eine Welcome Week und eine Einladungsprämie erhält, nutzt die
-              App Apples DeviceCheck. Apple speichert für uns zwei Bits pro Gerät: „Welcome Week
-              genutzt“ und „Einladungsprämie erhalten“. Die App erzeugt auf deinem Handy ein
-              kurzlebiges Token, und unser Server schickt es an Apple, um diese zwei Bits zu lesen
-              oder zu setzen. Apple teilt uns nicht mit, um welches Gerät es sich handelt. Die Bits
-              enthalten keine personenbezogenen Daten und identifizieren niemanden. Sie bleiben beim
-              Gerät, auch wenn du MonDex neu installierst oder dein Konto löschst. Auf Android gibt
-              es derzeit keine entsprechende Prüfung pro Gerät.
+              Damit jedes iPhone nur eine Welcome Week bekommt, nutzt die App Apples DeviceCheck.
+              Die App erzeugt ein kurzlebiges Token. Damit fragt unser Server bei Apple nach, ob auf
+              diesem iPhone schon eine Welcome Week begonnen hat, und lässt es dort vermerken. Apple
+              teilt uns nicht mit, um welches Gerät es sich handelt. Der Vermerk bleibt bei Apple
+              zum Gerät gespeichert, auch wenn du MonDex neu installierst oder dein Konto löschst.
             </p>
           </>
         ),
@@ -738,37 +975,36 @@ const copy: Record<Locale, PrivacyCopy> = {
         body: (
           <>
             <p>
-              Wenn du jemanden einlädst, teilst du deinen persönlichen Einladungslink von deinem
-              Handy aus, zum Beispiel über das Teilen-Menü. MonDex schreibt deinen Freunden keine
-              E-Mails und liest deine Kontakte nicht.
+              Deinen Einladungslink findest du auf <Out href={ACCOUNT_SITE}>app.mondextcg.com</Out>,
+              und dort werden Einladungen auch angenommen. Du meldest dich mit deinem MonDex-Konto
+              an. Die Seite liegt bei Render, und deine Anmeldung bleibt nur gespeichert, bis du den
+              Tab schließt. MonDex schreibt deinen Freunden keine E-Mails und liest deine Kontakte
+              nicht.
             </p>
-            <p>Wenn sich jemand über eine Einladung anmeldet, speichern wir:</p>
+            <p>Wir speichern:</p>
             <ul>
-              <li>deinen persönlichen Einladungscode</li>
+              <li>deinen Einladungscode</li>
               <li>wer wen eingeladen hat, und wann</li>
+              <li>den Stand der Einladung und die gutgeschriebenen Plus-Tage</li>
               <li>
-                den Stand der Einladung (offen, erfüllt, belohnt) und die gutgeschriebenen Plus-Tage
+                bei neuen Konten und Eingeladenen, an welchen Tagen die App in den ersten Wochen
+                geöffnet wurde. Für eine Einladung zählen wir außerdem die erkannten Scans.
               </li>
               <li>
-                für das eingeladene Konto Zähler, die zeigen, ob es wirklich genutzt wird, etwa die
-                Zahl der erkannten Scans und die Tage, an denen die App geöffnet wurde
+                zu jeder angenommenen Einladung einen Prüfwert (Hash) der IP-Adresse, von der sie
+                angenommen wurde, nicht die Adresse selbst
               </li>
             </ul>
             <p>
-              Wir nutzen diese Angaben nur, um Prämien gutzuschreiben und Missbrauch zu verhindern,
-              etwa Selbsteinladungen mit demselben Konto, Gerät oder derselben E-Mail-Adresse. Für
-              das Gerät nutzen wir die DeviceCheck-Bits aus{' '}
-              <a className="info-link" href="#plus">
-                Abschnitt 6
-              </a>
-              . Wer dich eingeladen hat, sieht deine Sammlung nicht.
+              Wir nutzen das nur, um Prämien gutzuschreiben und Missbrauch zu verhindern, etwa
+              Selbsteinladungen. Keiner von euch sieht die Sammlung des anderen.
             </p>
           </>
         ),
       },
       {
         id: 'push',
-        title: 'Preisalarme und Push-Mitteilungen',
+        title: 'Preisalarme und Mitteilungen',
         body: (
           <>
             <p>
@@ -777,47 +1013,23 @@ const copy: Record<Locale, PrivacyCopy> = {
               deinem Konto: Karte und Druckvariante, Zielpreis und dessen Währung.
             </p>
             <p>
-              Die App fragt erst nach der Erlaubnis für Mitteilungen, wenn du einen Preisalarm
-              startest. Wenn du zustimmst, erhält dein Handy ein Geräte-Token vom Apple Push
-              Notification Service (auf dem iPhone) oder von Firebase Cloud Messaging (auf Android,
-              ein Dienst von Google). Wir speichern dieses Token bei deinem Konto, zusammen mit der
-              Plattform und der Sprache der App, damit die Mitteilung dieses Handy in deiner Sprache
-              erreicht. Wird ein Alarm ausgelöst, schickt unser Server die Mitteilung über Apple
-              bzw. Google, die sie an dein Handy zustellen. Sie enthält die Karte und ihren Preis.
+              Nach der Einrichtung fragt dich die App, ob sie Mitteilungen schicken darf. Wir nutzen
+              sie für Preisalarme, für eine Erinnerung, bevor deine Welcome Week endet, und, nur
+              wenn du es einschaltest, für Neuigkeiten von MonDex. Neuigkeiten kannst du jederzeit
+              in der App unter Einstellungen → Neuigkeiten von MonDex ausschalten, alle Mitteilungen
+              in den Einstellungen deines Handys.
             </p>
             <p>
-              Wir löschen ein Token, wenn du dich auf diesem Handy abmeldest, wenn Apple bzw. Google
-              uns mitteilen, dass es nicht mehr gültig ist, und wenn du dein Konto löschst. Du
-              kannst Mitteilungen jederzeit in den Einstellungen deines Handys ausschalten.
-              Preisalarme in der Beispielsammlung senden nie Mitteilungen und bleiben auf deinem
-              Gerät.
+              Wenn du Mitteilungen erlaubst, speichern wir bei deinem Konto das Geräte-Token, das
+              dein Handy von Apple erhält, dazu die Plattform, die Sprache der App und die Zeitzone
+              deines Handys. So kommen Mitteilungen in deiner Sprache an und die Erinnerung am Tag.
+              Unser Server verschickt sie über den Apple Push Notification Service. Ein Preisalarm
+              enthält die Karte und ihren Preis; die Erinnerung kann nennen, wie viele Karten du
+              hinzugefügt hast.
             </p>
-          </>
-        ),
-      },
-      {
-        id: 'on-device',
-        title: 'Daten, die auf deinem Gerät bleiben',
-        body: (
-          <>
             <p>
-              Manches liegt nur auf deinem Handy. Es wird nicht an uns gesendet, und deshalb wird es
-              auch nicht zwischen deinen Geräten synchronisiert:
-            </p>
-            <ul>
-              <li>Favoriten</li>
-              <li>Listen: Wunschliste, Zum Tauschen, Zum Graden und deine eigenen Listen</li>
-              <li>Binder-Designs und -Layouts</li>
-              <li>Erfolge und Sterne</li>
-              <li>dein Home-Layout</li>
-              <li>die Einstellung „Werte ausblenden“</li>
-              <li>der Aktivitätsverlauf</li>
-              <li>nicht gesendete Scan-Entwürfe</li>
-              <li>die Daten hinter den Widgets auf dem Home-Bildschirm</li>
-            </ul>
-            <p>
-              Die Beispielsammlung („Vorschaumodus“) braucht kein Konto und sendet nichts an unseren
-              Server.
+              Wir löschen ein Token, wenn du dich auf diesem Handy abmeldest, wenn Apple uns
+              mitteilt, dass es nicht mehr gültig ist, und wenn du dein Konto löschst.
             </p>
           </>
         ),
@@ -826,23 +1038,12 @@ const copy: Record<Locale, PrivacyCopy> = {
         id: 'what-we-dont-do',
         title: 'Was wir nicht tun',
         body: (
-          <>
-            <ul>
-              <li>Keine Werbung.</li>
-              <li>Kein Tracking über Apps oder Websites hinweg.</li>
-              <li>Keine Analyse- oder Werbe-SDKs.</li>
-              <li>Kein Verkauf und keine Vermietung deiner personenbezogenen Daten.</li>
-            </ul>
-            <p>
-              RevenueCat (siehe{' '}
-              <a className="info-link" href="#plus">
-                Abschnitt 6
-              </a>
-              ) sagt uns nur, ob du MonDex Plus hast. Es wird nicht für Werbung oder Tracking
-              genutzt.
-            </p>
-            <p>Die Datenschutzangaben der App gegenüber Apple sagen dasselbe: kein Tracking.</p>
-          </>
+          <ul>
+            <li>Keine Werbung.</li>
+            <li>Kein Tracking über Apps oder Websites anderer Firmen hinweg.</li>
+            <li>Keine fremden Analyse- oder Werbedienste in der App oder auf dieser Website.</li>
+            <li>Kein Verkauf und keine Vermietung deiner personenbezogenen Daten.</li>
+          </ul>
         ),
       },
       {
@@ -851,83 +1052,70 @@ const copy: Record<Locale, PrivacyCopy> = {
         body: (
           <>
             <p>
-              Einige Dienstleister helfen uns, MonDex zu betreiben. Sie verarbeiten Daten in unserem
-              Auftrag und für den jeweils genannten Zweck:
+              Einige Dienstleister helfen uns, MonDex zu betreiben. Sie verarbeiten Daten für den
+              jeweils genannten Zweck:
             </p>
             <Rows
               items={[
-                ['Render', 'App-Server und Datenbank. Region: Oregon, USA.'],
                 [
-                  'Titan Email',
-                  'Versand von Registrierungscodes, Codes zum Zurücksetzen des Passworts und Sammlungsexporten sowie Empfang der E-Mails, die du uns schickst.',
+                  'Render',
+                  'App-Server und Datenbank (Region: Oregon, USA) und Hosting von app.mondextcg.com.',
+                ],
+                [
+                  'Cloudflare',
+                  'Liefert das Erkennungspaket an dein Handy aus und leitet Anfragen an api.mondextcg.com an unseren Server weiter. Cloudflare sieht dabei deine IP-Adresse.',
+                ],
+                [
+                  'Amazon Web Services',
+                  'Speichert unsere eigenen Kopien von Kartenbildern (Region: Frankfurt).',
+                ],
+                [
+                  'Titan',
+                  'Verschickt unsere E-Mails, etwa Codes für die Registrierung und zum Zurücksetzen des Passworts, und empfängt die E-Mails, die du uns schickst.',
                 ],
                 [
                   'Sentry',
-                  'Fehlerberichte unseres Servers, damit wir Probleme finden und beheben können. Namen, E-Mail-Adressen, Passwörter, Anmelde-Tokens und IP-Adressen werden entfernt, bevor ein Bericht gesendet wird.',
+                  'Erhält Fehlerberichte unseres Servers und der App, damit wir Probleme finden und beheben können. E-Mail-Adressen, Passwörter, Anmelde-Tokens, IP-Adressen und der Inhalt deiner Anfragen werden entfernt oder gar nicht erst gesendet.',
                 ],
                 [
-                  'Apple und Google',
-                  'Anmeldung, nur wenn du „Mit Apple anmelden“ oder „Mit Google anmelden“ wählst.',
+                  'Apple',
+                  'App Store und Abrechnung, Mitteilungen, DeviceCheck und „Mit Apple anmelden“, wenn du es wählst.',
                 ],
-                [
-                  'Apple App Store und Google Play',
-                  'Verkauf und Abrechnung von MonDex Plus, nach ihren eigenen Bedingungen und Datenschutzerklärungen.',
-                ],
+                ['Google', '„Mit Google anmelden“, nur wenn du es wählst.'],
                 [
                   'RevenueCat',
                   <>
                     Abo-Status für MonDex Plus (siehe{' '}
                     <a className="info-link" href="#plus">
-                      Abschnitt 6
-                    </a>
-                    ). RevenueCat, Inc., USA.
-                  </>,
-                ],
-                [
-                  'Apple Push Notification Service und Firebase Cloud Messaging',
-                  <>
-                    Zustellung von Preisalarm-Mitteilungen auf iPhone und Android (siehe{' '}
-                    <a className="info-link" href="#push">
-                      Abschnitt 8
+                      MonDex Plus und Käufe
                     </a>
                     ).
                   </>,
                 ],
-                [
-                  'Apple DeviceCheck',
-                  <>
-                    Zwei Bits pro iPhone für die Welcome Week und Einladungsprämien (siehe{' '}
-                    <a className="info-link" href="#plus">
-                      Abschnitt 6
-                    </a>
-                    ).
-                  </>,
-                ],
-                [
-                  'GitHub Pages',
-                  <>
-                    Hosting dieser Website (siehe{' '}
-                    <a className="info-link" href="#website">
-                      Abschnitt 2
-                    </a>
-                    ).
-                  </>,
-                ],
+                ['GitHub', 'Hosting dieser Website.'],
               ]}
             />
+            <h3>Kartenbilder</h3>
+            <p>
+              Kartenbilder und Set-Logos lädt die App direkt von den Servern, die sie anbieten:
+              pokemontcg.io, TCGplayer, TCGdex, scrydex, Limitless TCG (DigitalOcean), Amazon Web
+              Services und unserem eigenen Server. Kennen wir den Illustrator einer Karte nicht,
+              sieht die App in einer öffentlichen Kartenliste bei GitHub nach. Diese Anbieter sehen
+              deine IP-Adresse und welches Bild oder welche Liste geladen wird, aber nicht dein
+              MonDex-Konto.
+            </p>
             <h3>Kartendaten und Preise</h3>
             <p>
-              Unser Kartenkatalog und die Preise stammen von pokemontcg.io, pokemonpricetracker.com
-              und exchangerate.host. Unser Server ruft dort Kartendaten und Wechselkurse ab. Deine
+              Kartendaten, Preise und Wechselkurse holt unser Server von pokemontcg.io, TCGdex,
+              TCGplayer (über tcgcsv.com), pokemonpricetracker.com und open.er-api.com. Deine
               personenbezogenen Daten werden dabei nicht übermittelt.
             </p>
             <h3>Übermittlung ins Ausland</h3>
             <p>
-              Einige unserer Dienstleister sitzen außerhalb der EU und der Schweiz oder verarbeiten
-              Daten dort, vor allem in den USA: Render (App-Server und Datenbank), RevenueCat, Titan
-              (E-Mail), Sentry (Fehlerberichte), Apple (App Store, Mitteilungen, „Mit Apple
-              anmelden“), Google (Google-Anmeldung, Mitteilungen auf Android, Google Play Billing)
-              und GitHub (Hosting der Website).
+              Die meisten dieser Dienstleister sitzen außerhalb der EU und der Schweiz oder
+              verarbeiten Daten dort, vor allem in den USA: Render, Cloudflare, Amazon Web Services,
+              Sentry, Apple, Google, RevenueCat und GitHub. Titan hat seinen Sitz auf den
+              Kaimaninseln.
             </p>
             <p>
               Ist der Empfänger unter dem EU-US Data Privacy Framework (und für Daten aus der
@@ -948,10 +1136,17 @@ const copy: Record<Locale, PrivacyCopy> = {
             <p>Wir schreiben dir nur, wenn es einen Grund gibt:</p>
             <ul>
               <li>ein Code zur Bestätigung deiner E-Mail-Adresse, wenn du dich registrierst</li>
+              <li>
+                ein Hinweis, wenn es für die Adresse, die du registrierst, schon ein Konto gibt
+              </li>
               <li>ein Code, wenn du dein Passwort zurücksetzt</li>
-              <li>dein Sammlungsexport, wenn du ihn anforderst</li>
+              <li>
+                eine Nachricht, wenn MonDex für Android erscheint und du sie auf dieser Website
+                angefordert hast
+              </li>
+              <li>eine Antwort, wenn du uns schreibst</li>
             </ul>
-            <p>Es gibt keine Marketing-E-Mails.</p>
+            <p>Darüber hinaus gibt es keine Werbe-E-Mails.</p>
           </>
         ),
       },
@@ -961,29 +1156,44 @@ const copy: Record<Locale, PrivacyCopy> = {
         body: (
           <Rows
             items={[
-              ['Konto und Sammlung', 'Bis du sie löschst.'],
+              [
+                'Konto und Sammlung',
+                'Bis du sie löschst. Der Verlauf deiner Zugänge, Abgänge und Verkäufe bleibt, bis du dein Konto löschst.',
+              ],
+              ['Listen, Favoriten, Erfolge und Einstellungen', 'Bis du dein Konto löschst.'],
               ['Registrierungscodes', 'Laufen nach 15 Minuten ab.'],
               ['Codes zum Zurücksetzen des Passworts', 'Laufen nach 30 Minuten ab.'],
+              ['Scan-Ergebnisse', '180 Tage.'],
+              ['Schritte auf der MonDex-Plus-Seite und Angaben zu Importen', '400 Tage.'],
               [
                 'MonDex-Plus-Status',
                 <>
                   Solange dein Konto besteht. Das Löschen deines MonDex-Kontos löscht deine
-                  Kaufhistorie bei RevenueCat nicht; sie bleibt unter deiner anonymen App-Nutzer-ID
-                  gespeichert. Schreib uns an <Mail subject="Datenanfrage" />, dann lassen wir sie
-                  auch dort löschen.
+                  Kaufhistorie bei RevenueCat nicht; sie bleibt dort unter der ID deines früheren
+                  Kontos gespeichert. Schreib uns an <Mail subject="Datenanfrage" />, dann lassen
+                  wir sie auch dort löschen.
                 </>,
               ],
-              [
-                'Welcome Week und Einladungen',
-                <>Solange dein Konto besteht. Löschst du dein Konto, werden sie sofort gelöscht.</>,
-              ],
-              ['DeviceCheck-Bits', 'Bei Apple zum Gerät gespeichert, nicht bei deinem Konto.'],
+              ['Welcome Week und Einladungen', 'Bis du dein Konto löschst.'],
+              ['DeviceCheck', 'Bei Apple zum Gerät gespeichert, nicht bei deinem Konto.'],
               ['Preisalarme', 'Bis du den Alarm entfernst oder dein Konto löschst.'],
               [
-                'Push-Tokens',
-                'Bis du dich auf diesem Handy abmeldest, Apple bzw. Google das Token als ungültig melden oder du dein Konto löschst.',
+                'Geräte-Token für Mitteilungen',
+                'Bis du dich auf diesem Handy abmeldest, Apple das Token als ungültig meldet oder du dein Konto löschst.',
               ],
-              ['Server-Logs', '7 Tage.'],
+              ['Problemmeldungen aus der App', 'Bis du dein Konto löschst.'],
+              [
+                'E-Mail-Adresse für die Android-Nachricht',
+                'Bis die Nachricht verschickt ist oder du deine Einwilligung widerrufst.',
+              ],
+              [
+                'Server-Logs',
+                'Höchstens 30 Tage. Darin stehen zum Beispiel deine IP-Adresse, der Zeitpunkt und die aufgerufene Adresse.',
+              ],
+              [
+                'Sicherungskopien der Datenbank',
+                'Gelöschte Daten können noch bis zu 7 Tage in Sicherungskopien stehen.',
+              ],
             ]}
           />
         ),
@@ -995,35 +1205,33 @@ const copy: Record<Locale, PrivacyCopy> = {
           <>
             <p>Das meiste kannst du direkt in der App selbst erledigen:</p>
             <ul>
-              <li>
-                Deine Sammlung als CSV oder JSON exportieren oder dir eine CSV-Datei per E-Mail
-                schicken lassen.
-              </li>
+              <li>Deine Sammlung als CSV oder JSON exportieren.</li>
               <li>Dein Profil jederzeit bearbeiten.</li>
               <li>
                 Dein Konto deaktivieren. Das lässt sich rückgängig machen: Wenn du dich wieder
                 anmeldest, ist es wieder da.
               </li>
               <li>
-                Dein Konto endgültig löschen. Dabei werden deine Sammlung und deine Anmeldedaten
-                entfernt. Wenn du „Mit Apple anmelden“ nutzt, widerrufen wir außerdem den Zugriff
-                von MonDex bei Apple.
+                Dein Konto endgültig löschen. Dabei werden deine Sammlung, deine Anmeldedaten und
+                die Statistik zu deinem Konto entfernt. Wenn du „Mit Apple anmelden“ nutzt,
+                widerrufen wir außerdem den Zugriff von MonDex bei Apple.
               </li>
               <li>
-                MonDex Plus in den Einstellungen deines App-Store- oder Google-Play-Kontos kündigen.
-                Das Löschen deines MonDex-Kontos kündigt kein Store-Abo.
+                MonDex Plus in den Einstellungen deines iPhones kündigen. Das Löschen deines
+                MonDex-Kontos kündigt kein Abo.
               </li>
               <li>
-                Mitteilungen in den Einstellungen deines Handys ausschalten und Preisalarme in der
-                App entfernen.
+                Neuigkeiten in der App und Mitteilungen in den Einstellungen deines Handys
+                ausschalten und Preisalarme entfernen.
               </li>
             </ul>
             <p>
               Du kannst uns auch an <Mail subject="Datenanfrage" /> schreiben, um deine Daten
-              einzusehen, zu berichtigen, zu löschen oder mitzunehmen oder um der Nutzung zu
-              widersprechen. Außerdem hast du das Recht, dich bei einer Datenschutzbehörde zu
-              beschweren, insbesondere in dem EU-Land, in dem du lebst, oder, wenn du in der Schweiz
-              lebst, beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB).
+              einzusehen, zu berichtigen, zu löschen oder mitzunehmen, um ihre Nutzung einschränken
+              zu lassen, um ihr zu widersprechen oder um eine Einwilligung zu widerrufen. Außerdem
+              hast du das Recht, dich bei einer Datenschutzbehörde zu beschweren, insbesondere in
+              dem EU-Land, in dem du lebst, oder, wenn du in der Schweiz lebst, beim Eidgenössischen
+              Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB).
             </p>
           </>
         ),
@@ -1032,25 +1240,44 @@ const copy: Record<Locale, PrivacyCopy> = {
         id: 'security',
         title: 'Sicherheit',
         body: (
-          <>
-            <p>
-              Alle Verbindungen laufen über HTTPS. Passwörter werden nur als Hash gespeichert, Codes
-              funktionieren nur einmal, und deine Anmelde-Tokens liegen im sicheren Speicher deines
-              Handys.
-            </p>
-          </>
+          <p>
+            Alle Verbindungen laufen über HTTPS. Passwörter werden nur als Hash gespeichert, Codes
+            funktionieren nur einmal, und dein Anmelde-Token liegt im sicheren Speicher deines
+            Handys.
+          </p>
         ),
       },
       {
         id: 'children',
         title: 'Kinder',
         body: (
+          <p>
+            Für ein MonDex-Konto musst du mindestens 16 Jahre alt sein. Bist du jünger, brauchst du
+            die Zustimmung deiner Eltern oder Erziehungsberechtigten. Wenn du glaubst, dass uns ein
+            Kind unter 16 Jahren ohne diese Zustimmung personenbezogene Daten gegeben hat, schreib
+            uns an <Mail subject="Datenschutz" />, dann löschen wir sie.
+          </p>
+        ),
+      },
+      {
+        id: 'contact',
+        title: 'Kontaktaufnahme',
+        body: (
           <>
             <p>
-              Für ein MonDex-Konto musst du mindestens 16 Jahre alt sein. Bist du jünger, brauchst
-              du die Zustimmung deiner Eltern oder Erziehungsberechtigten. Wenn du glaubst, dass uns
-              ein Kind unter 16 Jahren ohne diese Zustimmung personenbezogene Daten gegeben hat,
-              schreib uns an <Mail subject="Datenschutz" />, dann löschen wir sie.
+              Kontaktlinks auf dieser Website öffnen dein eigenes E-Mail-Programm. Wenn du uns
+              schreibst, nutzen wir deine E-Mail-Adresse und deine Nachricht, um dir zu antworten.
+              Sende nur Angaben, die zum Verständnis nötig sind, und niemals dein Passwort.
+            </p>
+            <p>
+              E-Mails, die du uns schickst, werden bei unserem E-Mail-Anbieter Titan empfangen und
+              gespeichert. Wir löschen sie nicht nach einer festen Frist. Wenn wir deine E-Mails
+              löschen sollen, sag uns einfach Bescheid.
+            </p>
+            <p>
+              Meldest du in der App ein Problem, speichern wir deine Nachricht bei deinem Konto und
+              schicken sie zusätzlich an unser eigenes Postfach, mit deinem Namen und deiner
+              E-Mail-Adresse, damit wir dir antworten können.
             </p>
           </>
         ),
@@ -1059,13 +1286,11 @@ const copy: Record<Locale, PrivacyCopy> = {
         id: 'changes',
         title: 'Änderungen dieser Erklärung',
         body: (
-          <>
-            <p>
-              Wenn wir diese Erklärung ändern, aktualisieren wir das Datum oben auf dieser Seite.
-              Wenn eine Änderung für den Umgang mit deinen Daten wichtig ist, sagen wir dir
-              zusätzlich in der App Bescheid.
-            </p>
-          </>
+          <p>
+            Wenn wir diese Erklärung ändern, aktualisieren wir das Datum oben auf dieser Seite. Ist
+            eine Änderung für den Umgang mit deinen Daten wichtig, sagen wir dir zusätzlich in der
+            App oder per E-Mail Bescheid.
+          </p>
         ),
       },
     ],
@@ -1075,45 +1300,6 @@ const copy: Record<Locale, PrivacyCopy> = {
 export default function PrivacyPage() {
   const { locale } = useLanguage();
   const c = copy[locale];
-  const contactSection: InfoSection =
-    locale === 'en'
-      ? {
-          id: 'contact',
-          title: 'Contacting us',
-          body: (
-            <>
-              <p>
-                Contact links open your own email app. This website does not send a message until
-                you choose to send it. When you email MonDex, your email address and the contents of
-                your message are used to handle your enquiry. Only include the information needed to
-                explain the issue; never send your password.
-              </p>
-              <p>
-                Emails you send us are received and stored by our email provider, Titan. We don’t
-                delete them after a fixed period. If you’d like us to delete your emails, just ask.
-              </p>
-            </>
-          ),
-        }
-      : {
-          id: 'contact',
-          title: 'Kontaktaufnahme',
-          body: (
-            <>
-              <p>
-                Kontaktlinks öffnen dein eigenes E-Mail-Programm. Die Website verschickt keine
-                Nachricht. Erst wenn du sie selbst absendest, erhält MonDex deine E-Mail-Adresse und
-                den Inhalt zur Bearbeitung deiner Anfrage. Sende nur Angaben, die zum Verständnis
-                des Anliegens nötig sind, und niemals dein Passwort.
-              </p>
-              <p>
-                E-Mails, die du uns schickst, werden bei unserem E-Mail-Anbieter Titan empfangen und
-                gespeichert. Wir löschen sie nicht nach einer festen Frist. Wenn wir deine E-Mails
-                löschen sollen, sag uns einfach Bescheid.
-              </p>
-            </>
-          ),
-        };
   return (
     <>
       <InfoIntro label={c.label} title={c.title}>
@@ -1129,7 +1315,7 @@ export default function PrivacyPage() {
         <h2 id="privacy-summary-title">{c.summaryTitle}</h2>
         <p>{c.summary}</p>
       </aside>
-      <InfoSections sections={[...c.sections, contactSection]} toc={c.toc} />
+      <InfoSections sections={c.sections} toc={c.toc} />
     </>
   );
 }

@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import type { Locale } from '@/lib/messages';
 import { useLanguage } from '../Language';
 import { Arrow } from '../Primitives';
+import { homeCopy } from '@/home/copy';
 import { contactEmail, mailto } from '@/lib/site-content';
 
 export const operator = {
@@ -13,10 +14,11 @@ export const operator = {
   phone: '+383 44 871 333',
   register: '',
   responsible: 'Vigan Mustafa',
+  appStoreSeller: 'Vigan Mustafa',
 };
 export const COPYRIGHT_YEAR = '2026';
-export const PRIVACY_LAST_UPDATED = '2026-12-27';
-export const TERMS_LAST_UPDATED = '2026-09-30';
+export const PRIVACY_LAST_UPDATED = '2026-12-28';
+export const TERMS_LAST_UPDATED = '2026-12-28';
 
 export function Fill({ children }: { children: string }) {
   return /^\[[\s\S]*\]$/.test(children.trim()) ? (
@@ -37,22 +39,10 @@ export function formatDate(value: string, locale: Locale) {
     <Fill>{value}</Fill>
   );
 }
+/** The same notice as in the footer of every page. */
 export const trademark: Record<Locale, ReactNode> = {
-  en: (
-    <>
-      Pokémon and all related names, characters and card images are trademarks of Nintendo,
-      Creatures Inc., GAME FREAK inc. and The Pokémon Company. MonDex is an independent fan-made
-      collector’s app and is not affiliated with, sponsored or endorsed by them.
-    </>
-  ),
-  de: (
-    <>
-      Pokémon und alle damit verbundenen Namen, Figuren und Kartenbilder sind Marken von Nintendo,
-      Creatures Inc., GAME FREAK inc. und The Pokémon Company. MonDex ist eine unabhängige, von Fans
-      entwickelte Sammler-App und steht in keiner Verbindung zu diesen Unternehmen. Sie wird von
-      ihnen weder gesponsert noch unterstützt.
-    </>
-  ),
+  en: homeCopy.en.footer.legal,
+  de: homeCopy.de.footer.legal,
 };
 export const Mail = ({ subject }: { subject?: string }) => (
   <a href={mailto(subject)}>{contactEmail}</a>
@@ -62,9 +52,12 @@ export const Out = ({ href, children }: { href: string; children: ReactNode }) =
     {children}
   </a>
 );
+/** A link to another information page, in the reader's language. */
 export function Local({ to, children }: { to: string; children: ReactNode }) {
+  const { locale } = useLanguage();
   const [path, hash] = to.split('#');
-  return <a href={`${path.replace(/\/$/, '')}/${hash ? `#${hash}` : ''}`}>{children}</a>;
+  const page = `${locale === 'de' ? '/de' : ''}${path.replace(/\/$/, '')}/`;
+  return <a href={`${page}${hash ? `#${hash}` : ''}`}>{children}</a>;
 }
 export function InfoIntro({
   label,
