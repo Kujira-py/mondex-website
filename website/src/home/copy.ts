@@ -88,10 +88,10 @@ export const homeCopy = {
         number: '205/165',
         set: '151',
         boxes: [
-          ['TCGplayer', '$32.00', 'Market price'],
+          ['TCGplayer', '$32', 'Market price'],
           ['Cardmarket', '€27.86', 'Price trend'],
-          ['eBay', '$56.00', 'PSA 9 · sold yesterday'],
-          ['PSA 10', '$118.00', 'Sold 12 Dec'],
+          ['eBay', '$56', 'PSA 9 · sold yesterday'],
+          ['PSA 10', '$118', 'Sold 12 Dec'],
         ] as (readonly [string, string, string])[],
       },
       alerts: {
@@ -326,9 +326,9 @@ export const homeCopy = {
         set: '151',
         boxes: [
           ['Cardmarket', '27,86 €', 'Preistrend'],
-          ['TCGplayer', '30,00 €', 'Marktpreis'],
-          ['eBay', '52,00 €', 'PSA 9 · gestern verkauft'],
-          ['PSA 10', '109,00 €', 'Verkauft am 12. Dez.'],
+          ['TCGplayer', '30 €', 'Marktpreis'],
+          ['eBay', '52 €', 'PSA 9 · gestern verkauft'],
+          ['PSA 10', '109 €', 'Verkauft am 12. Dez.'],
         ] as (readonly [string, string, string])[],
       },
       alerts: {

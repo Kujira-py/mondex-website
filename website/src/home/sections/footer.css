@@ -17,6 +17,7 @@
 .ft-tagline {
   color: var(--muted);
   max-width: 22ch;
+  text-wrap: balance;
 }
 .ft nav > p {
   margin-bottom: 8px;
