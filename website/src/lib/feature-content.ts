@@ -113,7 +113,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
         ],
         [
           'Which phones does it run on?',
-          'MonDex is on the App Store for iPhone with iOS 15.1 or later. Android follows soon.',
+          'MonDex is on the App Store for iPhone with iOS 15.1 or later. An Android version is in the works.',
         ],
         [
           'Does it work with other card games?',
@@ -191,7 +191,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
       faq: [
         [
           'Ist der Pokémon-Karten-Scanner kostenlos?',
-          'MonDex lädst du kostenlos, und Sammeln ist kostenlos. In deiner Welcome Week hast du MonDex Plus ab dem ersten Scan 7 Tage gratis; danach braucht das Scannen MonDex Plus: 3,99 € im Monat oder 29,99 € im Jahr.',
+          'MonDex lädst du kostenlos, und Sammeln ist kostenlos. In deiner Welcome Week hast du MonDex Plus ab dem ersten Scan 7 Tage gratis; danach braucht das Scannen MonDex Plus: 3,99 € im Monat oder 29,99 € im Jahr.',
         ],
         [
           'Wie schnell erkennt MonDex eine Karte?',
@@ -211,7 +211,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
         ],
         [
           'Auf welchen Handys läuft der Scanner?',
-          'MonDex gibt es im App Store fürs iPhone ab iOS 15.1. Android folgt bald.',
+          'MonDex gibt es im App Store fürs iPhone ab iOS 15.1. Eine Version für Android ist in Arbeit.',
         ],
         [
           'Kann ich auch andere Sammelkarten scannen?',
@@ -354,7 +354,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
           title: 'Warum Cardmarket, TCGplayer und eBay abweichen',
           paragraphs: [
             'Cardmarket ist der wichtigste Marktplatz in Europa; der Trendpreis ist in Euro und folgt den Verkäufen dort. Der TCGplayer-Marktpreis folgt Verkäufen in den USA, in Dollar. Verkäufe bei eBay zeigen, wofür einzelne Karten tatsächlich weggegangen sind, viele davon gegradet. Ein Angebot ist ein Wunschpreis, kein Wert: Was eine Karte zuletzt gebracht hat, sagt mehr als das, was jemand verlangt.',
-            'MonDex zeigt sie nebeneinander. TCGplayer und eBay erscheinen in deiner Währung; Cardmarket bleibt in Euro.',
+            'MonDex zeigt sie nebeneinander. TCGplayer und eBay erscheinen in deiner Währung; Cardmarket bleibt in Euro, bei anderer Währung mit umgerechnetem Wert daneben.',
           ],
         },
         {
@@ -515,7 +515,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
       faq: [
         [
           'Ist die Sammlungsverwaltung kostenlos?',
-          'Ja. Pokédex, Sets, Listen, Preise und Exporte sind kostenlos. MonDex Plus bringt das Scannen nach deiner Welcome Week (7 Tage Plus ab dem ersten Scan), mehr Preisalarme und automatische Listen und tiefere Einblicke.',
+          'Ja. Pokédex, Sets, Listen, Preise und Exporte sind kostenlos. MonDex Plus bringt das Scannen nach deiner Welcome Week (7 Tage Plus ab dem ersten Scan), mehr Preisalarme und automatische Listen sowie tiefere Einblicke.',
         ],
         [
           'Kann ich meine Sammlung aus einer anderen App übernehmen?',
@@ -681,7 +681,7 @@ export const featureContent: Record<GuideId, Record<Locale, FeatureCopy>> = {
         ],
         [
           'Ist das kostenlos?',
-          'MonDex lädst du kostenlos. In deiner Welcome Week hast du MonDex Plus ab dem ersten Scan 7 Tage gratis; danach braucht das Scannen MonDex Plus: 3,99 € im Monat oder 29,99 € im Jahr.',
+          'MonDex lädst du kostenlos. In deiner Welcome Week hast du MonDex Plus ab dem ersten Scan 7 Tage gratis; danach braucht das Scannen MonDex Plus: 3,99 € im Monat oder 29,99 € im Jahr.',
         ],
       ],
     },

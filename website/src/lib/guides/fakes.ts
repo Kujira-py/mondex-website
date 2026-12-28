@@ -151,7 +151,7 @@ export const fakes: Record<Locale, FeatureCopy> = {
       {
         title: 'Wenn du unsicher bist',
         paragraphs: [
-          'Zeig die Karte in einem Kartenladen oder erfahrenen Sammlern, oder schick eine wertvolle an eine Grading-Firma. Verwechsle Druckfehler nicht mit Fälschungen: Auch echte Karten können schief zentriert sein oder Farbflecken haben. Hast du eine Fälschung gekauft, wende dich an den Verkäufer, nutze den Käuferschutz der Plattform oder des Zahlungsdienstes und heb deine Fotos auf.',
+          'Lass die Karte in einem Kartenladen oder von erfahrenen Sammlern ansehen, oder schick eine wertvolle an eine Grading-Firma. Verwechsle Druckfehler nicht mit Fälschungen: Auch echte Karten können schief zentriert sein oder Farbflecken haben. Hast du eine Fälschung gekauft, wende dich an den Verkäufer, nutze den Käuferschutz der Plattform oder des Zahlungsdienstes und heb deine Fotos auf.',
         ],
       },
       {

@@ -273,7 +273,7 @@ export const homeCopy = {
       ],
       screen: {
         label:
-          'Beispiel: MonDex erkennt nacheinander Glurak-ex, Mew-ex und Pikachu und zählt ihren Wert zusammen, 425 €.',
+          'Beispiel: MonDex erkennt nacheinander Glurak-ex, Mew-ex und Pikachu und zählt ihren Wert zusammen, 425 €.',
         modes: ['Auto', 'Stapel'],
         found: 'Karte erkannt',
         cards: [
@@ -334,9 +334,9 @@ export const homeCopy = {
       alerts: {
         title: 'Preisalarm für Karten, auf die du wartest',
         body: 'MonDex prüft die Preise jeden Tag und schickt dir eine Mitteilung, wenn eine Karte dein Ziel erreicht.',
-        push: ['Preisalarm: Glurak-ex', 'Jetzt 325 € – über deinem Ziel von 300 €.', 'jetzt'],
+        push: ['Preisalarm: Glurak-ex', 'Jetzt 325 € – über deinem Ziel von 300 €.', 'jetzt'],
         tracker: ['Glurak-ex', 'Marktwert', '325 €', 'Wird verfolgt', 'Ziel erreicht'],
-        goal: 'Ziel 300 €',
+        goal: 'Ziel 300 €',
         target: 300,
         series: [268, 274, 265, 279, 271, 283, 276, 288, 281, 294, 289, 309, 325],
       },
@@ -422,7 +422,7 @@ export const homeCopy = {
       items: [
         [
           'Was kostet MonDex?',
-          'Sammeln ist kostenlos: Pokédex, Sets, Listen, Preise und Exporte. Scannen ist ab deinem ersten Scan 7 Tage gratis. Danach gehören Scannen, mehr Preisalarme und tiefere Einblicke zu MonDex Plus, für 3,99 € im Monat oder 29,99 € im Jahr.',
+          'Sammeln ist kostenlos: Pokédex, Sets, Listen, Preise und Exporte. Scannen ist ab deinem ersten Scan 7 Tage gratis. Danach gehören Scannen, mehr Preisalarme und tiefere Einblicke zu MonDex Plus, für 3,99 € im Monat oder 29,99 € im Jahr.',
         ],
         [
           'Erkennt MonDex deutsche Karten?',

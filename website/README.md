@@ -57,8 +57,8 @@ Invitations are accepted on app.mondextcg.com. Older links (`mondextcg.com/i/<co
 
 ## Search (SEO)
 
-- **Pages in both languages:** the home page (`/`, `/de/`) and the guides, each with a German URL of its own: `/pokemon-tcg-scanner/` ↔ `/de/pokemon-karten-scanner/`, `/pokemon-card-value/` ↔ `/de/pokemon-karten-wert/`, `/pokemon-card-collection-tracker/` ↔ `/de/pokemon-karten-sammlung/`, `/japanese-pokemon-card-scanner/` ↔ `/de/japanische-pokemon-karten-scannen/` (`src/lib/guides.ts`). They link each other with hreflang (`de`, `en`, `x-default`), in the page head and the sitemap. On these pages the URL decides the language; contact and legal pages have a German address under `/de/` too.
-- **Guides** (`src/lib/feature-content.ts`): title (~60 characters), description (~155), h1, sections and FAQ per language. Value searches are far larger than scanner searches (DE "pokemon karten wert" ~70× "pokemon karten scanner", Google Trends, Oct 2026), hence the value guide.
+- **Pages in both languages:** the home page (`/`, `/de/`) and the guides, each with a German URL of its own: `/pokemon-tcg-scanner/` ↔ `/de/pokemon-karten-scanner/`, `/pokemon-card-value/` ↔ `/de/pokemon-karten-wert/`, `/pokemon-card-collection-tracker/` ↔ `/de/pokemon-karten-sammlung/`, `/japanese-pokemon-card-scanner/` ↔ `/de/japanische-pokemon-karten-scannen/`, `/identify-pokemon-card/` ↔ `/de/pokemon-karte-bestimmen/`, `/1st-edition-shadowless-unlimited/` ↔ `/de/pokemon-1-edition-shadowless-unlimited/`, `/fake-pokemon-cards/` ↔ `/de/gefaelschte-pokemon-karten-erkennen/` (`src/lib/guides.ts`). They link each other with hreflang (`de`, `en`, `x-default`), in the page head and the sitemap. On these pages the URL decides the language; contact and legal pages have a German address under `/de/` too.
+- **Guides** (`src/lib/feature-content.ts`, `src/lib/guides/`): title (~60 characters), description (~155), h1, sections and FAQ per language.
 - **Structured data** (`src/lib/structured-data.ts`): Organization, WebSite, MobileApplication (free download and both Plus prices as shown on the page), FAQPage on the home page; WebPage + BreadcrumbList + FAQPage on guides. Only facts the page shows; no ratings until the App Store has real ones.
 - `lang="de"` is written into German pages by `scripts/prepare-pages.mjs` (the root layout renders `en`); old German URLs redirect to their German page.
 - Link previews and `public/favicon.ico`: `node scripts/make-og.mjs` (needs Google Chrome). Networks keep a preview for a while; their debugging tools fetch it again.
@@ -66,4 +66,4 @@ Invitations are accepted on app.mondextcg.com. Older links (`mondextcg.com/i/<co
 - **Old addresses:** `scripts/redirects.mjs` writes forwarding pages for addresses of the earlier website (`/en/…`, the binder page, `/privacy/` …).
 - `public/llms.txt`: a few facts and links for AI tools; keep it in step with the pages.
 - After each deploy the workflow sends the sitemap's URLs to IndexNow (Bing, and the AI search tools built on it). Google reads the sitemap through Search Console (URL-prefix property, verified by the meta tag in `src/app/layout.tsx`).
-- No superlatives we cannot prove (German UWG) and no competitor names.
+- No superlatives and no names of other collecting apps.

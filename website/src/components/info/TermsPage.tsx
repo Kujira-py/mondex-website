@@ -532,7 +532,7 @@ const copy: Record<Locale, TermsCopy> = {
             </p>
             <h3>Preis</h3>
             <p>
-              MonDex Plus kostet 3,99 € im Monat oder 29,99 € im Jahr. Außerhalb des Euroraums zeigt
+              MonDex Plus kostet 3,99 € im Monat oder 29,99 € im Jahr. Außerhalb des Euroraums zeigt
               dir der App Store den Preis in deiner Währung. Es gilt der Preis, den der App Store
               vor dem Kauf anzeigt, einschließlich einer etwaigen Umsatzsteuer.
             </p>

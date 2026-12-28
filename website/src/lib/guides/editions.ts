@@ -44,7 +44,7 @@ export const editions: Record<Locale, FeatureCopy> = {
       {
         title: 'What Shadowless means',
         paragraphs: [
-          'The first English Base Set printings had no shadow next to the artwork and slightly thinner text for HP and attacks. All English 1st Edition Base Set cards are shadowless, but a shadowless card without the stamp is not 1st Edition.',
+          'The first English Base Set printings had no shadow next to the artwork and slightly thinner text for HP and attacks. English 1st Edition Base Set cards are shadowless (the exception is Machamp from the two-player starter set, which also exists with a shadow), but a shadowless card without the stamp is not 1st Edition.',
           'Trainer and Energy cards are harder to judge by the shadow, so use the copyright line. Jungle and Fossil have no Shadowless printing: there you only check for the stamp.',
         ],
       },
@@ -64,7 +64,7 @@ export const editions: Record<Locale, FeatureCopy> = {
       {
         title: 'Value, fakes and MonDex',
         paragraphs: [
-          'A stamp can be worth many times the Unlimited price, so it is also faked. A stamp in the wrong place, raised or glossy ink, or an English Base Set stamp on a card with a shadow are warning signs. One exception to the “rare stamp” rule: Machamp with a 1st Edition stamp came in the two-player starter set, so it is common.',
+          'A stamp can be worth many times the Unlimited price, so it is also faked. A stamp in the wrong place, raised or glossy ink, or an English Base Set stamp on a card with a shadow are warning signs. Machamp is the exception: it exists with a stamp and a shadow. One exception to the “rare stamp” rule: Machamp with a 1st Edition stamp came in the two-player starter set, so it is far more common than other 1st Edition cards.',
           'MonDex keeps 1st Edition and Shadowless as separate printings, each with its own price where one is available. It cannot reliably tell a 1st Edition from an Unlimited copy in a photo, and it does not pick 1st Edition by itself. Choose the printing yourself.',
         ],
       },
@@ -76,7 +76,7 @@ export const editions: Record<Locale, FeatureCopy> = {
       ],
       [
         'Is every Shadowless card a 1st Edition?',
-        'No. 1st Edition cards are shadowless in the English Base Set, but Shadowless cards without a stamp are a separate, later printing.',
+        'No. 1st Edition cards of the English Base Set are shadowless (Machamp also exists with a shadow), but Shadowless cards without a stamp are a separate, later printing.',
       ],
       [
         'My card says 1999-2000. Is it a first print?',
@@ -135,7 +135,7 @@ export const editions: Record<Locale, FeatureCopy> = {
       {
         title: 'Was Shadowless bedeutet',
         paragraphs: [
-          'Die ersten englischen Drucke des Basis-Sets hatten keinen Schatten neben dem Bild und etwas dünnere Schrift bei HP und Attacken. Alle englischen Basis-Set-Karten der 1. Edition sind auch shadowless, aber eine Karte ohne Schatten und ohne Stempel ist keine 1. Edition.',
+          'Die ersten englischen Drucke des Basis-Sets hatten keinen Schatten neben dem Bild und etwas dünnere Schrift bei HP und Attacken. Die englischen Basis-Set-Karten der 1. Edition sind auch shadowless (Ausnahme: Machomei aus dem Zwei-Spieler-Starterset gibt es auch mit Schatten), aber eine Karte ohne Schatten und ohne Stempel ist keine 1. Edition.',
           'Bei Trainer- und Energiekarten hilft der Schatten weniger, hier zählt die Copyright-Zeile. Jungle und Fossil haben keinen Shadowless-Druck: Dort prüfst du nur den Stempel.',
         ],
       },
@@ -155,7 +155,7 @@ export const editions: Record<Locale, FeatureCopy> = {
       {
         title: 'Wert, Fälschungen und MonDex',
         paragraphs: [
-          'Der Stempel kann ein Vielfaches des Unlimited-Preises ausmachen, deshalb wird er auch gefälscht. Warnzeichen sind ein Stempel an der falschen Stelle, erhabene oder glänzende Farbe oder ein Stempel auf einer englischen Basis-Set-Karte mit Schatten. Eine Ausnahme von „selten“: Machomei mit Stempel lag dem englischen Zwei-Spieler-Starterset bei und ist deshalb häufig.',
+          'Der Stempel kann ein Vielfaches des Unlimited-Preises ausmachen, deshalb wird er auch gefälscht. Warnzeichen sind ein Stempel an der falschen Stelle, erhabene oder glänzende Farbe oder ein Stempel auf einer englischen Basis-Set-Karte mit Schatten. Machomei ist davon ausgenommen: Ihn gibt es mit Stempel und Schatten. Eine Ausnahme von „selten“: Machomei mit Stempel lag dem englischen Zwei-Spieler-Starterset bei und ist deshalb viel häufiger als andere Karten der 1. Edition.',
           'MonDex führt 1. Edition und Shadowless als eigene Varianten, mit eigenem Preis, wo es einen gibt. Am Foto kann es 1. Edition und Unlimited nicht sicher unterscheiden und wählt die 1. Edition auch nicht von sich aus. Stell die Variante selbst ein.',
         ],
       },
@@ -167,7 +167,7 @@ export const editions: Record<Locale, FeatureCopy> = {
       ],
       [
         'Ist jede Shadowless-Karte eine 1. Edition?',
-        'Nein. Die 1. Edition des englischen Basis-Sets ist shadowless, Karten ohne Schatten und ohne Stempel sind aber ein eigener, späterer Druck.',
+        'Nein. Die 1. Edition des englischen Basis-Sets ist shadowless (Machomei gibt es auch mit Schatten), Karten ohne Schatten und ohne Stempel sind aber ein eigener, späterer Druck.',
       ],
       [
         'Auf meiner Karte steht 1999-2000. Ist das ein früher Druck?',
