@@ -19,22 +19,8 @@ export const homeCopy = {
     },
     hero: {
       kicker: 'Pokémon card scanner for iPhone',
-      title: ['Scan your cards.', 'Complete your Pokédex.'],
+      title: ['Scan your cards.', 'Complete your\u00a0Pokédex.'],
       body: 'Hold a card up to your iPhone. MonDex recognises English, Japanese and German cards, shows what they’re worth and adds the Pokémon to your Pokédex.',
-    },
-    home: {
-      title: 'Home',
-      collection: 'Your collection',
-      cards: 'cards',
-      pokedex: 'Pokédex',
-      dexCount: '10 / 1,025',
-      edit: 'Edit Home',
-      continueLabel: 'Continue collecting',
-      path: 'Kanto Living Dex',
-      togo: '142 Pokémon to go',
-      viewDex: 'View Dex',
-      recent: 'Recently Added',
-      tabs: ['Home', 'Dex', 'Scan', 'Cards', 'Value'],
     },
     scan: {
       title: 'Hold the card up to your phone',
@@ -49,13 +35,22 @@ export const homeCopy = {
         ['Offline', 'Even with no signal, at a card show for example.'],
       ],
       screen: {
+        label:
+          'Example: MonDex recognises Charizard ex, Mew ex and Pikachu one after the other and adds them up to $460.',
         modes: ['Auto', 'Batch'],
+        found: 'Matched card',
         cards: [
           ['Charizard ex', '151 · 199/165', '$352'],
           ['Mew ex', '151 · 205/165', '$32'],
           ['Pikachu', '151 · 173/165', '$76'],
         ],
-        total: ['Auto', '1 card · $352', '2 cards · $384', '3 cards · $460'],
+        hint: [
+          'Hold one card in the frame',
+          '1 card scanned',
+          '2 cards scanned',
+          '3 cards scanned',
+        ],
+        total: ['$0', '$352', '$384', '$460'],
       },
       control: ['Pause animation', 'Play animation'],
     },
@@ -230,7 +225,7 @@ export const homeCopy = {
     store: {
       note: [
         'Free to download. Scan free for 7 days, then with MonDex Plus for $3.99 a month or $29.99 a year.',
-        'iPhone with iOS 15.1 or later',
+        'iPhone with iOS\u00a015.1 or later',
       ],
       qr: 'Scan with your iPhone',
       qrAlt: 'QR code: MonDex on the App Store',
@@ -263,22 +258,8 @@ export const homeCopy = {
     },
     hero: {
       kicker: 'Pokémon-Karten-Scanner fürs iPhone',
-      title: ['Scanne deine Karten.', 'Vervollständige deinen Pokédex.'],
+      title: ['Scanne deine Karten.', 'Vervollständige deinen\u00a0Pokédex.'],
       body: 'Halte eine Karte vors iPhone. MonDex erkennt deutsche, englische und japanische Karten, zeigt ihren Wert und trägt das Pokémon in deinen Pokédex ein.',
-    },
-    home: {
-      title: 'Start',
-      collection: 'Deine Sammlung',
-      cards: 'Karten',
-      pokedex: 'Pokédex',
-      dexCount: '10 / 1.025',
-      edit: 'Startseite bearbeiten',
-      continueLabel: 'Weitersammeln',
-      path: 'Kanto-Living-Dex',
-      togo: 'Noch 142 Pokémon',
-      viewDex: 'Zum Dex',
-      recent: 'Zuletzt hinzugefügt',
-      tabs: ['Start', 'Dex', 'Scannen', 'Karten', 'Wert'],
     },
     scan: {
       title: 'Halte die Karte vors Handy',
@@ -291,13 +272,22 @@ export const homeCopy = {
         ['Offline', 'Auch ohne Empfang, zum Beispiel auf der Kartenbörse.'],
       ],
       screen: {
+        label:
+          'Beispiel: MonDex erkennt nacheinander Glurak-ex, Mew-ex und Pikachu und zählt ihren Wert zusammen, 425 €.',
         modes: ['Auto', 'Stapel'],
+        found: 'Karte erkannt',
         cards: [
           ['Glurak-ex', '151 · 199/165', '325 €'],
           ['Mew-ex', '151 · 205/165', '30 €'],
           ['Pikachu', '151 · 173/165', '70 €'],
         ],
-        total: ['Auto', '1 Karte · 325 €', '2 Karten · 355 €', '3 Karten · 425 €'],
+        hint: [
+          'Halte eine Karte in den Rahmen',
+          '1 Karte gescannt',
+          '2 Karten gescannt',
+          '3 Karten gescannt',
+        ],
+        total: ['0 €', '325 €', '355 €', '425 €'],
       },
       control: ['Bewegung anhalten', 'Bewegung abspielen'],
     },
@@ -470,8 +460,8 @@ export const homeCopy = {
     },
     store: {
       note: [
-        'Kostenlos laden. 7 Tage gratis scannen, danach mit MonDex Plus für 3,99 € im Monat oder 29,99 € im Jahr.',
-        'iPhone ab iOS 15.1',
+        'Kostenlos laden. 7 Tage gratis scannen, danach mit MonDex Plus für 3,99\u00a0€ im Monat oder 29,99\u00a0€ im Jahr.',
+        'iPhone ab iOS\u00a015.1',
       ],
       qr: 'Mit dem iPhone scannen',
       qrAlt: 'QR-Code: MonDex im App Store',

@@ -1,5 +1,5 @@
 /* mondextcg.com home, part 1: tokens, type, navigation, holo cards, the
-   iPhone and the app's screens. Scenes are in scenes.css.
+   iPhone and the app's scanner. Scenes are in scenes.css.
    Phone-first. Motion only on transform and opacity, driven by classes and
    custom properties from motion.ts, and only under html.mx-motion (never
    with Reduce Motion: then every scene rests in its final state). */
@@ -484,7 +484,7 @@ html:has(.mx) {
       transparent 62%
     );
   mix-blend-mode: color-dodge;
-  opacity: calc(var(--h) * 0.85);
+  opacity: calc(var(--h) * 0.55);
   transform: translate(calc((var(--mx) - 50%) * -0.55), calc((var(--my) - 50%) * -0.35));
 }
 /* The light itself: a soft highlight right under the pointer. */
@@ -500,7 +500,7 @@ html:has(.mx) {
     rgba(255, 255, 255, 0) 100%
   );
   mix-blend-mode: soft-light;
-  opacity: var(--h);
+  opacity: calc(var(--h) * 0.75);
   transform: translate(calc(var(--mx) - 50%), calc(var(--my) - 50%)) scale(1.3);
 }
 .holo-card.is-tilting .holo-foil,
@@ -610,7 +610,7 @@ html:has(.mx) {
   inset: calc(var(--w) * 0.031);
   border-radius: calc(var(--w) * 0.155);
   overflow: hidden;
-  background: #f5f5f8;
+  background: #f3f2f7;
   box-shadow: 0 0 0 calc(var(--w) * 0.019) #050507;
   container-type: inline-size;
   isolation: isolate;
@@ -640,6 +640,13 @@ html:has(.mx) {
   scale: 0.48;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #3a4a7a, #0b0d18 60%);
+}
+.ip-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 .ip-glass {
   position: absolute;
@@ -720,741 +727,747 @@ html:has(.mx) {
   box-shadow: inset 0 0 0 calc(var(--pt) * 1.2) rgba(255, 255, 255, 0.5);
 }
 
-/* Home */
-.ap-home {
-  background: #f6f6f9;
-}
-.ap-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: calc(var(--pt) * 12) calc(var(--pt) * 22) 0;
-}
-.ap-title {
-  display: inline-flex;
-  align-items: center;
-  font-size: calc(var(--pt) * 36);
-  font-weight: 650;
-  letter-spacing: -0.045em;
-}
-.ap-orbit-o {
-  width: 0.62em;
-  height: 0.62em;
-  margin: 0.08em 0.02em 0;
-}
-.ap-avatar {
-  display: grid;
-  place-items: center;
-  width: calc(var(--pt) * 44);
-  height: calc(var(--pt) * 44);
-  border-radius: 50%;
-  background: #ebe9f5;
-  color: var(--a-violet);
-  font-weight: 650;
-  font-size: calc(var(--pt) * 17);
-}
-.ap-collection {
-  position: relative;
-  margin: calc(var(--pt) * 18) calc(var(--pt) * 22) 0;
-  height: calc(var(--pt) * 222);
-  padding: calc(var(--pt) * 22);
-  border-radius: calc(var(--pt) * 28);
-  background: linear-gradient(180deg, #ebebf0, #ffffff 70%);
-}
-.ap-collection small,
-.ap-goal small {
-  display: block;
-  font-size: calc(var(--pt) * 12);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--a-muted);
-  font-weight: 550;
-}
-.ap-collection p {
-  margin-top: calc(var(--pt) * 26);
-  font-size: calc(var(--pt) * 28);
-  color: var(--a-muted);
-}
-.ap-collection p b {
-  font-size: calc(var(--pt) * 64);
-  font-weight: 600;
-  color: var(--a-ink);
-  letter-spacing: -0.03em;
-}
-.ap-dexline {
-  display: flex;
-  justify-content: space-between;
-  width: 58%;
-  margin-top: calc(var(--pt) * 22);
-  font-size: calc(var(--pt) * 15);
-  color: var(--a-muted);
-}
-.ap-bar {
-  display: block;
-  height: calc(var(--pt) * 4);
-  margin-top: calc(var(--pt) * 10);
-  border-radius: 99px;
-  background: #e7e5ee;
-  overflow: hidden;
-}
-.ap-collection .ap-bar {
-  width: 58%;
-}
-.ap-bar i {
-  display: block;
-  height: 100%;
-  border-radius: 99px;
-  background: var(--a-violet);
-}
-.ap-minifan {
-  position: absolute;
-  right: calc(var(--pt) * 14);
-  top: calc(var(--pt) * 44);
-  width: calc(var(--pt) * 150);
-  height: calc(var(--pt) * 140);
-}
-.ap-minifan img {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: calc(var(--pt) * 76);
-  height: auto;
-  margin-left: calc(var(--pt) * -38);
-  border-radius: calc(var(--pt) * 4);
-  box-shadow: 0 calc(var(--pt) * 8) calc(var(--pt) * 16) rgba(30, 20, 60, 0.28);
-  transform-origin: 50% 100%;
-}
-.ap-minifan img:nth-child(1) {
-  transform: translateX(-30%) rotate(-12deg);
-}
-.ap-minifan img:nth-child(2) {
-  transform: translateX(30%) rotate(12deg);
-}
-.ap-minifan img:nth-child(3) {
-  z-index: 2;
-  transform: translateY(-6%);
-}
-.ap-dots {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: calc(var(--pt) * 22) calc(var(--pt) * 26) 0;
-  font-size: calc(var(--pt) * 15);
-  color: var(--a-muted);
-}
-.ap-dots > span:first-child {
-  display: flex;
-  gap: calc(var(--pt) * 7);
-}
-.ap-dots i {
-  width: calc(var(--pt) * 7);
-  height: calc(var(--pt) * 7);
-  border-radius: 50%;
-  background: #cfcdd8;
-}
-.ap-dots i.is-on {
-  background: #2b2a33;
-}
-.ap-goal {
-  margin: calc(var(--pt) * 26) calc(var(--pt) * 22) 0;
-  padding: calc(var(--pt) * 22);
-  border-radius: calc(var(--pt) * 28);
-  background: #fff;
-}
-.ap-goal small {
-  color: var(--a-violet);
-}
-.ap-goal-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-top: calc(var(--pt) * 14);
-  font-size: calc(var(--pt) * 15);
-  color: var(--a-muted);
-}
-.ap-goal-row > b {
-  font-size: calc(var(--pt) * 24);
-  font-weight: 600;
-  color: var(--a-ink);
-  letter-spacing: -0.03em;
-}
-.ap-goal-row span b {
-  font-size: calc(var(--pt) * 20);
-  color: var(--a-ink);
-  font-weight: 600;
-}
-.ap-ink {
-  color: var(--a-ink);
-}
-.ap-shadows {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: calc(var(--pt) * 14);
-  color: var(--a-muted);
-}
-.ap-shadows img {
-  width: calc(var(--pt) * 46);
-  height: calc(var(--pt) * 46);
-  filter: brightness(0);
-  opacity: 0.38;
-}
-.ap-recent {
-  margin: calc(var(--pt) * 26) 0 0 calc(var(--pt) * 22);
-}
-.ap-recent > b {
-  font-size: calc(var(--pt) * 24);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-.ap-recent div {
-  display: flex;
-  gap: calc(var(--pt) * 12);
-  margin-top: calc(var(--pt) * 14);
-}
-.ap-recent img {
-  width: calc(var(--pt) * 108);
-  height: auto;
-  border-radius: calc(var(--pt) * 6);
-}
-.ap-tabs {
-  position: absolute;
-  z-index: 6;
-  left: calc(var(--pt) * 18);
-  right: calc(var(--pt) * 18);
-  bottom: calc(var(--pt) * 26);
-  display: flex;
-  gap: calc(var(--pt) * 10);
-}
-.ap-tabs-pill {
-  flex: 1;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  height: calc(var(--pt) * 68);
-  padding: 0 calc(var(--pt) * 6);
-  border-radius: 999px;
-  background: rgba(252, 252, 255, 0.88);
-  box-shadow:
-    0 0 0 calc(var(--pt) * 1) rgba(0, 0, 0, 0.06),
-    0 calc(var(--pt) * 10) calc(var(--pt) * 26) rgba(30, 20, 60, 0.14);
-}
-.ap-tabs-pill span {
-  display: grid;
-  justify-items: center;
-  gap: calc(var(--pt) * 2);
-  padding: calc(var(--pt) * 6) calc(var(--pt) * 10);
-  border-radius: 999px;
-  font-size: calc(var(--pt) * 11);
-  font-weight: 550;
-}
-.ap-tabs-pill span.is-active {
-  color: var(--a-violet);
-  background: #ebe8f5;
-}
-.ap-tabs svg {
-  width: calc(var(--pt) * 25);
-  height: calc(var(--pt) * 25);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.ap-tabs-pill span.is-active svg {
-  fill: rgba(117, 84, 189, 0.85);
-}
-.ap-tabs-search {
-  display: grid;
-  place-items: center;
-  width: calc(var(--pt) * 68);
-  border-radius: 50%;
-  background: rgba(252, 252, 255, 0.88);
-  box-shadow: 0 0 0 calc(var(--pt) * 1) rgba(0, 0, 0, 0.06);
-}
-
-/* Scanner (Auto). Still, it shows the first card recognised. With motion it
-   plays a 10.5 s loop: three cards, 3 s each (card i waits i × 3 s), then the
-   full tray for a moment. Paused while off screen (.sc-stage[data-play]). */
+/* ——— The scanner in Auto ———
+   Sizes, colours and icons are the app's (ScanCameraStage, MonDexStreamView).
+   Still, it shows the end of a session: three cards laid down, the last one
+   outlined in green, all three filed. */
 .ap-scan {
-  color: #fff;
-  background:
-    radial-gradient(70% 40% at 30% 30%, rgba(255, 214, 170, 0.12), transparent 70%),
-    radial-gradient(90% 60% at 60% 60%, rgba(120, 100, 160, 0.2), transparent 70%),
-    linear-gradient(172deg, #2b2631, #141218 70%);
+  --glass: rgba(33, 30, 38, 0.74);
+  --hair: rgba(255, 255, 255, 0.13);
+  color: #f5f5f7;
+  background: #4b3627;
+}
+.ap-scan svg {
+  display: block;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+/* What the camera sees: a wooden table under a lamp. The dark edges above and
+   below keep the app's controls readable, as in the app. */
+.ap-scan-view {
+  position: absolute;
+  inset: 0;
+}
+.ap-scan-view > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .ap-scan::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    100deg,
-    rgba(255, 255, 255, 0.014) 0 2px,
-    transparent 2px 9px
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(11, 11, 15, 0.72), rgba(11, 11, 15, 0) 20%),
+    linear-gradient(0deg, rgba(11, 11, 15, 0.9) 6%, rgba(11, 11, 15, 0) 38%);
+}
+.ap-scan-card,
+.ap-scan-fly,
+.ap-scan-rest {
+  position: absolute;
+  left: calc(var(--pt) * 76);
+  top: calc(var(--pt) * 172);
+  width: calc(var(--pt) * 250);
+  height: calc(var(--pt) * 349);
+}
+/* No card yet: the outline waits in the middle. */
+.ap-scan-rest {
+  border: calc(var(--pt) * 3) solid rgba(240, 77, 88, 0.6);
+  border-radius: calc(var(--pt) * 17);
+  background: rgba(240, 77, 88, 0.05);
+  opacity: 0;
+}
+.ap-scan-card {
+  --turn: calc((var(--i) - 1) * 2.4deg - 0.8deg);
+  transform: rotate(var(--turn));
+}
+/* At rest only the last card lies there: the next one covers each before it. */
+.ap-scan-card:not(:nth-child(5)) {
+  opacity: 0;
+}
+.ap-scan-card .card-art,
+.ap-scan-fly .card-art {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 4.8% / 3.4%;
+  overflow: hidden;
+}
+/* The lamp stands on the upper left: a thin contact shadow, a soft one. */
+.ap-scan-card .card-art {
+  box-shadow:
+    calc(var(--pt) * 1) calc(var(--pt) * 2) calc(var(--pt) * 3) rgba(20, 10, 4, 0.55),
+    calc(var(--pt) * 9) calc(var(--pt) * 14) calc(var(--pt) * 26) rgba(20, 10, 4, 0.5);
+}
+.ap-scan-card .card-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 236, 208, 0.2),
+    rgba(255, 236, 208, 0) 40%,
+    rgba(24, 12, 6, 0.26)
   );
 }
+.ap-scan-card img,
+.ap-scan-fly img {
+  width: 100%;
+  height: 100%;
+}
+/* The outline, one layer per colour, so changing it is only a fade. */
+.ap-scan-card > i {
+  position: absolute;
+  inset: calc(var(--pt) * -4);
+  border: calc(var(--pt) * 3.5) solid;
+  border-radius: calc(var(--pt) * 17);
+  opacity: 0;
+}
+.ap-scan-card .is-red {
+  border-color: #f04d58;
+  background: rgba(240, 77, 88, 0.12);
+}
+.ap-scan-card .is-amber {
+  border-color: #fac44b;
+  background: rgba(250, 196, 75, 0.12);
+}
+.ap-scan-card .is-green {
+  border-color: #47d78e;
+  background: rgba(71, 215, 142, 0.12);
+  box-shadow: 0 0 calc(var(--pt) * 14) rgba(71, 215, 142, 0.6);
+}
+.ap-scan-card:nth-child(5) .is-green {
+  opacity: 1;
+}
+/* The recognised card on its way into the rail. */
+.ap-scan-fly {
+  z-index: 6;
+  opacity: 0;
+}
+
 .ap-scan-top {
   position: absolute;
   z-index: 3;
-  top: calc(var(--pt) * 62);
-  left: calc(var(--pt) * 20);
-  right: calc(var(--pt) * 20);
+  top: calc(var(--pt) * 68);
+  left: calc(var(--pt) * 14);
+  right: calc(var(--pt) * 14);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: calc(var(--pt) * 7);
+  height: calc(var(--pt) * 42);
 }
 .ap-round {
   display: grid;
   place-items: center;
-  width: calc(var(--pt) * 44);
-  height: calc(var(--pt) * 44);
+  width: calc(var(--pt) * 42);
+  height: calc(var(--pt) * 42);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.13);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 calc(var(--pt) * 0.7) var(--hair);
 }
 .ap-round svg {
-  width: calc(var(--pt) * 20);
-  height: calc(var(--pt) * 20);
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: calc(var(--pt) * 22);
+  height: calc(var(--pt) * 22);
 }
 .ap-scan-total {
-  display: inline-grid;
-  height: calc(var(--pt) * 36);
-  padding: 0 calc(var(--pt) * 16);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.13);
-  align-items: center;
-  justify-items: center;
-  font-size: calc(var(--pt) * 15);
+  position: absolute;
+  left: 50%;
+  top: calc(var(--pt) * 1);
+  width: calc(var(--pt) * 132);
+  height: calc(var(--pt) * 40);
+  margin-left: calc(var(--pt) * -66);
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--pt) * 23);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 calc(var(--pt) * 0.7) var(--hair);
+  font-size: calc(var(--pt) * 26);
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.ap-scan-total b {
+.ap-scan-total b,
+.ap-scan-hint span {
   grid-area: 1 / 1;
   white-space: nowrap;
-  font-weight: 600;
   opacity: 0;
 }
-.ap-scan-total b.is-first {
+.ap-scan-total b {
+  font-weight: 600;
+}
+.ap-scan-total b:last-child,
+.ap-scan-hint span:last-child {
   opacity: 1;
 }
-.ap-scan-frame {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: calc(var(--pt) * 138);
-  width: calc(var(--pt) * 244);
-  aspect-ratio: 63 / 88;
-  translate: -50% 0;
-}
-.ap-scan-frame > i {
+.ap-scan-hint {
   position: absolute;
   z-index: 3;
-  width: calc(var(--pt) * 46);
-  height: calc(var(--pt) * 46);
-  border: calc(var(--pt) * 4) solid rgba(214, 200, 255, 0.95);
+  left: calc(var(--pt) * 20);
+  bottom: calc(var(--pt) * 216);
+  display: grid;
+  font-size: calc(var(--pt) * 13);
+  color: #d4d0db;
 }
-.ap-scan-frame .c1 {
-  left: calc(var(--pt) * -14);
-  top: calc(var(--pt) * -14);
-  border-right: 0;
-  border-bottom: 0;
-  border-top-left-radius: calc(var(--pt) * 18);
-}
-.ap-scan-frame .c2 {
-  right: calc(var(--pt) * -14);
-  top: calc(var(--pt) * -14);
-  border-left: 0;
-  border-bottom: 0;
-  border-top-right-radius: calc(var(--pt) * 18);
-}
-.ap-scan-frame .c3 {
-  left: calc(var(--pt) * -14);
-  bottom: calc(var(--pt) * -14);
-  border-right: 0;
-  border-top: 0;
-  border-bottom-left-radius: calc(var(--pt) * 18);
-}
-.ap-scan-frame .c4 {
-  right: calc(var(--pt) * -14);
-  bottom: calc(var(--pt) * -14);
-  border-left: 0;
-  border-top: 0;
-  border-bottom-right-radius: calc(var(--pt) * 18);
-}
-.ap-scan-card {
+
+/* The rail of filed cards. The newest is in front, the one before looks in
+   from the left. A tile carries its card's colours, darkened for the text. */
+.ap-scan-rail {
   position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-.ap-scan-card.is-first {
-  opacity: 1;
-}
-.ap-scan-card img {
-  width: 100%;
-  height: auto;
-  border-radius: 4.6% / 3.3%;
-  box-shadow: 0 calc(var(--pt) * 24) calc(var(--pt) * 40) rgba(0, 0, 0, 0.55);
-}
-.ap-scan-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 4.6% / 3.3%;
-  background: linear-gradient(
-    105deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.5) 50%,
-    transparent 65%
-  );
-  opacity: 0;
-}
-.ap-scan-lock {
-  position: absolute;
-  inset: calc(var(--pt) * -5);
-  border-radius: calc(var(--pt) * 14);
-  border: calc(var(--pt) * 3.5) solid var(--green);
-  box-shadow:
-    0 0 calc(var(--pt) * 18) rgba(49, 196, 124, 0.7),
-    inset 0 0 calc(var(--pt) * 12) rgba(49, 196, 124, 0.4);
-}
-.ap-scan-result {
-  position: absolute;
-  z-index: 4;
+  z-index: 3;
   left: calc(var(--pt) * 16);
-  right: calc(var(--pt) * 16);
-  bottom: calc(var(--pt) * 158);
+  bottom: calc(var(--pt) * 124);
+  width: calc(var(--pt) * 1094);
+  display: flex;
+  gap: calc(var(--pt) * 10);
+  transform: translateX(-67.276%);
+}
+.ap-scan-tile {
+  position: relative;
+  width: calc(var(--pt) * 358);
+  height: calc(var(--pt) * 82);
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: auto 1fr auto auto;
   align-items: center;
-  gap: calc(var(--pt) * 12);
-  padding: calc(var(--pt) * 12) calc(var(--pt) * 14);
-  border-radius: calc(var(--pt) * 22);
-  background: rgba(26, 24, 33, 0.92);
-  box-shadow:
-    inset 0 0 0 calc(var(--pt) * 1) rgba(255, 255, 255, 0.1),
-    0 calc(var(--pt) * 18) calc(var(--pt) * 36) rgba(0, 0, 0, 0.5);
-  opacity: 0;
+  gap: calc(var(--pt) * 10);
+  padding: 0 calc(var(--pt) * 16) 0 calc(var(--pt) * 12);
+  border-radius: calc(var(--pt) * 18);
+  box-shadow: inset 0 0 0 calc(var(--pt) * 0.7) rgba(255, 255, 255, 0.16);
 }
-.ap-scan-result.is-first {
-  opacity: 1;
+.ap-scan-tile.is-charizard {
+  background: linear-gradient(100deg, #5b4a72, #6d4550 60%, #40293a);
 }
-.ap-scan-result img {
+.ap-scan-tile.is-mew {
+  background: linear-gradient(100deg, #7d5c22, #7a4c3d 60%, #4a3020);
+}
+.ap-scan-tile.is-pikachu {
+  background: linear-gradient(100deg, #3f5d50, #56604a 60%, #2e3a40);
+}
+.ap-scan-tile .card-art {
   width: calc(var(--pt) * 40);
-  height: auto;
-  border-radius: calc(var(--pt) * 4);
+  border-radius: calc(var(--pt) * 3);
+  overflow: hidden;
 }
-.ap-scan-result span {
+.ap-scan-tile img {
+  width: 100%;
+  height: auto;
+}
+.ap-scan-tile > span {
   display: grid;
+  gap: calc(var(--pt) * 2);
   min-width: 0;
 }
-.ap-scan-result b {
+.ap-scan-tile b {
   font-size: calc(var(--pt) * 17);
   font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.2;
 }
-.ap-scan-result small {
-  font-size: calc(var(--pt) * 13);
-  color: rgba(255, 255, 255, 0.55);
+.ap-scan-tile small {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pt) * 5);
+  font-size: calc(var(--pt) * 12);
+  color: rgba(255, 255, 255, 0.78);
 }
-.ap-scan-result em {
+.ap-scan-tile small svg {
+  width: calc(var(--pt) * 13);
+  height: calc(var(--pt) * 13);
+  color: #a2dfcb;
+}
+.ap-scan-tile em {
+  font-size: calc(var(--pt) * 17);
   font-style: normal;
-  font-size: calc(var(--pt) * 21);
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.ap-scan-result > i {
-  width: calc(var(--pt) * 26);
-  height: calc(var(--pt) * 26);
-  border-radius: 50%;
-  background: var(--green)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / 100% no-repeat;
+.ap-scan-tile > svg {
+  width: calc(var(--pt) * 19);
+  height: calc(var(--pt) * 19);
+  margin-left: calc(var(--pt) * 6);
 }
-.ap-scan-modes {
+.ap-scan-pages {
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: calc(var(--pt) * 94);
-  translate: -50% 0;
+  bottom: calc(var(--pt) * 113);
   display: flex;
-  padding: calc(var(--pt) * 4);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  font-size: calc(var(--pt) * 14);
-  font-weight: 600;
+  gap: calc(var(--pt) * 6);
+  translate: -50% 0;
 }
-.ap-scan-modes span {
-  padding: calc(var(--pt) * 8) calc(var(--pt) * 18);
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.6);
+.ap-scan-pages i,
+.ap-scan-pages b {
+  width: calc(var(--pt) * 16);
+  height: calc(var(--pt) * 2.5);
+  border-radius: calc(var(--pt) * 2);
+  background: rgba(255, 255, 255, 0.24);
 }
-.ap-scan-modes .is-on {
-  background: #fff;
-  color: #17161d;
-}
-.ap-scan-tray {
+.ap-scan-pages b {
   position: absolute;
-  z-index: 3;
-  left: 50%;
-  bottom: calc(var(--pt) * 34);
-  translate: -50% 0;
-  display: flex;
-  gap: calc(var(--pt) * 8);
-  min-height: calc(var(--pt) * 46);
-}
-.ap-scan-tray img {
-  width: calc(var(--pt) * 33);
-  height: auto;
-  border-radius: calc(var(--pt) * 3);
-  box-shadow: 0 0 0 calc(var(--pt) * 1.5) rgba(255, 255, 255, 0.3);
-  opacity: 0;
-}
-.ap-scan-tray img.is-first {
-  opacity: 1;
+  left: 0;
+  background: #c3a0f4;
+  transform: translateX(275%);
 }
 
-/* The loop. Card i's own clock starts i × 3 s late; 1 s = 9.52 %. */
+.ap-scan-bar {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--pt) * 12);
+  right: calc(var(--pt) * 12);
+  bottom: calc(var(--pt) * 38);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pt) * 9);
+  font-size: calc(var(--pt) * 13);
+  font-weight: 500;
+}
+.ap-scan-bar svg {
+  width: calc(var(--pt) * 20);
+  height: calc(var(--pt) * 20);
+}
+.ap-scan-modes {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: calc(var(--pt) * 54);
+  padding: calc(var(--pt) * 4);
+  border-radius: calc(var(--pt) * 27);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 calc(var(--pt) * 0.7) var(--hair);
+}
+.ap-scan-modes > svg {
+  margin: 0 calc(var(--pt) * 13);
+}
+.ap-scan-modes > span {
+  flex: 1;
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: calc(var(--pt) * 1);
+  border-radius: calc(var(--pt) * 23);
+  line-height: 1.2;
+}
+.ap-scan-modes .is-on {
+  background: linear-gradient(180deg, #e6cdff, #c3a0f4 55%, #b38cda);
+  color: #21152f;
+}
+.ap-scan-preset {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pt) * 4);
+  height: calc(var(--pt) * 48);
+  padding: 0 calc(var(--pt) * 11);
+  border-radius: calc(var(--pt) * 25);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 calc(var(--pt) * 0.7) var(--hair);
+  white-space: nowrap;
+}
+.ap-scan-preset svg {
+  width: calc(var(--pt) * 11);
+  height: calc(var(--pt) * 11);
+}
+.ap-scan-next {
+  display: grid;
+  place-items: center;
+  width: calc(var(--pt) * 50);
+  height: calc(var(--pt) * 50);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f2e4ff, #d6b4f9 50%, #b989df);
+  color: #21152f;
+}
+.ap-scan-next svg {
+  width: calc(var(--pt) * 26);
+  height: calc(var(--pt) * 26);
+}
+
+/* The loop: 12 s, a new card every 3 s, then everything stays for 3 s and it
+   begins again. In a card's own three seconds: 0.6 s it is laid down, red at
+   0.55, amber at 0.7, green at 0.85 (0.3 s, what a real scan takes), 1.1 to
+   1.8 it flies into the rail, 1.85 the total counts it.
+   What belongs to one card (laying down, outline, flight) runs on that card's
+   clock, 3 s later for each. What stays until the end (rail, total, the row
+   beside the phone) has keyframes of its own. 1 s = 8.333 %.
+   In the fourth round everything ends together at 11 s, with all three cards
+   filed, and the scene stays as it rests without motion.
+   Every property is written out: as a shorthand without a name the build
+   turns it into "animation: none". */
+.mx-motion .ap-scan-rest,
 .mx-motion .ap-scan-card,
-.mx-motion .ap-scan-lock,
-.mx-motion .ap-scan-card::after,
-.mx-motion .ap-scan-result {
-  animation: 10.5s linear calc(var(--i) * 3s) infinite both;
+.mx-motion .ap-scan-card > i,
+.mx-motion .ap-scan-fly,
+.mx-motion .ap-scan-total b,
+.mx-motion .ap-scan-hint span,
+.mx-motion .ap-scan-rail,
+.mx-motion .ap-scan-tile,
+.mx-motion .ap-scan-pages i,
+.mx-motion .ap-scan-pages b,
+.mx-motion .sc-card {
+  animation-duration: 12s;
+  animation-timing-function: linear;
+  animation-iteration-count: calc(3.9166 - var(--i, 0) * 0.25);
+  animation-fill-mode: backwards;
+}
+.mx-motion .ap-scan-card,
+.mx-motion .ap-scan-card > i,
+.mx-motion .ap-scan-fly {
+  animation-delay: calc(var(--i) * 3s);
+}
+.mx-motion .ap-scan-rest {
+  animation-name: scan-rest;
 }
 .mx-motion .ap-scan-card {
-  animation-name: scan-card;
+  animation-name: scan-lay;
 }
-.mx-motion .ap-scan-lock {
-  animation-name: scan-lock;
+.mx-motion .ap-scan-card .is-red {
+  animation-name: scan-red;
 }
-.mx-motion .ap-scan-card::after {
-  animation-name: scan-sheen;
+.mx-motion .ap-scan-card .is-amber {
+  animation-name: scan-amber;
 }
-.mx-motion .ap-scan-result {
-  animation-name: scan-result;
+.mx-motion .ap-scan-card .is-green {
+  animation-name: scan-green;
 }
-.mx-motion .ap-scan-total b,
-.mx-motion .ap-scan-tray img {
-  animation: 10.5s linear infinite both;
+.mx-motion .ap-scan-card:nth-child(5) .is-green {
+  animation-name: scan-green-last;
 }
-.mx-motion .ap-scan-total b:nth-child(1) {
-  animation-name: scan-l0;
+.mx-motion .ap-scan-fly {
+  animation-name: scan-fly;
 }
-.mx-motion .ap-scan-total b:nth-child(2) {
-  animation-name: scan-l1;
+.mx-motion .ap-scan-rail {
+  animation-name: scan-rail;
 }
-.mx-motion .ap-scan-total b:nth-child(3) {
-  animation-name: scan-l2;
+.mx-motion .ap-scan-pages b {
+  animation-name: scan-page;
 }
-.mx-motion .ap-scan-total b:nth-child(4) {
-  animation-name: scan-l3;
+.mx-motion .ap-scan-total b:nth-child(1),
+.mx-motion .ap-scan-hint span:nth-child(1) {
+  animation-name: scan-count-0;
 }
-.mx-motion .ap-scan-tray img:nth-child(1) {
-  animation-name: scan-t0;
+.mx-motion .ap-scan-total b:nth-child(2),
+.mx-motion .ap-scan-hint span:nth-child(2) {
+  animation-name: scan-count-1;
 }
-.mx-motion .ap-scan-tray img:nth-child(2) {
-  animation-name: scan-t1;
+.mx-motion .ap-scan-total b:nth-child(3),
+.mx-motion .ap-scan-hint span:nth-child(3) {
+  animation-name: scan-count-2;
 }
-.mx-motion .ap-scan-tray img:nth-child(3) {
-  animation-name: scan-t2;
+.mx-motion .ap-scan-total b:nth-child(4),
+.mx-motion .ap-scan-hint span:nth-child(4) {
+  animation-name: scan-count-3;
 }
-.mx-motion .sc-stage:not(.is-playing) .ap-scan *,
-.mx-motion .sc-stage:not(.is-playing) .ap-scan-card::after {
+.mx-motion .ap-scan-tile:nth-child(1),
+.mx-motion .ap-scan-pages i:nth-child(1),
+.mx-motion .sc-slot:nth-child(1) .sc-card {
+  animation-name: scan-file-0;
+}
+.mx-motion .ap-scan-tile:nth-child(2),
+.mx-motion .ap-scan-pages i:nth-child(2),
+.mx-motion .sc-slot:nth-child(2) .sc-card {
+  animation-name: scan-file-1;
+}
+.mx-motion .ap-scan-tile:nth-child(3),
+.mx-motion .ap-scan-pages i:nth-child(3),
+.mx-motion .sc-slot:nth-child(3) .sc-card {
+  animation-name: scan-file-2;
+}
+.mx-motion .sc-stage:not(.is-playing) * {
   animation-play-state: paused;
 }
-@keyframes scan-card {
-  0% {
+@keyframes scan-rest {
+  0%,
+  3.8% {
+    opacity: 1;
+  }
+  4.8%,
+  95.5% {
     opacity: 0;
-    transform: translateY(118%) rotate(-14deg);
-    animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
   }
-  1.5% {
-    opacity: 1;
-  }
-  8% {
-    opacity: 1;
-    transform: none;
-  }
-  28.4% {
-    opacity: 1;
-    transform: none;
-    animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.3);
-  }
-  31.4% {
-    opacity: 0;
-    transform: translate(-8%, 120%) rotate(8deg) scale(0.22);
-  }
+  98.5%,
   100% {
-    opacity: 0;
-    transform: translate(-8%, 120%) rotate(8deg) scale(0.22);
+    opacity: 1;
   }
 }
-@keyframes scan-sheen {
+@keyframes scan-lay {
+  0% {
+    opacity: 1;
+    transform: translate(155%, 16%) rotate(calc(var(--turn) + 15deg)) scale(1.12);
+    animation-timing-function: cubic-bezier(0.16, 0.84, 0.3, 1);
+  }
+  5%,
+  41.7% {
+    opacity: 1;
+    transform: rotate(var(--turn));
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: rotate(var(--turn));
+  }
+}
+@keyframes scan-red {
+  0%,
+  4% {
+    opacity: 0;
+  }
+  4.6%,
+  6% {
+    opacity: 1;
+  }
+  6.6%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes scan-amber {
+  0%,
+  5.8% {
+    opacity: 0;
+  }
+  6.2%,
+  7.2% {
+    opacity: 1;
+  }
+  7.8%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes scan-green {
   0%,
   7% {
     opacity: 0;
-    transform: translateX(-130%);
+    transform: scale(1.03);
   }
-  8% {
+  7.5% {
     opacity: 1;
   }
-  12.5% {
-    opacity: 1;
-    transform: translateX(130%);
-  }
-  13%,
-  100% {
-    opacity: 0;
-    transform: translateX(130%);
-  }
-}
-@keyframes scan-lock {
-  0%,
-  9.5% {
-    opacity: 0;
-    transform: scale(1.12);
-    animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1);
-  }
-  12% {
+  9.5%,
+  26% {
     opacity: 1;
     transform: none;
   }
-  27.6% {
-    opacity: 1;
-    transform: none;
-  }
-  28.6%,
+  28%,
   100% {
     opacity: 0;
     transform: none;
   }
 }
-@keyframes scan-result {
+@keyframes scan-green-last {
   0%,
-  10.5% {
+  7% {
     opacity: 0;
-    transform: translateY(40%) scale(0.94);
+    transform: scale(1.03);
+  }
+  7.5% {
+    opacity: 1;
+  }
+  9.5%,
+  41.7% {
+    opacity: 1;
+    transform: none;
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes scan-fly {
+  0%,
+  9.1% {
+    opacity: 0;
+    transform: none;
+  }
+  9.2% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  15.2% {
+    opacity: 1;
+    transform: translate(-62%, 102.6%) scale(0.16);
+  }
+  16.2%,
+  100% {
+    opacity: 0;
+    transform: translate(-62%, 102.6%) scale(0.16);
+  }
+}
+@keyframes scan-file-0 {
+  0%,
+  12.4% {
+    opacity: 0;
+    transform: translateY(14%);
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  14% {
+  17%,
+  92.5% {
     opacity: 1;
     transform: none;
   }
-  26.8% {
-    opacity: 1;
+  96%,
+  100% {
+    opacity: 0;
     transform: none;
-    animation-timing-function: ease-in;
-  }
-  28.6%,
-  100% {
-    opacity: 0;
-    transform: translateY(-14%) scale(0.96);
   }
 }
-@keyframes scan-l0 {
+@keyframes scan-file-1 {
   0%,
-  10.4%,
-  99.4%,
-  100% {
-    opacity: 1;
-  }
-  10.5%,
-  99.3% {
+  37.4% {
     opacity: 0;
+    transform: translateY(14%);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-}
-@keyframes scan-l1 {
-  0%,
-  10.4%,
-  39.1%,
-  100% {
-    opacity: 0;
-  }
-  10.5%,
-  39% {
-    opacity: 1;
-  }
-}
-@keyframes scan-l2 {
-  0%,
-  39%,
-  67.7%,
-  100% {
-    opacity: 0;
-  }
-  39.1%,
-  67.6% {
-    opacity: 1;
-  }
-}
-@keyframes scan-l3 {
-  0%,
-  67.6%,
-  99.4%,
-  100% {
-    opacity: 0;
-  }
-  67.7%,
-  99.3% {
-    opacity: 1;
-  }
-}
-@keyframes scan-t0 {
-  0%,
-  29.9% {
-    opacity: 0;
-    transform: translateY(40%) scale(0.6);
-    animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1);
-  }
-  33%,
-  96.5% {
+  42%,
+  92.5% {
     opacity: 1;
     transform: none;
   }
-  99%,
+  96%,
   100% {
     opacity: 0;
-    transform: scale(0.9);
+    transform: none;
   }
 }
-@keyframes scan-t1 {
+@keyframes scan-file-2 {
   0%,
-  58.5% {
+  62.4% {
     opacity: 0;
-    transform: translateY(40%) scale(0.6);
-    animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1);
+    transform: translateY(14%);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  61.5%,
-  96.5% {
+  67%,
+  92.5% {
     opacity: 1;
     transform: none;
   }
-  99%,
+  96%,
   100% {
     opacity: 0;
-    transform: scale(0.9);
+    transform: none;
   }
 }
-@keyframes scan-t2 {
+/* One tile further each time, 368 of the rail's 1094 points. */
+@keyframes scan-rail {
   0%,
-  87.2% {
-    opacity: 0;
-    transform: translateY(40%) scale(0.6);
-    animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1);
+  36.2% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
-  90.2%,
-  96.5% {
+  40.4%,
+  61.2% {
+    transform: translateX(-33.638%);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  65.4%,
+  96.4% {
+    transform: translateX(-67.276%);
+  }
+  96.5%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes scan-page {
+  0%,
+  12.4% {
+    opacity: 0;
+    transform: none;
+  }
+  17%,
+  36.2% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  40.4%,
+  61.2% {
+    transform: translateX(137.5%);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  65.4%,
+  92.5% {
+    opacity: 1;
+    transform: translateX(275%);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateX(275%);
+  }
+}
+/* The total: the old one leaves upward, the new one comes from below. */
+@keyframes scan-count-0 {
+  0%,
+  15% {
     opacity: 1;
     transform: none;
   }
-  99%,
+  16.4% {
+    opacity: 0;
+    transform: translateY(-45%);
+  }
+  96% {
+    opacity: 0;
+    transform: none;
+  }
+  98.5%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes scan-count-1 {
+  0%,
+  15.4% {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+  17.4%,
+  40% {
+    opacity: 1;
+    transform: none;
+  }
+  41.4%,
   100% {
     opacity: 0;
-    transform: scale(0.9);
+    transform: translateY(-45%);
+  }
+}
+@keyframes scan-count-2 {
+  0%,
+  40.4% {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+  42.4%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+  66.4%,
+  100% {
+    opacity: 0;
+    transform: translateY(-45%);
+  }
+}
+@keyframes scan-count-3 {
+  0%,
+  65.4% {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+  67.4%,
+  92.5% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: none;
   }
 }
 

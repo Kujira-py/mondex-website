@@ -1,7 +1,8 @@
 'use client';
 // An iPhone 17 Pro drawn in CSS (titanium band, buttons, Dynamic Island,
-// glass), and the MonDex screens drawn in HTML inside it, so every part of
-// them can move. Screen sizes are in app points: 1pt = 100cqw / 402.
+// glass). Inside it: pictures of the real app (AppScreen), and the scanner
+// rebuilt in HTML from the app's own measurements, because it has to move.
+// Its sizes are in app points: 1pt = 100cqw / 402.
 import type { CSSProperties, ReactNode } from 'react';
 
 export function Iphone({
@@ -33,10 +34,10 @@ export function Iphone({
   );
 }
 
-export function StatusBar({ light = false }: { light?: boolean }) {
+function StatusBar({ light = false }: { light?: boolean }) {
   return (
     <div className={`ap-status ${light ? 'is-light' : ''}`}>
-      <b>9:41</b>
+      <b>09:41</b>
       <span>
         <svg viewBox="0 0 18 12" width="18" height="12">
           <rect x="0" y="8" width="3" height="4" rx="1" />
@@ -55,282 +56,175 @@ export function StatusBar({ light = false }: { light?: boolean }) {
   );
 }
 
-const TAB_ICONS: Record<string, ReactNode> = {
-  home: <path d="M4 11.2 12 4l8 7.2V20h-5.4v-5.2H9.4V20H4z" />,
-  dex: (
-    <>
-      <path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z" />
-      <path d="M5 18a2 2 0 0 1 2-2h11" />
-    </>
-  ),
-  scan: <path d="M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4" />,
-  cards: (
-    <>
-      <rect x="8" y="3.5" width="11" height="14" rx="2" />
-      <path d="M5 7v11a2.5 2.5 0 0 0 2.5 2.5H15" />
-    </>
-  ),
-  value: <path d="M4 18l5-6 4 3 7-8M4 21h16" />,
-};
-
-export function TabBar({ active, labels }: { active: string; labels: readonly string[] }) {
+/** A card's picture: AVIF, WebP where a browser cannot read it. One file per
+    card, so a card seen in the hero is already loaded in the scanner. */
+export function CardArt({ art, lazy = true }: { art: string; lazy?: boolean }) {
   return (
-    <div className="ap-tabs">
-      <div className="ap-tabs-pill">
-        {['home', 'dex', 'scan', 'cards', 'value'].map((key, i) => (
-          <span key={key} className={key === active ? 'is-active' : ''}>
-            <svg viewBox="0 0 24 24">{TAB_ICONS[key]}</svg>
-            {labels[i]}
-          </span>
-        ))}
-      </div>
-      <span className="ap-tabs-search">
-        <svg viewBox="0 0 24 24">
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="m16 16 4 4" />
-        </svg>
-      </span>
-    </div>
+    <picture className="card-art">
+      <source type="image/avif" srcSet={`/assets/card-${art}-460.avif`} />
+      <img
+        src={`/assets/card-${art}-460.webp`}
+        alt=""
+        width={460}
+        height={642}
+        loading={lazy ? 'lazy' : 'eager'}
+        decoding="async"
+      />
+    </picture>
   );
 }
 
-export function OrbitWord({ word }: { word: string }) {
-  // "Home" with the Orbit mark as its o, as the app's page titles do.
-  const i = word.toLowerCase().indexOf('o');
-  if (i < 0) return <>{word}</>;
+/** The app itself, in its own language. The picture has its status bar; the
+    phone's island lies over it. */
+export function AppScreen({
+  name,
+  locale,
+  lazy = true,
+}: {
+  name: string;
+  locale: 'en' | 'de';
+  lazy?: boolean;
+}) {
   return (
-    <>
-      {word.slice(0, i)}
-      <img className="ap-orbit-o" src="/assets/orbit.svg" alt="" width={24} height={24} />
-      {word.slice(i + 1)}
-    </>
+    <img
+      className="ip-shot"
+      src={`/assets/app/${name}-${locale}.webp`}
+      alt=""
+      width={804}
+      height={1748}
+      loading={lazy ? 'lazy' : 'eager'}
+      // In the hero the cards around the phone come first.
+      fetchPriority="low"
+      decoding="async"
+    />
   );
 }
 
-type HomeText = {
-  title: string;
-  collection: string;
-  cards: string;
-  pokedex: string;
-  dexCount: string;
-  edit: string;
-  continueLabel: string;
-  path: string;
-  togo: string;
-  viewDex: string;
-  recent: string;
-  tabs: readonly string[];
-};
+// The app's icons: Phosphor (MIT), the same drawings the app ships.
+const ICONS = {
+  close:
+    'M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z',
+  light:
+    'M184 16H72a16 16 0 0 0-16 16v45.33a16.12 16.12 0 0 0 3.2 9.6L80 114.67V224a16 16 0 0 0 16 16h64a16 16 0 0 0 16-16V114.67l20.8-27.74a16.12 16.12 0 0 0 3.2-9.6V32a16 16 0 0 0-16-16M72 32h112v24H72zm91.2 73.07a16.12 16.12 0 0 0-3.2 9.6V224H96V114.67a16.12 16.12 0 0 0-3.2-9.6L72 77.33V72h112v5.33ZM136 120v32a8 8 0 0 1-16 0v-32a8 8 0 0 1 16 0',
+  auto: 'M192 72v112a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16V72a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16m58 .25a8.23 8.23 0 0 0-6.63 1.22l-33.59 22.39a4 4 0 0 0-1.78 3.33v57.62a4 4 0 0 0 1.78 3.33l33.78 22.52a8 8 0 0 0 8.58.19 8.33 8.33 0 0 0 3.86-7.17V80a8 8 0 0 0-6-7.75',
+  batch:
+    'M230.91 172a8 8 0 0 1-2.91 10.91l-96 56a8 8 0 0 1-8.06 0l-96-56A8 8 0 0 1 36 169.09l92 53.65 92-53.65a8 8 0 0 1 10.91 2.91M220 121.09l-92 53.65-92-53.65a8 8 0 0 0-8 13.82l96 56a8 8 0 0 0 8.06 0l96-56a8 8 0 1 0-8.06-13.82M24 80a8 8 0 0 1 4-6.91l96-56a8 8 0 0 1 8.06 0l96 56a8 8 0 0 1 0 13.82l-96 56a8 8 0 0 1-8.06 0l-96-56A8 8 0 0 1 24 80m23.88 0L128 126.74 208.12 80 128 33.26Z',
+  up: 'M216.49 168.49a12 12 0 0 1-17 0L128 97l-71.51 71.49a12 12 0 0 1-17-17l80-80a12 12 0 0 1 17 0l80 80a12 12 0 0 1 0 17',
+  down: 'm213.66 101.66-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32',
+  next: 'm221.66 133.66-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32',
+  check:
+    'm229.66 77.66-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32',
+} as const;
 
-/** The app's Home tab, as it is on main. */
-export function HomeScreen({ t }: { t: HomeText }) {
+function Icon({ name }: { name: keyof typeof ICONS }) {
   return (
-    <div className="ap ap-home">
-      <StatusBar />
-      <div className="ap-head">
-        <b className="ap-title">
-          <OrbitWord word={t.title} />
-        </b>
-        <span className="ap-avatar">L</span>
-      </div>
-      <div className="ap-collection">
-        <small>{t.collection}</small>
-        <p>
-          <b>15</b> {t.cards}
-        </p>
-        <div className="ap-dexline">
-          <span>{t.pokedex}</span>
-          <span>{t.dexCount}</span>
-        </div>
-        <i className="ap-bar">
-          <i style={{ width: '4%' }} />
-        </i>
-        <div className="ap-minifan">
-          <img
-            src="/assets/card-charizard-300.webp"
-            alt=""
-            width={300}
-            height={419}
-            fetchPriority="low"
-            decoding="async"
-          />
-          <img
-            src="/assets/card-gengar-300.webp"
-            alt=""
-            width={300}
-            height={419}
-            fetchPriority="low"
-            decoding="async"
-          />
-          <img
-            src="/assets/card-umbreon-300.webp"
-            alt=""
-            width={300}
-            height={419}
-            fetchPriority="low"
-            decoding="async"
-          />
-        </div>
-      </div>
-      <div className="ap-dots">
-        <span>
-          <i className="is-on" />
-          <i />
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>{t.edit} ›</span>
-      </div>
-      <div className="ap-goal">
-        <small>{t.continueLabel}</small>
-        <div className="ap-goal-row">
-          <b>{t.path}</b>
-          <span>
-            <b>9</b> / 151
-          </span>
-        </div>
-        <i className="ap-bar">
-          <i style={{ width: '6%' }} />
-        </i>
-        <div className="ap-goal-row is-small">
-          <span>{t.togo}</span>
-          <span className="ap-ink">{t.viewDex} ›</span>
-        </div>
-        <div className="ap-shadows">
-          {[1, 4, 5, 8, 9].map((n) => (
-            <img
-              key={n}
-              src={`/assets/pokemon-${n}-160.webp`}
-              alt=""
-              width={160}
-              height={160}
-              decoding="async"
-            />
-          ))}
-          <span>+137</span>
-        </div>
-      </div>
-      <div className="ap-recent">
-        <b>{t.recent} ›</b>
-        <div>
-          {['gengar', 'mew', 'pikachu', 'umbreon'].map((card) => (
-            <img
-              key={card}
-              src={`/assets/card-${card}-300.webp`}
-              alt=""
-              width={300}
-              height={419}
-              decoding="async"
-            />
-          ))}
-        </div>
-      </div>
-      <TabBar active="home" labels={t.tabs} />
-    </div>
+    <svg viewBox="0 0 256 256">
+      <path d={ICONS[name]} />
+    </svg>
   );
 }
 
-type ScanText = {
+export type ScanText = {
   modes: readonly string[];
+  found: string;
   cards: readonly (readonly string[])[];
+  hint: readonly string[];
   total: readonly string[];
 };
 
-const SCAN_ART = ['charizard', 'mew', 'pikachu'] as const;
+export const SCAN_ART = ['charizard', 'mew', 'pikachu'] as const;
 
-/** Auto, driven by the scene's --p: three cards come in, lock, and are filed. */
+/** Auto: the camera looks at a table, one card after the other is laid down,
+    outlined, recognised and filed. The clock is in home.css ("The loop"). */
 export function ScannerScreen({ t }: { t: ScanText }) {
   return (
     <div className="ap ap-scan">
+      <div className="ap-scan-view">
+        <img
+          src="/assets/scan-table.webp"
+          alt=""
+          width={640}
+          height={1382}
+          loading="lazy"
+          decoding="async"
+        />
+        <i className="ap-scan-rest" />
+        {SCAN_ART.map((art, i) => (
+          <span key={art} className="ap-scan-card" style={{ '--i': i } as CSSProperties}>
+            <CardArt art={art} />
+            <i className="is-red" />
+            <i className="is-amber" />
+            <i className="is-green" />
+          </span>
+        ))}
+      </div>
       <StatusBar light />
       <div className="ap-scan-top">
         <span className="ap-round">
-          <svg viewBox="0 0 24 24">
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        </span>
-        <span className="ap-scan-total">
-          {t.total.map((label, k) => (
-            <b
-              key={k}
-              className={k === 1 ? 'is-first' : undefined}
-              style={{ '--k': k } as CSSProperties}
-            >
-              {label}
-            </b>
-          ))}
+          <Icon name="close" />
         </span>
         <span className="ap-round">
-          <svg viewBox="0 0 24 24">
-            <path d="M13 3 6 13h5l-1 8 7-10h-5z" />
-          </svg>
+          <Icon name="light" />
+        </span>
+        <span className="ap-scan-total">
+          {t.total.map((total) => (
+            <b key={total}>{total}</b>
+          ))}
         </span>
       </div>
-      <div className="ap-scan-frame">
-        <i className="c1" />
-        <i className="c2" />
-        <i className="c3" />
-        <i className="c4" />
-        {SCAN_ART.map((art, i) => (
-          <div
-            key={art}
-            className={`ap-scan-card ${i === 0 ? 'is-first' : ''}`}
-            style={{ '--i': i } as CSSProperties}
-          >
-            <img
-              src={`/assets/card-${art}-460.webp`}
-              alt=""
-              width={460}
-              height={642}
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="ap-scan-lock" />
+      <p className="ap-scan-hint">
+        {t.hint.map((hint) => (
+          <span key={hint}>{hint}</span>
+        ))}
+      </p>
+      <div className="ap-scan-rail">
+        {t.cards.map(([name, meta, price], i) => (
+          <div key={name} className={`ap-scan-tile is-${SCAN_ART[i]}`}>
+            <CardArt art={SCAN_ART[i]} />
+            <span>
+              <small>
+                <Icon name="check" />
+                {t.found}
+              </small>
+              <b>{name}</b>
+              <small>{meta}</small>
+            </span>
+            <em>{price}</em>
+            <Icon name="close" />
           </div>
         ))}
       </div>
-      {t.cards.map(([name, meta, price], i) => (
-        <div
-          key={name}
-          className={`ap-scan-result ${i === 0 ? 'is-first' : ''}`}
-          style={{ '--i': i } as CSSProperties}
-        >
-          <img
-            src={`/assets/card-${SCAN_ART[i]}-300.webp`}
-            alt=""
-            width={300}
-            height={419}
-            loading="lazy"
-            decoding="async"
-          />
-          <span>
-            <b>{name}</b>
-            <small>{meta}</small>
-          </span>
-          <em>{price}</em>
-          <i />
-        </div>
-      ))}
-      <div className="ap-scan-modes">
-        <span className="is-on">{t.modes[0]}</span>
-        <span>{t.modes[1]}</span>
-      </div>
-      <div className="ap-scan-tray">
-        {SCAN_ART.map((art, i) => (
-          <img
-            key={art}
-            src={`/assets/card-${art}-300.webp`}
-            alt=""
-            width={300}
-            height={419}
-            loading="lazy"
-            decoding="async"
-            className={i === 0 ? 'is-first' : undefined}
-            style={{ '--i': i } as CSSProperties}
-          />
+      <div className="ap-scan-pages">
+        {t.cards.map(([name]) => (
+          <i key={name} />
         ))}
+        <b />
       </div>
+      <div className="ap-scan-bar">
+        <span className="ap-scan-modes">
+          <Icon name="up" />
+          <span className="is-on">
+            <Icon name="auto" />
+            {t.modes[0]}
+          </span>
+          <span>
+            <Icon name="batch" />
+            {t.modes[1]}
+          </span>
+        </span>
+        <span className="ap-scan-preset">
+          EN · NM
+          <Icon name="down" />
+        </span>
+        <span className="ap-scan-next">
+          <Icon name="next" />
+        </span>
+      </div>
+      {SCAN_ART.map((art, i) => (
+        <span key={art} className="ap-scan-fly" style={{ '--i': i } as CSSProperties}>
+          <CardArt art={art} />
+        </span>
+      ))}
     </div>
   );
 }

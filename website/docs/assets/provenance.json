@@ -124,5 +124,10 @@
     "url": "https://images.pokemontcg.io/swsh7/192_hires.png",
     "kind": "card",
     "source": "Existing MonDex repository asset; optimized to WebP. Artwork rights remain with respective owners."
+  },
+  {
+    "name": "scan-table",
+    "kind": "texture",
+    "source": "Drawn by a program for MonDex: the wooden table in the scanner scene. Not a photograph."
   }
 ]
