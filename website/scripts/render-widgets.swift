@@ -35,13 +35,13 @@ func example(german: Bool) -> WidgetSnapshot {
             .init(cardId: "magikarp", name: german ? "Karpador" : "Magikarp",
                   setName: german ? "Entwicklungen in Paldea" : "Paldea Evolved", number: "203"),
             .init(cardId: "lugia", name: "Lugia", setName: "Neo Genesis", number: "9"),
-            .init(cardId: "squirtle", name: german ? "Schiggy" : "Squirtle", setName: "151", number: "170"),
+            .init(cardId: "charizard", name: german ? "Glurak-ex" : "Charizard ex", setName: "151", number: "199"),
         ],
         goal: .init(name: german ? "Kanto-Living-Dex" : "Kanto Living Dex", current: 9, total: 151))
 }
 
 MainActor.assumeIsolated {
-    let art = Dictionary(uniqueKeysWithValues: ["magikarp", "lugia", "squirtle"].compactMap { name in
+    let art = Dictionary(uniqueKeysWithValues: ["magikarp", "lugia", "charizard"].compactMap { name in
         artwork(name).map { (name, $0) }
     })
     for german in [true, false] {
