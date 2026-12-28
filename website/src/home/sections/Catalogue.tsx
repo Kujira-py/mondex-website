@@ -1,45 +1,47 @@
 'use client';
 import type { HomeCopy } from '../copy';
 import { EN_SETS, JA_SETS, SET_COUNTS } from '../sets';
-import { Heading, PauseButton, Holo } from './shared';
+import { Heading, Holo, PauseButton } from './shared';
 
-// ——— Catalogue marquee ———
+// ——— The wall of cards ———
+// Old, Japanese, everyday and rare ones mixed, no artwork twice, and never two
+// of the same colour side by side. The first few are what a phone shows first.
 const ROW_A = [
-  'charizard',
-  'umbreon',
-  'mew',
-  'pikachu',
-  'gengar',
-  'rayquaza',
   'lugia',
-  'sylveon',
+  'houndour',
+  'charizard-ja',
+  'squirtle',
+  'umbreon',
   'eevee',
-  'mewtwo',
   'gardevoir',
-  'dragonite',
+  'xerneas',
+  'mewtwo',
+  'leafeon',
+  'groudon',
   'suicune',
-  'giratina',
-  'arceus',
+  'mew',
+  'gengar',
+  'magikarp',
 ];
 const ROW_B = [
-  'blastoise',
-  'venusaur',
-  'leafeon',
-  'tyranitar',
-  'reshiram',
-  'xerneas',
-  'dialga',
-  'groudon',
-  'blaziken',
-  'aerodactyl',
-  'magikarp',
-  'houndour',
-  'squirtle',
   'bulbasaur',
+  'pikachu',
+  'reshiram',
+  'tyranitar',
+  'rayquaza',
+  'blastoise',
+  'aerodactyl',
+  'blaziken',
   'iron-leaves',
+  'dragonite',
+  'giratina',
+  'sylveon',
+  'dialga',
+  'venusaur',
+  'arceus',
 ];
 
-function Marquee() {
+function Wall() {
   return (
     <div className="mq" data-play data-moving aria-hidden="true">
       {[ROW_A, ROW_B].map((row, r) => (
@@ -57,7 +59,8 @@ function Marquee() {
   );
 }
 
-/** The sets the app knows, English and Japanese: two slow rows of logos. */
+/** The sets the app knows, English and Japanese. The label says it in words;
+    the logos drifting past are the picture to it, so they are not read out. */
 function SetRows({ c }: { c: HomeCopy['catalogue'] }) {
   const rows = [
     { sets: EN_SETS, label: c.sets[0], count: SET_COUNTS.en, lang: 'en' },
@@ -68,20 +71,19 @@ function SetRows({ c }: { c: HomeCopy['catalogue'] }) {
       {rows.map((row) => (
         <div key={row.lang} className={`sr-row sr-${row.lang}`}>
           <p className="sr-label">
-            <b>{row.label}</b>
+            <b>{row.label}</b>{' '}
             <span>
               {row.count}+ {c.sets[2]}
             </span>
           </p>
-          <div className="sr-view">
+          <div className="sr-view" aria-hidden="true">
             <div className="sr-track">
-              {/* The row runs twice for a seamless loop; only the first copy is named. */}
-              {[...row.sets, ...row.sets].map(([id, name, w, h], i) => (
+              {/* Twice, for a loop without a seam. */}
+              {[...row.sets, ...row.sets].map(([id, , w, h], i) => (
                 <img
                   key={i}
                   src={`/assets/sets/${id}.webp`}
-                  alt={i < row.sets.length ? name : ''}
-                  aria-hidden={i < row.sets.length ? undefined : true}
+                  alt=""
                   width={w}
                   height={h}
                   loading="lazy"
@@ -101,13 +103,13 @@ export function Catalogue({ c }: { c: HomeCopy['catalogue'] }) {
     <section className="cg is-night" data-tone="night">
       <div className="sec-head">
         <Heading>{c.title}</Heading>
+        <PauseButton labels={c.control} />
         <p className="lead" data-reveal>
           {c.body}
         </p>
       </div>
-      <Marquee />
+      <Wall />
       <SetRows c={c} />
-      <PauseButton labels={c.control} />
     </section>
   );
 }

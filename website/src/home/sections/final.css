@@ -1,154 +1,128 @@
-/* ——— Final: cards orbiting the Orbit ——— */
+/* ——— Final: a handful of cards, one question, one button ——— */
 .fin {
-  padding: 90px var(--gutter) 110px;
-  overflow: clip;
+  padding: 64px var(--gutter) 72px;
   border-radius: 30px 30px 0 0 !important;
 }
-.fo {
+.fin-core {
   position: relative;
-  max-width: 980px;
-  margin: 0 auto;
-}
-.fo-stage {
-  position: relative;
-  width: min(100%, 420px);
-  aspect-ratio: 1;
-  margin: 0 auto 10px;
-  container-type: inline-size;
-}
-.fo-ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgba(177, 154, 249, 0.2);
-  translate: -50% -50%;
-}
-.fo-r1 {
-  width: 46cqw;
-}
-.fo-r2 {
-  width: 72cqw;
-}
-.fo-r3 {
-  width: 98cqw;
-  border-color: rgba(177, 154, 249, 0.1);
-}
-.fo-ring::after {
-  content: '';
-  position: absolute;
-  top: -4px;
-  left: calc(50% - 4px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--lilac);
-  box-shadow: 0 0 14px var(--lilac);
-}
-.fo-logo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 24cqw;
-  height: 24cqw;
-  translate: -50% -50%;
-  filter: drop-shadow(0 0 30px rgba(177, 154, 249, 0.55));
-}
-.fo-cards {
-  position: absolute;
-  inset: 0;
-}
-.fo-card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 15cqw;
-  margin: -10.5cqw 0 0 -7.5cqw;
-  transform: rotate(var(--a)) translateY(-36cqw) rotate(calc(var(--a) * -1));
-}
-.fo-in {
-  display: block;
-}
-.fo-in img {
-  width: 100%;
-  height: auto;
-  border-radius: 5px;
-  box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.75);
-  rotate: -8deg;
-}
-.mx-motion .fo-ring {
-  animation: spin 30s linear infinite paused;
-}
-.mx-motion .fo-r2 {
-  animation-duration: 46s;
-  animation-direction: reverse;
-}
-.mx-motion .fo-r3 {
-  animation-duration: 70s;
-}
-.mx-motion .fo-cards {
-  animation: spin 60s linear infinite paused;
-}
-.mx-motion .fo-in {
-  animation: spin 60s linear infinite reverse paused;
-}
-.mx-motion .fo-logo {
-  animation: spin 24s linear infinite paused;
-}
-.mx-motion .fo.is-playing .fo-ring,
-.mx-motion .fo.is-playing .fo-cards,
-.mx-motion .fo.is-playing .fo-in,
-.mx-motion .fo.is-playing .fo-logo {
-  animation-play-state: running;
-}
-.fo-core {
-  position: relative;
-  z-index: 2;
-  max-width: 600px;
+  max-width: 640px;
   margin: 0 auto;
   text-align: center;
 }
-.fo-core .hd {
-  font-size: clamp(40px, 9.6vw, 88px);
+.fin-core .hd {
+  font-size: clamp(29px, 8.4vw, 64px);
+}
+.fin-core .lead {
+  margin-inline: auto;
 }
 .fin-cta {
   display: flex;
   justify-content: center;
-  margin-top: 30px;
+  margin-top: 28px;
+}
+/* On a phone: a small hand of cards above the question. */
+.fin-cards {
+  --cw: clamp(82px, 24vw, 104px);
+  position: relative;
+  height: calc(var(--cw) * 1.62 + 22px);
+}
+.fin-card {
+  --x: calc(var(--k) * var(--cw) * 0.62);
+  --y: calc(var(--k) * var(--k) * var(--cw) * 0.055);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--cw);
+  margin-left: calc(var(--cw) / -2);
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+}
+.fin-card img {
+  aspect-ratio: 300 / 419;
+  object-fit: cover;
+}
+.fin-card0 {
+  --k: -2;
+  --r: -14deg;
+}
+.fin-card1 {
+  --k: -1;
+  --r: -7deg;
+}
+.fin-card2 {
+  --k: 0;
+  --r: 0deg;
+}
+.fin-card3 {
+  --k: 1;
+  --r: 7deg;
+}
+.fin-card4 {
+  --k: 2;
+  --r: 14deg;
+}
+/* They slide in from the sides once, then rest. */
+.mx-motion .fin-cards[data-reveal] {
+  opacity: 1;
+  translate: none;
+}
+.mx-motion .fin-card {
+  transition:
+    transform 0.9s var(--ease),
+    opacity 0.5s var(--ease);
+}
+.mx-motion .fin-cards:not(.is-in) .fin-card {
+  opacity: 0;
+  transform: translate(calc(var(--x) * 1.6), calc(var(--y) + 24px)) rotate(calc(var(--r) * 1.6));
 }
 
-@media (min-width: 960px) {
+/* On a computer: laid out to the left and right of the question. */
+@media (min-width: 1240px) {
   .fin {
-    padding: 140px var(--gutter) 150px;
+    --edge: min(50vw - 40px, 690px);
+    padding: 120px var(--gutter);
   }
-  .fo {
-    display: grid;
-    place-items: center;
-    min-height: 780px;
+  .fin-core {
+    max-width: min(640px, 2 * (var(--edge) - 310px));
   }
-  .fo-stage {
+  .fin-cards {
+    --cw: 150px;
     position: absolute;
     inset: 0;
-    width: auto;
-    aspect-ratio: auto;
+    height: auto;
+  }
+  .fin-card {
+    --x: 0px;
+    --y: 0px;
+    top: var(--top);
+    left: calc(50% + var(--side) - var(--cw) / 2);
     margin: 0;
   }
-  .fo-r1 {
-    width: 64cqw;
+  .fin-card0 {
+    --side: calc(100px - var(--edge));
+    --top: 13%;
+    --r: -11deg;
   }
-  .fo-r2 {
-    width: 92cqw;
+  .fin-card1 {
+    --side: calc(195px - var(--edge));
+    --top: 47%;
+    --r: 6deg;
   }
-  .fo-r3 {
-    width: 124cqw;
+  .fin-card2 {
+    --side: calc(var(--edge) - 205px);
+    --top: 9%;
+    --r: 8deg;
   }
-  .fo-logo {
-    display: none;
+  .fin-card3 {
+    --side: calc(var(--edge) - 95px);
+    --top: 33%;
+    --r: -5deg;
   }
-  .fo-card {
-    width: 10cqw;
-    margin: -7cqw 0 0 -5cqw;
-    transform: rotate(var(--a)) translateY(-46cqw) rotate(calc(var(--a) * -1));
+  .fin-card4 {
+    --side: calc(var(--edge) - 210px);
+    --top: 54%;
+    --r: -9deg;
+  }
+  .mx-motion .fin-cards:not(.is-in) .fin-card {
+    transform: translateX(calc(var(--side) * 0.3)) rotate(calc(var(--r) * 1.8));
   }
 }
