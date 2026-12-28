@@ -381,6 +381,12 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
+/* Mail and phone: a full-height target without moving the row. */
+.info-rows dd a {
+  display: inline-block;
+  margin-block: -11px;
+  padding-block: 11px;
+}
 @media (min-width: 640px) {
   .info-rows > div {
     grid-template-columns: 1fr 2fr;
@@ -525,7 +531,9 @@
   .info-sections h2 {
     break-after: avoid;
   }
-  .info .fq-body {
+  /* Answers are printed, also those of closed questions. */
+  .info .fq-item::details-content {
+    content-visibility: visible;
     grid-template-rows: 1fr;
   }
   .info .fq-body p {

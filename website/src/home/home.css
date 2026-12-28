@@ -324,6 +324,7 @@ html:not(.mx-motion) .pause {
 }
 .nav-toggle {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 44px;
   height: 44px;
@@ -332,6 +333,12 @@ html:not(.mx-motion) .pause {
   border-radius: 12px;
   background: transparent;
   cursor: pointer;
+}
+/* The menu needs JavaScript; without it the footer has the links. */
+@media (scripting: none) {
+  .mx .nav-toggle {
+    display: none;
+  }
 }
 /* Three lines, a cross while open. */
 .nav-toggle span,
