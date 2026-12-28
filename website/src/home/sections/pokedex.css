@@ -1,233 +1,369 @@
-/* ——— Pokédex orbit ——— */
+/* ——— Pokédex: the app's discovery moment, then its place in the Dex ———
+   data-phase on .dx-scene is set by Pokedex.tsx (rest, wait, from, lift,
+   card, colour, home). "rest" is the whole scene without any motion. */
 .dx {
-  padding: 130px var(--gutter) 70px;
+  padding: 120px var(--gutter) 96px;
   overflow: clip;
 }
-.dx-orbit {
+.dx .lead {
+  text-wrap: balance;
+}
+.dx-scene {
+  max-width: 1080px;
+  margin: 40px auto 0;
+}
+.dx-say {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dx-count {
   position: relative;
-  width: min(122vw, 840px);
-  aspect-ratio: 1;
-  margin: 24px 0 0 50%;
-  translate: -50% 0;
+  text-align: center;
+  font-size: 17px;
+  color: var(--muted);
+}
+.dx-count b {
+  display: inline-block;
+  margin-right: 0.08em;
+  font-size: 44px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.dx-stage {
+  position: relative;
+  margin-top: 26px;
   container-type: inline-size;
 }
-.dx-ring {
-  position: absolute;
-  inset: 0;
-}
-.dx-r1 {
-  --R: 30cqw;
-  --ts: 11cqw;
-}
-.dx-r2 {
-  --R: 44cqw;
-  --ts: 6.8cqw;
+
+/* The Dex itself, as in the app: number, artwork, name, a fine line. */
+.dx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 12px;
 }
 .dx-tile {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--ts);
-  height: var(--ts);
-  margin: calc(var(--ts) / -2) 0 0 calc(var(--ts) / -2);
-  transform: rotate(var(--a)) translateY(calc(var(--R) * -1)) rotate(calc(var(--a) * -1));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: 100%;
+  padding: 12px 0 13px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: center;
 }
-.dx-in {
+.dx-tile::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.11);
+}
+.dx-no {
+  justify-self: start;
+  margin-left: 7px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.dx-art {
   position: relative;
   display: block;
+  width: min(80%, 136px);
+  aspect-ratio: 1;
+  margin: 4px 0 6px;
+}
+.dx-art img,
+.dx-hero img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 28%,
-    rgba(255, 255, 255, 0.12),
-    rgba(255, 255, 255, 0.03) 70%
-  );
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
-  transition:
-    scale 0.45s var(--spring),
-    background-color 0.3s;
 }
-.dx-r2 .dx-in {
-  opacity: 0.75;
+/* One flat colour, light enough on black to read the outline at a glance. */
+.dx .is-shadow {
+  filter: brightness(0) invert(0.45) sepia(0.3) hue-rotate(212deg);
 }
-.dx-in img {
-  position: absolute;
-  inset: 13%;
-  width: 74%;
-  height: 74%;
-}
-.dx-in .is-shadow {
-  filter: brightness(0) invert(1);
-  opacity: 0.17;
-}
-.dx-tile:not(.is-found) .dx-in .is-shadow + .is-colour {
-  opacity: 1;
-}
-.dx-r1 .dx-tile:not(.is-found) .is-shadow {
-  display: none;
-}
-.dx-tile.is-found .is-colour {
+.dx .is-hidden {
   opacity: 0;
 }
 .dx-name {
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 6px);
-  translate: -50% 4px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.3s,
-    translate 0.4s var(--ease);
+  position: relative;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 500;
 }
-/* .is-hover comes from motion.ts: the rings keep turning under a still
-   pointer, and CSS :hover would stay on a tile that has moved away. */
-.dx-tile.is-hover {
-  z-index: 5;
+.dx-tile.is-open .dx-name {
+  color: var(--muted);
 }
-.dx-tile.is-hover .dx-in {
-  scale: 1.24;
-  background-color: rgba(177, 154, 249, 0.18);
+button.dx-tile {
+  cursor: pointer;
 }
-.dx-tile.is-hover .dx-name {
-  opacity: 1;
-  translate: -50% 0;
+.mx .dx-tile:focus-visible {
+  outline: 2px solid var(--lilac);
+  outline-offset: -2px;
+  border-radius: 14px;
 }
-.dx-tile.is-found.is-hover .is-colour {
-  opacity: 1;
-  animation: none !important;
+.dx-hint {
+  max-width: 22em;
+  margin: 26px auto 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 16px;
+  color: var(--muted);
 }
-.mx-motion .dx-ring,
-.mx-motion .dx-r2 .dx-in {
-  animation: spin 140s linear infinite paused;
-}
-.mx-motion .dx-r2,
-.mx-motion .dx-r1 .dx-in {
-  animation: spin 140s linear infinite reverse paused;
-}
-.mx-motion .dx-orbit.is-playing .dx-ring,
-.mx-motion .dx-orbit.is-playing .dx-in {
-  animation-play-state: running;
-}
-.mx-motion .dx-orbit.is-playing .is-found .is-colour {
-  animation: found 12.8s var(--ease) infinite both;
-  animation-delay: var(--d);
-}
-.mx-motion .dx-orbit.is-playing .is-found .dx-in::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  border: 2px solid var(--lilac);
-  opacity: 0;
-  animation: ping 12.8s var(--ease) infinite both;
-  animation-delay: var(--d);
-}
-@keyframes found {
-  0%,
-  7% {
-    opacity: 0;
-    scale: 0.4;
-  }
-  9.5% {
-    opacity: 1;
-    scale: 1.3;
-  }
-  12%,
-  62% {
-    opacity: 1;
-    scale: 1;
-  }
-  70%,
-  100% {
-    opacity: 0;
-    scale: 1;
-  }
-}
-@keyframes ping {
-  0%,
-  8% {
-    opacity: 0;
-    scale: 0.9;
-  }
-  9% {
-    opacity: 1;
-    scale: 1;
-  }
-  15%,
-  100% {
-    opacity: 0;
-    scale: 1.7;
-  }
-}
-.dx-core {
+
+/* The moment, over the dimmed Dex. */
+.dx-moment {
+  --size: min(66cqw, 340px);
+  --aside: max(-18cqw, -136px);
   position: absolute;
   inset: 0;
   display: grid;
-  place-content: center;
+  align-content: center;
+  justify-items: center;
+  visibility: hidden;
+}
+.dx-kicker {
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--lilac);
+}
+.dx-spot {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+}
+.dx-hero {
+  position: absolute;
+  inset: 0;
+}
+.dx-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(35cqw, 226px);
+  margin-left: min(11cqw, 62px);
+  border-radius: 4.8% / 3.4%;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate(0, -50%) rotate(5deg);
+}
+.dx-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dx-title {
+  display: grid;
   justify-items: center;
   text-align: center;
-  pointer-events: none;
 }
-.dx-count {
-  font-size: 17cqw;
+.dx-title b {
+  font-size: clamp(32px, 9cqw, 46px);
+  line-height: 1.15;
   font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.06em;
-  font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, #ffffff 30%, #a99ce0);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  letter-spacing: -0.04em;
 }
-.dx-of {
-  margin-top: 1.2cqw;
-  font-size: max(14px, 2.2cqw);
+.dx-title b.is-unknown {
   color: var(--muted);
 }
-.dx-new {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 3.4cqw;
-  padding: 5px 14px 5px 5px;
-  border-radius: 999px;
-  background: rgba(177, 154, 249, 0.16);
-  color: #e6defe;
-  font-size: max(12px, 1.8cqw);
-  font-weight: 600;
+.dx-title span {
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
-.dx-new img {
-  width: max(26px, 4cqw);
-  height: auto;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
+.dx-foil {
+  position: absolute;
+  inset: -100%;
+  opacity: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 110, 180, 0.34) 44%,
+    rgba(255, 224, 130, 0.36) 47%,
+    rgba(255, 255, 255, 0.5) 49.5%,
+    rgba(120, 220, 255, 0.36) 52%,
+    rgba(180, 130, 255, 0.34) 55%,
+    transparent 59%
+  );
+  mix-blend-mode: color-dodge;
 }
-.mx-motion .dx-orbit.is-playing .dx-new {
-  animation: new-pop 6.4s var(--ease) infinite both;
+
+/* Everything below only moves with .mx-motion; without it the Dex is simply there. */
+.mx-motion .dx-art img,
+.mx-motion .dx-hero img {
+  transition: opacity 0.6s var(--ease);
 }
-@keyframes new-pop {
+.mx-motion :is(.dx-art, .dx-no, .dx-name, .dx-hint),
+.mx-motion .dx-tile::after {
+  transition: opacity 0.55s var(--ease);
+}
+.dx-scene:not([data-phase='rest'], [data-phase='from'], [data-phase='home'])
+  :is(.dx-no, .dx-name, .dx-hint) {
+  opacity: 0;
+}
+.dx-scene:not([data-phase='rest'], [data-phase='from'], [data-phase='home']) .dx-tile::after {
+  opacity: 0;
+}
+.dx-scene:not([data-phase='rest'], [data-phase='from'], [data-phase='home']) .dx-art {
+  opacity: 0.1;
+}
+.dx-scene[data-phase='home'] :is(.dx-art, .dx-no, .dx-name, .dx-tile) {
+  transition-delay: 0.2s;
+}
+/* While the Pokémon is in the middle, its place in the Dex is empty. */
+.dx-scene:not([data-phase='rest']) .is-current .dx-art {
+  visibility: hidden;
+}
+.dx-scene:not([data-phase='rest']) .dx-moment {
+  visibility: visible;
+}
+.dx-hero {
+  transform: translate(0, 0) scale(1);
+}
+.dx-scene:is([data-phase='card'], [data-phase='colour']) .dx-hero {
+  transform: translate(var(--aside), 0) scale(1);
+}
+.dx-scene:is([data-phase='from'], [data-phase='home']) .dx-hero {
+  transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--ts, 1));
+}
+.dx-scene:is([data-phase='lift'], [data-phase='home']) .dx-hero {
+  transition: transform 0.72s cubic-bezier(0.5, 0, 0.12, 1);
+}
+.dx-scene:is([data-phase='card'], [data-phase='colour']) .dx-hero {
+  transition: transform 0.95s var(--ease);
+}
+.dx-card {
+  opacity: 0;
+}
+.dx-scene:is([data-phase='card'], [data-phase='colour']) .dx-card {
+  opacity: 1;
+  transition:
+    opacity 0.4s linear,
+    transform 1s var(--ease);
+}
+.dx-scene:is([data-phase='rest'], [data-phase='wait'], [data-phase='from'], [data-phase='lift'])
+  .dx-card {
+  transform: translate(46%, -46%) rotate(13deg);
+}
+.dx-scene[data-phase='home'] .dx-card {
+  transform: translate(10%, -46%) rotate(8deg);
+  transition:
+    opacity 0.24s linear,
+    transform 0.5s var(--ease);
+}
+.dx-scene:is([data-phase='card'], [data-phase='colour']) .dx-foil {
+  animation-name: dx-foil;
+  animation-duration: 1.5s;
+  animation-delay: 0.45s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  animation-fill-mode: both;
+}
+@keyframes dx-foil {
+  0% {
+    opacity: 1;
+    transform: translate(-30%, -18%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(30%, 18%);
+  }
+}
+.dx-kicker,
+.dx-title {
+  opacity: 0;
+}
+.dx-scene:is([data-phase='wait'], [data-phase='card'], [data-phase='colour']) .dx-title,
+.dx-scene[data-phase='colour'] .dx-kicker {
+  opacity: 1;
+  transition: opacity 0.45s var(--ease);
+}
+.dx-scene[data-phase='home'] :is(.dx-title, .dx-kicker) {
+  transition: opacity 0.2s linear;
+}
+/* The colour arrives with the soft swell it has in the app. */
+.dx-scene[data-phase='colour'] .dx-hero img {
+  animation-name: dx-swell;
+  animation-duration: 0.9s;
+  animation-timing-function: var(--ease);
+}
+@keyframes dx-swell {
+  40% {
+    transform: scale(1.05);
+  }
+}
+.mx-motion .dx-count b,
+.mx-motion .dx-scene[data-phase='colour'] .dx-title b {
+  animation-name: dx-up;
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease);
+}
+@keyframes dx-up {
   0% {
     opacity: 0;
-    translate: 0 12px;
-    scale: 0.9;
+    transform: translateY(12px);
   }
-  8%,
-  72% {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
+}
+@media (hover: hover) {
+  .dx-tile.is-open .is-shadow {
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.35s var(--ease);
   }
-  84%,
-  100% {
-    opacity: 0;
-    translate: 0 -8px;
+  .dx-tile.is-open:hover .is-shadow {
+    filter: brightness(0) invert(0.6) sepia(0.3) hue-rotate(212deg);
+    transform: scale(1.05);
+  }
+}
+@media (min-width: 760px) {
+  .dx {
+    padding: 140px var(--gutter) 120px;
+  }
+  .dx-scene {
+    margin-top: 48px;
+  }
+  .dx-count {
+    font-size: 19px;
+  }
+  .dx-count b {
+    font-size: 56px;
+  }
+  .dx-stage {
+    margin-top: 34px;
+  }
+  .dx-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0 18px;
+  }
+  .dx-tile {
+    padding: 18px 0 20px;
+  }
+  .dx-art {
+    margin: 8px 0 12px;
+  }
+}
+@media (min-width: 960px) {
+  .dx-name {
+    font-size: 16px;
+  }
+}
+@media (max-width: 350px) {
+  .dx-grid {
+    gap: 0 6px;
+  }
+  .dx-name {
+    font-size: 13px;
+    letter-spacing: -0.02em;
   }
 }
