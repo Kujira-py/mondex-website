@@ -22,7 +22,7 @@ export function InfoShell({ children }: { children: ReactNode }) {
         {locale === 'en' ? 'Skip to content' : 'Zum Inhalt springen'}
       </a>
       <PageHeader />
-      <main id="content" className="info-main">
+      <main id="content" className="info-main" data-tone="light">
         {children}
       </main>
       <PageFooter />
