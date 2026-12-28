@@ -26,6 +26,21 @@ export function Heading({
   );
 }
 
+// The hero's six cards arrive as AVIF. Shown again further down, they take that
+// file from the cache instead of loading a WebP of the same card.
+const HERO_CARD = /card-(umbreon|mew|charizard|gengar|pikachu|rayquaza)-(?:300|460)\.webp$/;
+
+export function HeroCached({ src, children }: { src: string; children: ReactNode }) {
+  const art = src.match(HERO_CARD)?.[1];
+  if (!art) return <>{children}</>;
+  return (
+    <picture style={{ display: 'contents' }}>
+      <source type="image/avif" srcSet={`/assets/card-${art}-460.avif`} />
+      {children}
+    </picture>
+  );
+}
+
 /** A card face that tilts toward the pointer, with a foil that catches the light. */
 export function Holo({
   src,
@@ -47,19 +62,21 @@ export function Holo({
   return (
     <span className={`holo-card ${className}`} data-tilt={strength}>
       <span className="tf">
-        <img
-          src={src}
-          srcSet={srcSet}
-          sizes={sizes}
-          alt=""
-          width={w}
-          height={Math.round(w * 1.395)}
-          loading={lazy ? 'lazy' : 'eager'}
-          // The hero's cards are the largest thing on a phone's first screen: they
-          // load at normal priority, the ones further down after everything else.
-          fetchPriority={lazy ? 'low' : 'auto'}
-          decoding="async"
-        />
+        <HeroCached src={src}>
+          <img
+            src={src}
+            srcSet={srcSet}
+            sizes={sizes}
+            alt=""
+            width={w}
+            height={Math.round(w * 1.395)}
+            loading={lazy ? 'lazy' : 'eager'}
+            // The hero's cards are the largest thing on a phone's first screen: they
+            // load at normal priority, the ones further down after everything else.
+            fetchPriority={lazy ? 'low' : 'auto'}
+            decoding="async"
+          />
+        </HeroCached>
         <span className="holo-foil" />
         <span className="holo-glare" />
       </span>

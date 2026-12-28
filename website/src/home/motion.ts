@@ -191,7 +191,7 @@ export function usePageMotion(root: React.RefObject<HTMLElement | null>) {
           pull.style.setProperty('--ty', `${((py - r.top - r.height / 2) * 0.28).toFixed(1)}px`);
         }
         kick();
-        if (el?.closest('[data-moving]') && !followFrame)
+        if (!paused && el?.closest('[data-moving]') && !followFrame)
           followFrame = requestAnimationFrame(follow);
       };
       // While the pointer rests on a moving row, look again every frame.

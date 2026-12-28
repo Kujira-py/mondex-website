@@ -59,7 +59,7 @@ export function Move({ c }: { c: HomeCopy['move'] }) {
               <Holo
                 src={`/assets/card-${TWINS[i]}-460.webp`}
                 srcSet={`/assets/card-${TWINS[i]}-300.webp 300w, /assets/card-${TWINS[i]}-460.webp 460w`}
-                sizes="(min-width: 960px) 190px, 110px"
+                sizes="(min-width: 960px) 190px, 100px"
               />
               <p>
                 <b>{language}</b>
