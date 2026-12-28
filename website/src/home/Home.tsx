@@ -1,31 +1,22 @@
 'use client';
-// mondextcg.com. One idea per screen, objects you can almost touch, and
-// motion that plays by itself instead of asking for long scrolls. Phone-first:
-// everything moves on the compositor, loops pause off screen, Reduce Motion
-// gets a still page.
+// mondextcg.com. One section per file in sections/, put together here.
+// Phone-first: everything moves on the compositor, plays while it is on
+// screen, can be paused, and with Reduce Motion the page is still.
 import { useEffect, useRef } from 'react';
-import { Brand } from '@/components/Primitives';
-import { LanguageSwitch, useLanguage } from '@/components/Language';
-import { appStoreUrl } from '@/lib/app-store';
+import { PageFooter } from '@/components/PageFooter';
+import { PageHeader } from '@/components/PageHeader';
+import { useLanguage } from '@/components/Language';
 import { homeCopy } from './copy';
-import { featureContent } from '@/lib/feature-content';
-import { GUIDE_PATHS, type GuideId } from '@/lib/guides';
 import { usePageMotion } from './motion';
-import { GetApp } from './GetApp';
-import {
-  Bento,
-  DexOrbit,
-  Faq,
-  FinalOrbit,
-  Heading,
-  HeroStage,
-  Marquee,
-  Plans,
-  PriceShowcase,
-  ScanShowcase,
-  SetRows,
-  Statement,
-} from './Scenes';
+import { Catalogue } from './sections/Catalogue';
+import { Faq } from './sections/Faq';
+import { Final } from './sections/Final';
+import { Hero } from './sections/Hero';
+import { Move } from './sections/Move';
+import { Plus } from './sections/Plus';
+import { Pokedex } from './sections/Pokedex';
+import { Prices } from './sections/Prices';
+import { Scanner } from './sections/Scanner';
 
 export default function Home() {
   const { locale } = useLanguage();
@@ -40,153 +31,19 @@ export default function Home() {
       <a className="mx-skip" href="#inhalt">
         {c.skip}
       </a>
-      <header className="nav">
-        <div className="nav-pill">
-          <a href="#top" className="nav-brand" aria-label="MonDex">
-            <Brand />
-          </a>
-          <nav className="nav-links" aria-label={locale === 'de' ? 'Hauptnavigation' : 'Main'}>
-            <a href="#scanner">{c.nav.scan}</a>
-            <a href="#pokedex">{c.nav.dex}</a>
-            <a href="#preise">{c.nav.prices}</a>
-            <a href="#plus">{c.nav.plus}</a>
-            <a href="#fragen">{c.nav.faq}</a>
-          </nav>
-          <LanguageSwitch />
-          <a className="nav-cta" href={appStoreUrl(locale, 'header')} data-magnet>
-            <span>{c.nav.cta}</span>
-          </a>
-        </div>
-      </header>
-
+      <PageHeader home />
       <main id="inhalt">
-        <section className="hero" id="top" data-tone="light">
-          <div className="hero-copy">
-            {/* The badge is part of the h1, so the page's main heading names what MonDex is. */}
-            <Heading
-              parts={c.hero.title}
-              as="h1"
-              inlineLast
-              className="hd-hero"
-              kicker={
-                <span className="hero-badge">
-                  <img src="/assets/orbit.svg" alt="" width={18} height={18} />
-                  {c.hero.badge}
-                </span>
-              }
-            />
-            <p className="lead hero-lead">{c.hero.body}</p>
-            <div className="hero-cta">
-              <GetApp store={c.store} locale={locale} placement="hero" />
-            </div>
-          </div>
-          <HeroStage c={c} />
-        </section>
-
-        <section className="st" data-tone="light">
-          <Statement text={c.statement} />
-        </section>
-
-        <section
-          className="ss is-lilac"
-          id="scanner"
-          data-tone="lilac"
-          aria-labelledby="scan-title"
-        >
-          <ScanShowcase c={c.scan} />
-        </section>
-
-        <section className="dx is-night" id="pokedex" data-tone="night">
-          <div className="sec-head is-centred">
-            <p className="eyebrow">{c.dex.eyebrow}</p>
-            <Heading parts={c.dex.title} />
-            <p className="lead" data-reveal>
-              {c.dex.body}
-            </p>
-          </div>
-          <DexOrbit c={c.dex} locale={locale} />
-        </section>
-
-        <section className="ps" id="preise" data-tone="light">
-          <div className="sec-head is-centred">
-            <p className="eyebrow">{c.prices.eyebrow}</p>
-            <Heading parts={c.prices.title} />
-          </div>
-          <PriceShowcase c={c.prices} />
-        </section>
-
-        <section className="cg is-night" data-tone="night">
-          <div className="sec-head is-centred">
-            <p className="eyebrow">{c.catalogue.eyebrow}</p>
-            <Heading parts={c.catalogue.title} />
-            <p className="lead" data-reveal>
-              {c.catalogue.body}
-            </p>
-          </div>
-          <Marquee />
-          <SetRows c={c.catalogue} />
-        </section>
-
-        <section className="bt-sec" data-tone="light">
-          <div className="sec-head is-centred">
-            <p className="eyebrow">{c.more.eyebrow}</p>
-            <Heading parts={c.more.title} />
-          </div>
-          <Bento c={c.more} />
-        </section>
-
-        <section className="pl" id="plus" data-tone="light">
-          <div className="sec-head is-centred">
-            <p className="eyebrow">{c.plus.eyebrow}</p>
-            <Heading parts={c.plus.title} />
-          </div>
-          <Plans c={c.plus} />
-        </section>
-
-        <section className="fq-sec" id="fragen" data-tone="light">
-          <div className="sec-head">
-            <Heading parts={[c.faq.title]} className="hd-small" />
-          </div>
-          <Faq items={c.faq.items} />
-        </section>
-
-        <section className="fin is-night" id="holen" data-tone="night">
-          <FinalOrbit>
-            <Heading parts={c.final.title} />
-            <p className="lead" data-reveal>
-              {c.final.body}
-            </p>
-            <div className="fin-cta" data-reveal>
-              <GetApp store={c.store} locale={locale} placement="final" dark />
-            </div>
-          </FinalOrbit>
-        </section>
+        <Hero c={c} locale={locale} />
+        <Scanner c={c.scan} />
+        <Pokedex c={c.dex} locale={locale} />
+        <Prices c={c.prices} />
+        <Catalogue c={c.catalogue} />
+        <Move c={c.move} />
+        <Plus c={c.plus} />
+        <Faq c={c.faq} />
+        <Final c={c} locale={locale} />
       </main>
-
-      <footer className="ft is-night" data-tone="night">
-        <div className="ft-top">
-          <p>{c.footer.tagline}</p>
-          <nav aria-label={locale === 'de' ? 'Ratgeber' : 'Guides'}>
-            {(Object.keys(GUIDE_PATHS) as GuideId[]).map((guide) => (
-              <a key={guide} href={GUIDE_PATHS[guide][locale]}>
-                {featureContent[guide][locale].label}
-              </a>
-            ))}
-          </nav>
-          <nav aria-label="Footer">
-            <a href="/kontakt/">{c.footer.contact}</a>
-            <a href="/datenschutz/">{c.footer.privacy}</a>
-            <a href="/nutzungsbedingungen/">{c.footer.terms}</a>
-            <a href="/impressum/">{c.footer.imprint}</a>
-          </nav>
-        </div>
-        <p className="ft-word" aria-hidden="true">
-          M<img src="/assets/orbit.svg" alt="" width={200} height={200} />
-          nDex
-        </p>
-        <p className="ft-fine">{c.footer.note}</p>
-        <p className="ft-fine">© 2026 MonDex. {c.footer.legal}</p>
-      </footer>
+      <PageFooter />
     </div>
   );
 }

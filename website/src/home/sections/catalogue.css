@@ -1,0 +1,256 @@
+/* ——— Catalogue: cards flowing past ——— */
+.cg {
+  padding: 130px 0 150px;
+  overflow: clip;
+}
+.cg .sec-head {
+  padding: 0 var(--gutter);
+}
+.mq {
+  display: grid;
+  gap: 18px;
+  margin-top: 70px;
+  rotate: -5deg;
+  scale: 1.1;
+}
+.mq-row1 {
+  transform: translateX(-12%);
+}
+.mq-track {
+  display: flex;
+  gap: 16px;
+  padding: 0 16px 0 0;
+  width: max-content;
+}
+.mq-card {
+  position: relative;
+  width: clamp(104px, 15vw, 196px);
+  flex-shrink: 0;
+}
+.mq-card {
+  --lift: 0.14;
+}
+/* Above its neighbours until it has fully settled back. */
+.mq-card:has(.is-tilting) {
+  z-index: 3;
+}
+.mx-motion .mq-track {
+  animation: mq 90s linear infinite paused;
+}
+.mx-motion .mq-row1 .mq-track {
+  animation-direction: reverse;
+  animation-duration: 104s;
+}
+.mx-motion .mq.is-playing .mq-track {
+  animation-play-state: running;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* The sets: two slow rows of logos, English and Japanese. */
+.sr {
+  display: grid;
+  gap: 22px;
+  max-width: 1240px;
+  margin: 72px auto -40px;
+  padding: 0 var(--gutter);
+}
+.sr-row {
+  display: grid;
+  gap: 12px;
+}
+.sr-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 15px;
+}
+.sr-label b {
+  font-weight: 650;
+}
+.sr-label span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sr-view {
+  position: relative;
+  margin: 0 calc(var(--gutter) * -1);
+  overflow: hidden;
+}
+/* Soft edges painted over the row (cheaper than a mask on a moving layer). */
+.sr-view::before,
+.sr-view::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 12%;
+  pointer-events: none;
+}
+.sr-view::before {
+  left: 0;
+  background: linear-gradient(90deg, #0b0a10, rgba(11, 10, 16, 0));
+}
+.sr-view::after {
+  right: 0;
+  background: linear-gradient(270deg, #0b0a10, rgba(11, 10, 16, 0));
+}
+.sr-track {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  width: max-content;
+  padding: 10px 40px 10px 0;
+}
+.sr-track img {
+  height: 26px;
+  width: auto;
+  flex-shrink: 0;
+  transition: scale 0.5s var(--spring);
+}
+.sr-track img:hover {
+  scale: 1.14;
+}
+.mx-motion .sr-track {
+  animation: mq 70s linear infinite paused;
+}
+.mx-motion .sr-ja .sr-track {
+  animation-direction: reverse;
+  animation-duration: 64s;
+}
+.mx-motion .sr.is-playing .sr-track {
+  animation-play-state: running;
+}
+
+/* How fast: a ring that fills in the real 0.3 s, then turns into a tick. */
+.sc-speed {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 12px;
+  margin-top: 26px;
+}
+.sc-clock {
+  width: 46px;
+  height: 46px;
+}
+.sc-clock svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sc-clock-track {
+  fill: #fff;
+  stroke: rgba(117, 84, 189, 0.16);
+  stroke-width: 3;
+}
+.sc-clock-run {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  transform: rotate(-90deg);
+  transform-origin: 24px 24px;
+}
+.sc-clock-ok {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.sc-speed strong {
+  font-size: clamp(54px, 15vw, 76px);
+  line-height: 1;
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(100deg, #5d3db8, #8564e0 55%, #b19af9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sc-speed strong span {
+  font-size: 0.5em;
+  letter-spacing: -0.02em;
+}
+.sc-speed-text {
+  flex-basis: 100%;
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+}
+.sc-speed-text b {
+  font-size: 18px;
+  font-weight: 650;
+}
+.sc-speed-text small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.mx-motion .sc-clock-run {
+  stroke-dashoffset: 1;
+}
+.mx-motion .sc-clock-ok {
+  stroke-dashoffset: 1;
+}
+/* The ring runs in exactly the time it claims. */
+.mx-motion .sc-speed.is-in .sc-clock-run {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s linear 0.7s;
+}
+.mx-motion .sc-speed.is-in .sc-clock-ok {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s var(--ease) 1.05s;
+}
+.mx-motion .sc-speed.is-in .sc-clock {
+  animation: tick-pop 0.6s var(--spring) 1s;
+}
+@keyframes tick-pop {
+  40% {
+    transform: scale(1.14);
+  }
+}
+.sc-speed:hover .sc-clock-run {
+  animation: clock-run 0.3s linear;
+}
+@keyframes clock-run {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (min-width: 960px) {
+  .sr {
+    gap: 30px;
+    margin-top: 120px;
+  }
+  .sr-row {
+    grid-template-columns: 170px minmax(0, 1fr);
+    align-items: center;
+  }
+  .sr-label {
+    display: grid;
+    gap: 2px;
+  }
+  .sr-view {
+    margin: 0 calc(var(--gutter) * -1) 0 0;
+  }
+  .sr-track img {
+    height: 40px;
+  }
+  .sr-track {
+    gap: 56px;
+  }
+}

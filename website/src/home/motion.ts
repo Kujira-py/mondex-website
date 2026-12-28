@@ -7,7 +7,6 @@
 //  [data-tone]    sets the header's tone while it is under the header.
 //  [data-tilt]    tilts toward the pointer on a spring: --rx/--ry, light at --mx/--my,
 //                 hover strength --h (0…1). Hover devices only.
-//  [data-spot]    a light that follows the pointer at --sx/--sy (hover devices).
 //  [data-magnet]  leans toward the pointer (hover devices).
 //  [data-moving]  content that moves by itself: hover follows what passes under a still pointer.
 //  [data-hover]   gets .is-hover under the pointer: CSS :hover would stick to an element
@@ -17,7 +16,27 @@
 // so scrolling never runs page code.
 // The pre-paint switch (.mx-motion on <html>) is MOTION_SCRIPT in motionScript.ts.
 // With Reduce Motion it is never set: CSS shows every scene in its resting state.
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+
+// The visitor's pause (PauseButton): data-paused on .mx stops every CSS
+// animation; scenes driven by JavaScript ask isPaused() or usePaused().
+let paused = false;
+const pauseListeners = new Set<() => void>();
+export const isPaused = () => paused;
+export function setPaused(next: boolean) {
+  paused = next;
+  document.querySelector('.mx')?.toggleAttribute('data-paused', next);
+  pauseListeners.forEach((listener) => listener());
+}
+export const usePaused = () =>
+  useSyncExternalStore(
+    (listener) => {
+      pauseListeners.add(listener);
+      return () => pauseListeners.delete(listener);
+    },
+    isPaused,
+    () => false,
+  );
 
 export function usePageMotion(root: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -83,7 +102,6 @@ export function usePageMotion(root: React.RefObject<HTMLElement | null>) {
       const moving = new Set<Tilt>();
       let active: Tilt | null = null;
       let magnet: HTMLElement | null = null;
-      let spot: HTMLElement | null = null;
       let hovered: HTMLElement | null = null;
       let px = 0;
       let py = 0;
@@ -154,15 +172,6 @@ export function usePageMotion(root: React.RefObject<HTMLElement | null>) {
           tiltEl.classList.add('is-tilting');
           active = t;
           moving.add(t);
-        }
-        const spotEl = el?.closest<HTMLElement>('[data-spot]') ?? null;
-        if (spot && spot !== spotEl) spot.classList.remove('is-spot');
-        spot = spotEl;
-        if (spotEl) {
-          const r = spotEl.getBoundingClientRect();
-          spotEl.classList.add('is-spot');
-          spotEl.style.setProperty('--sx', `${(px - r.left).toFixed(0)}px`);
-          spotEl.style.setProperty('--sy', `${(py - r.top).toFixed(0)}px`);
         }
         const hoverEl = el?.closest<HTMLElement>('[data-hover]') ?? null;
         if (hovered && hovered !== hoverEl) hovered.classList.remove('is-hover');

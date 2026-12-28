@@ -112,6 +112,7 @@ type HomeText = {
   collection: string;
   cards: string;
   pokedex: string;
+  dexCount: string;
   edit: string;
   continueLabel: string;
   path: string;
@@ -139,7 +140,7 @@ export function HomeScreen({ t }: { t: HomeText }) {
         </p>
         <div className="ap-dexline">
           <span>{t.pokedex}</span>
-          <span>10 / 1,025</span>
+          <span>{t.dexCount}</span>
         </div>
         <i className="ap-bar">
           <i style={{ width: '4%' }} />

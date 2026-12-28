@@ -1,0 +1,88 @@
+/* ——— FAQ ——— */
+.fq-sec {
+  padding: 110px var(--gutter) 120px;
+}
+.fq-sec .sec-head {
+  max-width: 860px;
+}
+.fq {
+  max-width: 860px;
+  margin: 30px auto 0;
+}
+.fq-item {
+  border-bottom: 1px solid rgba(23, 22, 29, 0.09);
+}
+.fq-item h3 button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 22px 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+}
+.fq-item h3 button > span {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ebe7f6;
+  transition:
+    transform 0.45s var(--ease),
+    background-color 0.3s;
+}
+.fq-item h3 button > span::before,
+.fq-item h3 button > span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--violet);
+  translate: -50% -50%;
+}
+.fq-item h3 button > span::after {
+  rotate: 90deg;
+}
+.fq-item h3 button:hover > span {
+  background: #ddd5f4;
+}
+.fq-item.is-open h3 button > span {
+  transform: rotate(135deg);
+}
+.fq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s var(--ease);
+}
+.fq-item.is-open .fq-body {
+  grid-template-rows: 1fr;
+}
+.fq-body > div {
+  overflow: hidden;
+}
+.fq-body p {
+  padding: 0 48px 24px 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  opacity: 0;
+  translate: 0 -6px;
+  transition:
+    opacity 0.4s var(--ease),
+    translate 0.5s var(--ease);
+}
+.fq-item.is-open .fq-body p {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.1s;
+}

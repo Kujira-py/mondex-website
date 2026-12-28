@@ -22,7 +22,10 @@ export function GetApp({
           <span>{store.qr}</span>
         </span>
       </div>
-      <span className="mx-store-note">{store.note}</span>
+      <p className="mx-store-note">
+        {store.note[0]}
+        <small>{store.note[1]}</small>
+      </p>
     </div>
   );
 }

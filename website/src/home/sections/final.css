@@ -1,0 +1,154 @@
+/* ——— Final: cards orbiting the Orbit ——— */
+.fin {
+  padding: 90px var(--gutter) 110px;
+  overflow: clip;
+  border-radius: 30px 30px 0 0 !important;
+}
+.fo {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+}
+.fo-stage {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  margin: 0 auto 10px;
+  container-type: inline-size;
+}
+.fo-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(177, 154, 249, 0.2);
+  translate: -50% -50%;
+}
+.fo-r1 {
+  width: 46cqw;
+}
+.fo-r2 {
+  width: 72cqw;
+}
+.fo-r3 {
+  width: 98cqw;
+  border-color: rgba(177, 154, 249, 0.1);
+}
+.fo-ring::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lilac);
+  box-shadow: 0 0 14px var(--lilac);
+}
+.fo-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24cqw;
+  height: 24cqw;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 30px rgba(177, 154, 249, 0.55));
+}
+.fo-cards {
+  position: absolute;
+  inset: 0;
+}
+.fo-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15cqw;
+  margin: -10.5cqw 0 0 -7.5cqw;
+  transform: rotate(var(--a)) translateY(-36cqw) rotate(calc(var(--a) * -1));
+}
+.fo-in {
+  display: block;
+}
+.fo-in img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.75);
+  rotate: -8deg;
+}
+.mx-motion .fo-ring {
+  animation: spin 30s linear infinite paused;
+}
+.mx-motion .fo-r2 {
+  animation-duration: 46s;
+  animation-direction: reverse;
+}
+.mx-motion .fo-r3 {
+  animation-duration: 70s;
+}
+.mx-motion .fo-cards {
+  animation: spin 60s linear infinite paused;
+}
+.mx-motion .fo-in {
+  animation: spin 60s linear infinite reverse paused;
+}
+.mx-motion .fo-logo {
+  animation: spin 24s linear infinite paused;
+}
+.mx-motion .fo.is-playing .fo-ring,
+.mx-motion .fo.is-playing .fo-cards,
+.mx-motion .fo.is-playing .fo-in,
+.mx-motion .fo.is-playing .fo-logo {
+  animation-play-state: running;
+}
+.fo-core {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+.fo-core .hd {
+  font-size: clamp(40px, 9.6vw, 88px);
+}
+.fin-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+@media (min-width: 960px) {
+  .fin {
+    padding: 140px var(--gutter) 150px;
+  }
+  .fo {
+    display: grid;
+    place-items: center;
+    min-height: 780px;
+  }
+  .fo-stage {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+  .fo-r1 {
+    width: 64cqw;
+  }
+  .fo-r2 {
+    width: 92cqw;
+  }
+  .fo-r3 {
+    width: 124cqw;
+  }
+  .fo-logo {
+    display: none;
+  }
+  .fo-card {
+    width: 10cqw;
+    margin: -7cqw 0 0 -5cqw;
+    transform: rotate(var(--a)) translateY(-46cqw) rotate(calc(var(--a) * -1));
+  }
+}

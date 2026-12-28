@@ -1,0 +1,233 @@
+/* ——— Pokédex orbit ——— */
+.dx {
+  padding: 130px var(--gutter) 70px;
+  overflow: clip;
+}
+.dx-orbit {
+  position: relative;
+  width: min(122vw, 840px);
+  aspect-ratio: 1;
+  margin: 24px 0 0 50%;
+  translate: -50% 0;
+  container-type: inline-size;
+}
+.dx-ring {
+  position: absolute;
+  inset: 0;
+}
+.dx-r1 {
+  --R: 30cqw;
+  --ts: 11cqw;
+}
+.dx-r2 {
+  --R: 44cqw;
+  --ts: 6.8cqw;
+}
+.dx-tile {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--ts);
+  height: var(--ts);
+  margin: calc(var(--ts) / -2) 0 0 calc(var(--ts) / -2);
+  transform: rotate(var(--a)) translateY(calc(var(--R) * -1)) rotate(calc(var(--a) * -1));
+}
+.dx-in {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 28%,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.03) 70%
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  transition:
+    scale 0.45s var(--spring),
+    background-color 0.3s;
+}
+.dx-r2 .dx-in {
+  opacity: 0.75;
+}
+.dx-in img {
+  position: absolute;
+  inset: 13%;
+  width: 74%;
+  height: 74%;
+}
+.dx-in .is-shadow {
+  filter: brightness(0) invert(1);
+  opacity: 0.17;
+}
+.dx-tile:not(.is-found) .dx-in .is-shadow + .is-colour {
+  opacity: 1;
+}
+.dx-r1 .dx-tile:not(.is-found) .is-shadow {
+  display: none;
+}
+.dx-tile.is-found .is-colour {
+  opacity: 0;
+}
+.dx-name {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  translate: -50% 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    translate 0.4s var(--ease);
+}
+/* .is-hover comes from motion.ts: the rings keep turning under a still
+   pointer, and CSS :hover would stay on a tile that has moved away. */
+.dx-tile.is-hover {
+  z-index: 5;
+}
+.dx-tile.is-hover .dx-in {
+  scale: 1.24;
+  background-color: rgba(177, 154, 249, 0.18);
+}
+.dx-tile.is-hover .dx-name {
+  opacity: 1;
+  translate: -50% 0;
+}
+.dx-tile.is-found.is-hover .is-colour {
+  opacity: 1;
+  animation: none !important;
+}
+.mx-motion .dx-ring,
+.mx-motion .dx-r2 .dx-in {
+  animation: spin 140s linear infinite paused;
+}
+.mx-motion .dx-r2,
+.mx-motion .dx-r1 .dx-in {
+  animation: spin 140s linear infinite reverse paused;
+}
+.mx-motion .dx-orbit.is-playing .dx-ring,
+.mx-motion .dx-orbit.is-playing .dx-in {
+  animation-play-state: running;
+}
+.mx-motion .dx-orbit.is-playing .is-found .is-colour {
+  animation: found 12.8s var(--ease) infinite both;
+  animation-delay: var(--d);
+}
+.mx-motion .dx-orbit.is-playing .is-found .dx-in::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--lilac);
+  opacity: 0;
+  animation: ping 12.8s var(--ease) infinite both;
+  animation-delay: var(--d);
+}
+@keyframes found {
+  0%,
+  7% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  9.5% {
+    opacity: 1;
+    scale: 1.3;
+  }
+  12%,
+  62% {
+    opacity: 1;
+    scale: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+@keyframes ping {
+  0%,
+  8% {
+    opacity: 0;
+    scale: 0.9;
+  }
+  9% {
+    opacity: 1;
+    scale: 1;
+  }
+  15%,
+  100% {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+.dx-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+.dx-count {
+  font-size: 17cqw;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff 30%, #a99ce0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dx-of {
+  margin-top: 1.2cqw;
+  font-size: max(14px, 2.2cqw);
+  color: var(--muted);
+}
+.dx-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3.4cqw;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  background: rgba(177, 154, 249, 0.16);
+  color: #e6defe;
+  font-size: max(12px, 1.8cqw);
+  font-weight: 600;
+}
+.dx-new img {
+  width: max(26px, 4cqw);
+  height: auto;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+.mx-motion .dx-orbit.is-playing .dx-new {
+  animation: new-pop 6.4s var(--ease) infinite both;
+}
+@keyframes new-pop {
+  0% {
+    opacity: 0;
+    translate: 0 12px;
+    scale: 0.9;
+  }
+  8%,
+  72% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  84%,
+  100% {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
