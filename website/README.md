@@ -2,7 +2,7 @@
 
 The current MonDex marketing website at https://mondextcg.com, published using GitHub Pages.
 Next.js static export and React, with no animation library: every scene moves on the
-compositor (transform and opacity), driven by one scroll loop in `src/home/motion.ts`.
+compositor (transform and opacity); `src/home/motion.ts` only switches scenes on while they are on screen.
 English is the default, with a German language switch.
 
 ## Home page

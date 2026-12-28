@@ -4,7 +4,7 @@ import { useLanguage } from '@/components/Language';
 import { Iphone } from '../Device';
 import type { HomeCopy } from '../copy';
 import { isPaused } from '../motion';
-import { Heading } from './shared';
+import { Heading, HeroCached } from './shared';
 import { wantsStill, whenSeen } from './whenSeen';
 
 // ——— One card: the app's own screen, and what its four prices are ———
@@ -132,13 +132,15 @@ function AlertScene({ c }: { c: HomeCopy['prices']['alerts'] }) {
       </div>
       <div className="al-track">
         <div className="al-head">
-          <img
-            src="/assets/card-charizard-300.webp"
-            alt=""
-            width={300}
-            height={419}
-            loading="lazy"
-          />
+          <HeroCached src="/assets/card-charizard-300.webp">
+            <img
+              src="/assets/card-charizard-300.webp"
+              alt=""
+              width={300}
+              height={419}
+              loading="lazy"
+            />
+          </HeroCached>
           <span>
             <b>{c.tracker[0]}</b>
             <small>{c.tracker[1]}</small>
@@ -226,13 +228,15 @@ function HideValues({ c }: { c: HomeCopy['prices']['hide'] }) {
       <ul>
         {c.rows.map(([name, meta, price, art]) => (
           <li key={name}>
-            <img
-              src={`/assets/card-${art}-300.webp`}
-              alt=""
-              width={300}
-              height={419}
-              loading="lazy"
-            />
+            <HeroCached src={`/assets/card-${art}-300.webp`}>
+              <img
+                src={`/assets/card-${art}-300.webp`}
+                alt=""
+                width={300}
+                height={419}
+                loading="lazy"
+              />
+            </HeroCached>
             <span>
               <b>{name}</b>
               <small>{meta}</small>
