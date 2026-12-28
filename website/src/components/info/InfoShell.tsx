@@ -1,24 +1,31 @@
 'use client';
-import type { ReactNode } from 'react';
-import '@/app/globals.css';
+import { useRef, type ReactNode } from 'react';
+// The home page's tokens, header, iPhone, store button, questions and footer.
+import '@/home/home.css';
+import '@/home/sections/shared.css';
+import '@/home/sections/faq.css';
+import '@/home/sections/footer.css';
 import '@/app/content.css';
-import { SiteHeader } from '@/components/SiteHeader';
-import { SiteFooter } from '@/components/SiteContent';
+import { PageFooter } from '@/components/PageFooter';
+import { PageHeader } from '@/components/PageHeader';
 import { useLanguage } from '@/components/Language';
+import { usePageMotion } from '@/home/motion';
 
-/** Header, main and footer of the information pages, in either language. */
+/** Header, main and footer of the guide, contact and legal pages. */
 export function InfoShell({ children }: { children: ReactNode }) {
   const { locale } = useLanguage();
+  const page = useRef<HTMLDivElement>(null);
+  usePageMotion(page); // the header's tone over the dark footer
   return (
-    <>
-      <a className="skip-link" href="#content">
+    <div className="mx info" ref={page} data-tone="light" id="top">
+      <a className="mx-skip" href="#content">
         {locale === 'en' ? 'Skip to content' : 'Zum Inhalt springen'}
       </a>
-      <SiteHeader />
-      <main id="content" className="info-main section-shell">
+      <PageHeader />
+      <main id="content" className="info-main">
         {children}
       </main>
-      <SiteFooter />
-    </>
+      <PageFooter />
+    </div>
   );
 }

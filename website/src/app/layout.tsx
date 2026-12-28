@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   // Safari's Smart App Banner.
   other: { 'apple-itunes-app': `app-id=${APP_STORE_ID}` },
 };
-export const viewport: Viewport = { themeColor: '#f7f6fa' };
+export const viewport: Viewport = { themeColor: '#f5f4f8' };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = 'en';
   return (
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}.info .fq-body{grid-template-rows:1fr!important}.info .fq-body p{opacity:1!important;translate:none!important;visibility:visible!important}.info .fq-body,.info .fq-body>div{visibility:visible!important}`}</style>
         </noscript>
         <LanguageProvider initialLocale={locale}>{children}</LanguageProvider>
       </body>

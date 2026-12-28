@@ -1,6 +1,4 @@
-import type { Metadata } from 'next';
-export const metadata: Metadata = {
-  alternates: { canonical: '/nutzungsbedingungen/' },
-  robots: { index: false, follow: true },
-};
+import { infoMetadata } from '@/lib/info-pages';
+
+export const metadata = infoMetadata('terms', 'en');
 export { default } from '@/components/info/TermsPage';

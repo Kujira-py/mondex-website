@@ -4,26 +4,41 @@ import { useLanguage } from './Language';
 import { homeCopy } from '@/home/copy';
 import { featureContent } from '@/lib/feature-content';
 import { GUIDE_PATHS, type GuideId } from '@/lib/guides';
+import { INFO_PATHS } from '@/lib/info-pages';
 
 export function PageFooter() {
   const { locale } = useLanguage();
   const c = homeCopy[locale];
+  const de = locale === 'de';
+  const legal = [
+    [INFO_PATHS.contact, c.footer.contact],
+    [INFO_PATHS.privacy, c.footer.privacy],
+    [INFO_PATHS.terms, c.footer.terms],
+    [INFO_PATHS.imprint, c.footer.imprint],
+  ] as const;
   return (
     <footer className="ft is-night" data-tone="night">
       <div className="ft-top">
-        <p>{c.footer.tagline}</p>
-        <nav aria-label={locale === 'de' ? 'Ratgeber' : 'Guides'}>
-          {(Object.keys(GUIDE_PATHS) as GuideId[]).map((guide) => (
-            <a key={guide} href={GUIDE_PATHS[guide][locale]}>
-              {featureContent[guide][locale].label}
-            </a>
-          ))}
+        <p className="ft-tagline">{c.footer.tagline}</p>
+        <nav className="ft-guides" aria-labelledby="ft-guides">
+          <p id="ft-guides">{de ? 'Ratgeber' : 'Guides'}</p>
+          <ul>
+            {(Object.keys(GUIDE_PATHS) as GuideId[]).map((guide) => (
+              <li key={guide}>
+                <a href={GUIDE_PATHS[guide][locale]}>{featureContent[guide][locale].label}</a>
+              </li>
+            ))}
+          </ul>
         </nav>
-        <nav aria-label="Footer">
-          <a href="/kontakt/">{c.footer.contact}</a>
-          <a href="/datenschutz/">{c.footer.privacy}</a>
-          <a href="/nutzungsbedingungen/">{c.footer.terms}</a>
-          <a href="/impressum/">{c.footer.imprint}</a>
+        <nav aria-labelledby="ft-more">
+          <p id="ft-more">{de ? 'Kontakt & Rechtliches' : 'Contact & legal'}</p>
+          <ul>
+            {legal.map(([paths, label]) => (
+              <li key={paths.en}>
+                <a href={paths[locale]}>{label}</a>
+              </li>
+            ))}
+          </ul>
         </nav>
       </div>
       <p className="ft-word" aria-hidden="true">

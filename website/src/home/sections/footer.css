@@ -1,73 +1,82 @@
 /* ——— Footer ——— */
 .ft {
-  padding: 30px var(--gutter) 36px;
+  padding: 48px var(--gutter) 36px;
   margin-bottom: 6px;
-  border-radius: 0 0 30px 30px !important;
+  border-radius: 0 0 24px 24px !important;
   overflow: clip;
 }
 .ft-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px 24px;
+  display: grid;
+  gap: 32px 40px;
   max-width: 1160px;
   margin: 0 auto;
-  padding-bottom: 26px;
+  padding-bottom: 32px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 15px;
 }
-.ft-top p {
+.ft-tagline {
   color: var(--muted);
+  max-width: 22ch;
 }
-.ft nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
+.ft nav > p {
+  margin-bottom: 8px;
+  font-weight: 600;
 }
 .ft nav a {
-  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 4px;
+  color: var(--muted);
+  line-height: 1.35;
+  transition: color 0.3s;
 }
-.ft nav a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: 100% 50%;
-  transition: transform 0.45s var(--ease);
+.ft nav a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.ft nav a:hover::after {
-  transform: scaleX(1);
-  transform-origin: 0 50%;
+@media (hover: hover) and (pointer: fine) {
+  .ft nav a {
+    min-height: 32px;
+  }
+}
+@media (min-width: 720px) {
+  .ft-top {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+}
+@media (min-width: 1100px) {
+  .ft-guides ul {
+    columns: 2;
+    column-gap: 32px;
+  }
+  .ft-guides li {
+    break-inside: avoid;
+  }
 }
 .ft-word {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 40px 0 26px;
-  font-size: clamp(72px, 21.5vw, 300px);
+  margin: 40px 0 28px;
+  font-size: clamp(56px, 13vw, 140px);
   font-weight: 650;
-  line-height: 0.82;
-  letter-spacing: -0.07em;
-  background: linear-gradient(180deg, #ffffff 25%, rgba(255, 255, 255, 0.06) 92%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: #3b374a;
   user-select: none;
 }
 .ft-word img {
   width: 0.78em;
   height: 0.78em;
   margin: 0.06em 0.01em 0;
-  opacity: 0.9;
+  opacity: 0.45;
 }
 .ft-fine {
   max-width: 1160px;
   margin: 10px auto 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
-  color: #77718a;
+  color: #928da3;
 }
