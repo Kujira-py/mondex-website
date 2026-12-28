@@ -32,6 +32,10 @@ img {
   max-width: 100%;
   height: auto;
 }
+/* A picture's sources draw nothing, but in a grid they would take a cell. */
+source {
+  display: none;
+}
 .sr-only {
   position: absolute;
   width: 1px;

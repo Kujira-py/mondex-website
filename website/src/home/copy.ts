@@ -231,7 +231,7 @@ export const homeCopy = {
       qrAlt: 'QR code: MonDex on the App Store',
     },
     footer: {
-      tagline: 'Your Pokémon collection. With MonDex.',
+      tagline: 'Your Pokémon collection. With MonDex.',
       contact: 'Contact',
       privacy: 'Privacy',
       terms: 'Terms of use',
@@ -467,7 +467,7 @@ export const homeCopy = {
       qrAlt: 'QR-Code: MonDex im App Store',
     },
     footer: {
-      tagline: 'Deine Pokémon-Sammlung. Mit MonDex.',
+      tagline: 'Deine Pokémon-Sammlung. Mit MonDex.',
       contact: 'Kontakt',
       privacy: 'Datenschutz',
       terms: 'Nutzungsbedingungen',

@@ -16,8 +16,7 @@
 }
 .ft-tagline {
   color: var(--muted);
-  max-width: 22ch;
-  text-wrap: balance;
+  max-width: 26ch;
 }
 .ft nav > p {
   margin-bottom: 8px;
