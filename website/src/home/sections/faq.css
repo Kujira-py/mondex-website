@@ -1,88 +1,109 @@
-/* ——— FAQ ——— */
+/* ——— Questions: hairlines, native <details> ——— */
 .fq-sec {
-  padding: 110px var(--gutter) 120px;
+  padding: 84px var(--gutter) 72px;
 }
-.fq-sec .sec-head {
-  max-width: 860px;
-}
-.fq {
-  max-width: 860px;
-  margin: 30px auto 0;
+.fq-grid {
+  display: grid;
+  gap: 20px;
+  max-width: 1160px;
+  margin: 0 auto;
 }
 .fq-item {
-  border-bottom: 1px solid rgba(23, 22, 29, 0.09);
+  border-top: 1px solid rgba(23, 22, 29, 0.1);
 }
-.fq-item h3 button {
+.fq-item:last-child {
+  border-bottom: 1px solid rgba(23, 22, 29, 0.1);
+}
+.fq-item summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  width: 100%;
-  padding: 22px 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
+  min-height: 56px;
+  padding: 14px 0;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.fq-item summary::-webkit-details-marker {
+  display: none;
+}
+.fq-item h3 {
+  margin: 0;
   font-size: 18px;
   font-weight: 600;
+  line-height: 1.35;
   letter-spacing: -0.015em;
-  cursor: pointer;
+  text-wrap: balance;
 }
-.fq-item h3 button > span {
+/* Plus turns into minus. */
+.fq-item summary > span {
   position: relative;
-  width: 32px;
-  height: 32px;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
   flex-shrink: 0;
-  border-radius: 50%;
-  background: #ebe7f6;
-  transition:
-    transform 0.45s var(--ease),
-    background-color 0.3s;
+  color: var(--violet, #7554bd);
 }
-.fq-item h3 button > span::before,
-.fq-item h3 button > span::after {
+.fq-item summary > span::before,
+.fq-item summary > span::after {
   content: '';
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 12px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--violet);
-  translate: -50% -50%;
+  inset: 7px 0;
+  border-radius: 1px;
+  background: currentColor;
 }
-.fq-item h3 button > span::after {
+.fq-item summary > span::after {
   rotate: 90deg;
 }
-.fq-item h3 button:hover > span {
-  background: #ddd5f4;
-}
-.fq-item.is-open h3 button > span {
-  transform: rotate(135deg);
+.fq-item[open] summary > span::after {
+  rotate: 0deg;
 }
 .fq-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.55s var(--ease);
-}
-.fq-item.is-open .fq-body {
-  grid-template-rows: 1fr;
-}
-.fq-body > div {
+  min-height: 0;
   overflow: hidden;
 }
 .fq-body p {
-  padding: 0 48px 24px 0;
-  font-size: 16.5px;
+  max-width: 42em;
+  margin: 0;
+  padding: 0 0 22px;
+  font-size: 17px;
   line-height: 1.55;
-  color: var(--muted);
-  opacity: 0;
-  translate: 0 -6px;
-  transition:
-    opacity 0.4s var(--ease),
-    translate 0.5s var(--ease);
+  color: var(--muted, #6b6676);
 }
-.fq-item.is-open .fq-body p {
-  opacity: 1;
-  translate: 0 0;
-  transition-delay: 0.1s;
+/* The answer opens on a grid row that grows from nothing. Browsers without
+   ::details-content open it at once. */
+.fq-item::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.fq-item[open]::details-content {
+  grid-template-rows: 1fr;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fq-item::details-content {
+    transition-property: grid-template-rows, content-visibility;
+    transition-duration: 0.4s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+  .fq-item summary > span::after {
+    transition: rotate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (forced-colors: active) {
+  .fq-item summary > span::before,
+  .fq-item summary > span::after {
+    background: ButtonText;
+  }
+}
+
+@media (min-width: 960px) {
+  .fq-sec {
+    padding: 116px var(--gutter) 104px;
+  }
+  .fq-grid {
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 736px);
+    gap: 48px;
+  }
 }

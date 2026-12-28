@@ -128,33 +128,42 @@ export const homeCopy = {
     },
     move: {
       title: 'Bring your collection with you',
-      body: 'MonDex reads exports from other collecting apps and your own spreadsheets. You see every card before it’s saved.',
+      body: 'MonDex reads your exports and shows you every card before it’s saved.',
       formats: [
-        'Exports from other apps (CSV or ZIP)',
-        'Cardmarket and TCGplayer lists',
-        'Your own spreadsheet as CSV',
-      ],
-      result: ['recognised', 'to choose', 'not found'],
-      twins: ['English and Japanese, each its own card', 'With its own set and its own price.'],
-      widgets: ['On your Home Screen', 'Widgets show your collection and your next Pokédex goal.'],
+        ['Other collecting apps', 'CSV or ZIP'],
+        ['Cardmarket and TCGplayer', 'CSV'],
+        ['Your own spreadsheet', 'CSV'],
+      ] as (readonly [string, string])[],
+      twins: {
+        title: 'English and Japanese, each its own card',
+        body: 'Each with its own set, number and price.',
+        cards: [
+          ['English', '151', '199/165'],
+          ['Japanese', 'Pokémon Card 151', '201/165'],
+        ] as (readonly [string, string, string])[],
+      },
+      widgets: {
+        title: 'On your Home Screen',
+        body: 'Widgets with your collection, your next Pokédex goal and your newest cards.',
+      },
     },
     plus: {
       title: 'Collecting is free',
-      body: 'Scanning is free for 7 days, your Welcome Week. After that it’s part of MonDex Plus.',
+      body: 'Scanning is free for 7 days, your Welcome Week. After that it’s part of MonDex Plus.',
+      billingLabel: 'Billing',
       billing: ['Monthly', 'Yearly'],
       save: 'Save 37%',
+      // The same three rows on both cards, so they can be compared line by line.
       free: {
         name: 'Free',
         price: '$0',
         per: 'no subscription',
-        items: [
-          '7 days of scanning from your first scan',
-          'Add cards by search, without a limit',
-          'Pokédex, sets, lists and goals',
-          'Prices and 3 price alerts',
-          '6 months of price history',
-          'Export your collection anytime',
-        ],
+        rows: [
+          ['Scanning', '7 days', 'From your first scan. After that with Plus.'],
+          ['Price alerts', '3', ''],
+          ['Price history', '6 months', ''],
+        ] as (readonly [string, string, string])[],
+        more: 'Also included: adding cards by search, Pokédex, sets, lists, prices and exports.',
       },
       paid: {
         name: 'MonDex Plus',
@@ -162,24 +171,19 @@ export const homeCopy = {
         perMonth: '/ month',
         year: '$29.99',
         perYear: '/ year',
-        yearNote: 'About $2.50 a month, billed yearly',
-        monthNote: 'Billed monthly, cancel anytime',
-        items: [
-          'Unlimited scanning with Auto and Batch',
-          '20 price alerts',
-          'Up to 2 years of price history',
-          'Insights into your collection’s value',
-          'Every automation and accent colour',
-        ],
+        yearNote: 'About $2.50/month',
+        monthNote: 'Cancel anytime',
+        rows: [
+          ['Scanning', 'Unlimited', 'With Auto and Batch.'],
+          ['Price alerts', '20', ''],
+          ['Price history', 'up to 2 years', ''],
+        ] as (readonly [string, string, string])[],
+        more: 'Everything in Free, plus insights into your value, every automation and accent colour.',
       },
       week: 'Your Welcome Week starts with your first scan.',
-      weekNote:
-        'No payment details, no renewal. Afterwards your collection stays as it is; to keep scanning you need Plus.',
-      invite: [
-        'Inviting friends:',
-        'you’ll find your link at',
-        'If your friend scans 20 different cards on 3 days within 14 days, you both get 7 days of Plus.',
-      ],
+      weekNote: 'No payment details, no renewal. Afterwards your collection stays as it is.',
+      invite:
+        'Invite a friend: if they use MonDex on 3 days and scan 20 different cards in their first 14 days, you both get 7 days of Plus. You’ll find your link at',
       days: ['Day 1', 'Day 7'],
     },
     faq: {
@@ -199,7 +203,7 @@ export const homeCopy = {
         ],
         [
           'Which cards does it know?',
-          'English sets from the 1999 Base Set to today, Japanese sets and special printings like Poké Ball and Master Ball patterns. A few old Japanese special products are still incomplete.',
+          'English sets from the 1999 Base Set to today, Japanese sets and special printings like Poké Ball and Master Ball patterns. A few old Japanese special products are still incomplete. Other card games aren’t included.',
         ],
         [
           'Can I scan without a connection?',
@@ -217,7 +221,6 @@ export const homeCopy = {
           'Which phones does MonDex run on?',
           'iPhones with iOS 15.1 or later. An Android version is in the works.',
         ],
-        ['Does it work with other card games?', 'No, only with Pokémon cards.'],
       ] as (readonly string[])[],
     },
     final: {
@@ -366,39 +369,41 @@ export const homeCopy = {
     },
     move: {
       title: 'Deine Sammlung zieht mit um',
-      body: 'MonDex liest Exporte aus anderen Sammel-Apps und deine eigenen Tabellen. Du siehst jede Karte, bevor sie gespeichert wird.',
+      body: 'MonDex liest deine Exporte ein und zeigt dir jede Karte, bevor sie gespeichert wird.',
       formats: [
-        'Exporte aus anderen Apps (CSV oder ZIP)',
-        'Listen von Cardmarket und TCGplayer',
-        'Deine eigene Tabelle als CSV',
-      ],
-      result: ['erkannt', 'zur Auswahl', 'nicht gefunden'],
-      twins: [
-        'Englisch und Japanisch, jede eine eigene Karte',
-        'Mit eigenem Set und eigenem Preis.',
-      ],
-      widgets: [
-        'Auf deinem Home-Bildschirm',
-        'Widgets zeigen deine Sammlung und dein nächstes Pokédex-Ziel.',
-      ],
+        ['Andere Sammel-Apps', 'CSV oder ZIP'],
+        ['Cardmarket und TCGplayer', 'CSV'],
+        ['Deine eigene Tabelle', 'CSV'],
+      ] as (readonly [string, string])[],
+      twins: {
+        title: 'Englisch und Japanisch, jede eine eigene Karte',
+        body: 'Jede mit eigenem Set, eigener Nummer und eigenem Preis.',
+        cards: [
+          ['Englisch', '151', '199/165'],
+          ['Japanisch', 'Pokémon Card 151', '201/165'],
+        ] as (readonly [string, string, string])[],
+      },
+      widgets: {
+        title: 'Auf deinem Home-Bildschirm',
+        body: 'Widgets mit deiner Sammlung, deinem nächsten Pokédex-Ziel und deinen neuesten Karten.',
+      },
     },
     plus: {
       title: 'Sammeln ist kostenlos',
-      body: 'Scannen ist 7 Tage gratis, das ist deine Welcome Week. Danach gehört es zu MonDex Plus.',
+      body: 'Scannen ist 7 Tage gratis, das ist deine Welcome Week. Danach gehört es zu MonDex Plus.',
+      billingLabel: 'Abrechnung',
       billing: ['Monatlich', 'Jährlich'],
       save: 'Spare 37 %',
       free: {
         name: 'Kostenlos',
         price: '0 €',
         per: 'ohne Abo',
-        items: [
-          '7 Tage Scannen ab deinem ersten Scan',
-          'Karten per Suche hinzufügen, ohne Grenze',
-          'Pokédex, Sets, Listen und Ziele',
-          'Preise und 3 Preisalarme',
-          '6 Monate Preisverlauf',
-          'Sammlung jederzeit exportieren',
-        ],
+        rows: [
+          ['Scannen', '7 Tage', 'Ab deinem ersten Scan. Danach mit Plus.'],
+          ['Preisalarme', '3', ''],
+          ['Preisverlauf', '6 Monate', ''],
+        ] as (readonly [string, string, string])[],
+        more: 'Außerdem dabei: Karten per Suche hinzufügen, Pokédex, Sets, Listen, Preise und Exporte.',
       },
       paid: {
         name: 'MonDex Plus',
@@ -406,24 +411,20 @@ export const homeCopy = {
         perMonth: '/ Monat',
         year: '29,99 €',
         perYear: '/ Jahr',
-        yearNote: 'Rund 2,50 € im Monat, jährlich abgerechnet',
-        monthNote: 'Monatlich abgerechnet, jederzeit kündbar',
-        items: [
-          'Scannen ohne Grenze mit Auto und Stapel',
-          '20 Preisalarme',
-          'Bis zu 2 Jahre Preisverlauf',
-          'Einblicke in den Wert deiner Sammlung',
-          'Alle Automationen und Akzentfarben',
-        ],
+        yearNote: 'Rund 2,50 €/Monat',
+        monthNote: 'Jederzeit kündbar',
+        rows: [
+          ['Scannen', 'Ohne Grenze', 'Mit Auto und Stapel.'],
+          ['Preisalarme', '20', ''],
+          ['Preisverlauf', 'bis zu 2 Jahre', ''],
+        ] as (readonly [string, string, string])[],
+        more: 'Alles aus Kostenlos, dazu Einblicke in den Wert, alle Automationen und Akzentfarben.',
       },
       week: 'Deine Welcome Week startet mit deinem ersten Scan.',
       weekNote:
-        'Keine Zahlungsdaten, keine Verlängerung. Danach bleibt deine Sammlung, wie sie ist; zum Scannen brauchst du Plus.',
-      invite: [
-        'Freunde einladen:',
-        'Deinen Link findest du auf',
-        'Scannt dein Freund in 14 Tagen 20 verschiedene Karten an 3 Tagen, bekommt ihr beide 7 Tage Plus.',
-      ],
+        'Keine Zahlungsdaten, keine Verlängerung. Danach bleibt deine Sammlung, wie sie ist.',
+      invite:
+        'Lade Freunde ein: Nutzt dein Freund MonDex in den ersten 14 Tagen an 3 Tagen und scannt 20 verschiedene Karten, bekommt ihr beide 7 Tage Plus. Deinen Link findest du auf',
       days: ['Tag 1', 'Tag 7'],
     },
     faq: {
@@ -443,7 +444,7 @@ export const homeCopy = {
         ],
         [
           'Welche Karten kennt MonDex?',
-          'Englische Sets vom Grundset 1999 bis heute, japanische Sets und Sonderdrucke wie Poké-Ball- und Master-Ball-Muster. Bei einigen alten japanischen Sonderprodukten fehlen noch Karten.',
+          'Englische Sets vom Grundset 1999 bis heute, japanische Sets und Sonderdrucke wie Poké-Ball- und Master-Ball-Muster. Bei einigen alten japanischen Sonderprodukten fehlen noch Karten. Andere Sammelkartenspiele sind nicht dabei.',
         ],
         [
           'Kann ich ohne Verbindung scannen?',
@@ -461,7 +462,6 @@ export const homeCopy = {
           'Auf welchen Handys läuft MonDex?',
           'Auf iPhones ab iOS 15.1. Eine Version für Android ist in Arbeit.',
         ],
-        ['Geht das auch mit anderen Sammelkarten?', 'Nein, nur mit Pokémon-Karten.'],
       ] as (readonly string[])[],
     },
     final: {

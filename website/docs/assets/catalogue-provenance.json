@@ -488,6 +488,30 @@
       "suggestedPublicPath": "/assets/card-xerneas.webp"
     },
     {
+      "kind": "card",
+      "key": "charizard-ja",
+      "id": "SV2a-201",
+      "name": "\u30ea\u30b6\u30fc\u30c9\u30f3ex",
+      "number": "201",
+      "displayNumber": "201/165",
+      "setId": "SV2a",
+      "setName": "Pok\u00e9mon Card 151",
+      "artist": "miki kudo",
+      "pokemonIds": [
+        6
+      ],
+      "sourceUrl": "https://assets.tcgdex.net/ja/SV/SV2a/201/high.png",
+      "source": "Japanese printed Pok\u00e9mon TCG card artwork published by TCGdex; optimized to WebP. Artwork rights remain with respective owners.",
+      "filename": "card-charizard-ja-460.webp",
+      "dimensions": [
+        460,
+        632
+      ],
+      "bytes": 75768,
+      "sha256": "3d0e3058e348b54746b397840f71cd46e96b16dd385ac64fd28893b7ccfd4e91",
+      "suggestedPublicPath": "/assets/card-charizard-ja-460.webp"
+    },
+    {
       "kind": "portrait",
       "id": 54,
       "name": "Psyduck",

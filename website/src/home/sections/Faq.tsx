@@ -1,33 +1,23 @@
 'use client';
-import { useId, useState } from 'react';
 import type { HomeCopy } from '../copy';
 import { Heading } from './shared';
 
-// ——— FAQ ———
+/** Questions with their answers folded away. They are the browser's own <details>: they work without JavaScript, a closed answer is
+    not read out, and searching the page finds and opens it (faq.css moves it).
+    Items are [question, answer] pairs; the guides use this list, too. */
 export function Questions({ items }: { items: readonly (readonly string[])[] }) {
-  const [open, setOpen] = useState<number | null>(0);
-  const id = useId();
   return (
-    <div className="fq" data-reveal>
-      {items.map((item, i) => (
-        <div key={item[0]} className={`fq-item ${open === i ? 'is-open' : ''}`}>
-          <h3>
-            <button
-              type="button"
-              aria-expanded={open === i}
-              aria-controls={`${id}-${i}`}
-              onClick={() => setOpen(open === i ? null : i)}
-            >
-              {item[0]}
-              <span aria-hidden="true" />
-            </button>
-          </h3>
-          <div className="fq-body" id={`${id}-${i}`} role="region">
-            <div>
-              <p>{item[1]}</p>
-            </div>
+    <div className="fq">
+      {items.map(([question, answer]) => (
+        <details key={question} className="fq-item">
+          <summary>
+            <h3>{question}</h3>
+            <span aria-hidden="true" />
+          </summary>
+          <div className="fq-body">
+            <p>{answer}</p>
           </div>
-        </div>
+        </details>
       ))}
     </div>
   );
@@ -36,10 +26,10 @@ export function Questions({ items }: { items: readonly (readonly string[])[] }) 
 export function Faq({ c }: { c: HomeCopy['faq'] }) {
   return (
     <section className="fq-sec" id="fragen" data-tone="light">
-      <div className="sec-head">
+      <div className="fq-grid">
         <Heading>{c.title}</Heading>
+        <Questions items={c.items} />
       </div>
-      <Questions items={c.items} />
     </section>
   );
 }
