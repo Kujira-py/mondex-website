@@ -302,6 +302,11 @@
   .guide-toc a:hover {
     color: var(--violet);
   }
+  @media (pointer: coarse) {
+    .guide-toc a {
+      padding-block: 11px;
+    }
+  }
   .guide-toc-fold {
     display: none;
   }

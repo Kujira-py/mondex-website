@@ -11,6 +11,7 @@ English is the default, with a German language switch.
   (`Hero.tsx` + `hero.css`, then Scanner, Pokedex, Prices, Catalogue, Move, Plus, Faq, Final);
   `sections/shared.tsx` holds what they share (`css()`, `Heading`, `Holo`, `PauseButton`).
 - `src/home/copy.ts` holds every word, English and German.
+- `art/` holds the card pictures in full size (not published); the page uses the 300 and 460 px versions in `public/assets/`.
 - The app is shown in real screenshots: `public/assets/app/<name>-<de|en>.webp`, 804 px wide,
   iPhone proportions. Replace a file under the same name to update it.
 - `src/home/motion.ts`: `data-reveal` (appears once), `data-play` (loops run only while on screen),

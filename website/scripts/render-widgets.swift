@@ -2,7 +2,7 @@
 // own SwiftUI views (mobile/targets/widgets) drawn to PNG with example data.
 //   cp SharedModel.swift Theme.swift Views.swift of the app next to this file,
 //   renamed main.swift, then on a Mac:
-//   swiftc *.swift -o render && ./render <public/assets> <output folder>
+//   swiftc *.swift -o render && ./render <art> <output folder>
 // Then save them as WebP, 510 px high. The figures are those of the example
 // collection on the page (15 cards, 10 Pokémon).
 import AppKit

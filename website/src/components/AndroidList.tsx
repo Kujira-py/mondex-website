@@ -119,7 +119,7 @@ export function AndroidList({
           </p>
         ) : (
           <form onSubmit={send}>
-            <label className="android-list-ask" htmlFor={`${id}email`}>
+            <label className="android-list-ask" id={`${id}ask`} htmlFor={`${id}email`}>
               {t.ask}
             </label>
             <div className="android-list-row">
@@ -132,7 +132,7 @@ export function AndroidList({
                 placeholder={t.email}
                 aria-label={t.email}
                 aria-invalid={state === 'invalid' || undefined}
-                aria-describedby={`${id}note`}
+                aria-describedby={`${id}ask ${id}note`}
               />
               <button type="submit" disabled={state === 'sending'}>
                 {state === 'sending' ? t.sending : t.send}

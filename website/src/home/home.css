@@ -319,6 +319,10 @@ html:not(.mx-motion) .pause {
 .nav-cta.is-pulled {
   transition: transform 0.15s linear;
 }
+/* The app is on iPhone only: Android visitors find the email list in the page. */
+html.is-android .nav-cta {
+  display: none;
+}
 .nav-cta:active {
   scale: 0.96;
 }
@@ -426,6 +430,19 @@ html:not(.mx-motion) .pause {
   }
   .mx .nav-menu .language-switch {
     display: flex;
+  }
+}
+
+/* Enlarged to 400 %, the bar would cover a third of the window: it scrolls away. */
+@media (max-height: 300px) {
+  .nav {
+    position: absolute;
+  }
+}
+@media (pointer: coarse) {
+  .mx .language-switch button {
+    min-width: 44px;
+    height: 40px;
   }
 }
 
