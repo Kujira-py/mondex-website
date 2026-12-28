@@ -1,0 +1,109 @@
+/* The email field Android visitors get instead of the App Store badge. */
+.al-else {
+  display: contents;
+}
+.al {
+  display: none;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+html.is-android .al-else {
+  display: none;
+}
+html.is-android .al {
+  display: block;
+}
+.al p {
+  margin: 0;
+}
+.al-ask,
+.al-done {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.al-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.al-row input,
+.al-row button {
+  min-height: 48px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+}
+.al-row input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 0 14px;
+  border: 1px solid rgba(23, 22, 29, 0.22);
+  background: #fff;
+  color: #17161d;
+}
+.al-row input[aria-invalid] {
+  border-color: #b3261e;
+}
+.al-row button {
+  flex: 1 0 auto;
+  padding: 0 22px;
+  border: 0;
+  background: #7554bd;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.al-row button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.al-row input:focus-visible,
+.al-row button:focus-visible {
+  outline: 2px solid #7554bd;
+  outline-offset: 2px;
+}
+.al-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.al-problem {
+  color: #a5231c;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.al-problem:not(:empty) {
+  margin-top: 10px;
+}
+.al .al-note {
+  margin-top: 10px;
+  color: var(--muted, #6b6676);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.al-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  /* A finger-sized target without moving the line. */
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
+}
+.al.is-dark .al-note {
+  color: rgba(255, 255, 255, 0.66);
+}
+.al.is-dark .al-problem {
+  color: #ffb4ab;
+}
+.al.is-dark .al-row input:focus-visible,
+.al.is-dark .al-row button:focus-visible {
+  outline-color: #b19af9;
+}

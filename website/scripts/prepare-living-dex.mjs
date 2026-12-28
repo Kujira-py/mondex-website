@@ -31,7 +31,7 @@ for (const id of ids) {
   });
 }
 await writeFile(
-  'public/assets/living-dex-provenance.json',
+  'docs/assets/living-dex-provenance.json',
   JSON.stringify(entries, null, 2) + '\n',
 );
 console.log(`Prepared ${entries.length} matching portraits.`);

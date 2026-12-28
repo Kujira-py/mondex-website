@@ -1,45 +1,91 @@
-// node scripts/make-og.mjs [server]  (needs Google Chrome, `npm run build:pages` and a static server on out/)
-// The link previews (Open Graph) for / and /de/: public/og.jpg and public/og-de.jpg, 1200 × 630.
+// node scripts/make-og.mjs  (needs Google Chrome; run from website/)
+// The link previews (Open Graph) for / and /de/: public/og.jpg and public/og-de.jpg,
+// 1200 × 630. Also public/favicon.ico, from the app icon.
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
-import { readFile } from 'node:fs/promises';
-const server = process.argv[2] || 'http://127.0.0.1:3199';
+import { readFile, writeFile } from 'node:fs/promises';
+
 const copy = {
-  en: { file: 'public/og.jpg', size: 66, lines: ['Scan your cards.', 'Complete your Pokédex.'], sub: ['Instantly recognised · English & Japanese', 'Coming to iPhone first'] },
-  de: { file: 'public/og-de.jpg', size: 56, lines: ['Scanne deine Karten.', 'Vervollständige', 'deinen Pokédex.'], sub: ['Sofort erkannt · Englisch & Japanisch', 'Bald zuerst fürs iPhone'] },
+  en: {
+    file: 'public/og.jpg',
+    lines: ['Scan your cards.', 'Complete your Pokédex.'],
+    sub: 'On the App Store for iPhone',
+  },
+  de: {
+    file: 'public/og-de.jpg',
+    lines: ['Scanne deine Karten.', 'Vervollständige deinen Pokédex.'],
+    sub: 'Im App Store fürs iPhone',
+  },
 };
-// Embedded: a page from setContent may not load a font from another origin.
-const font = `data:font/woff2;base64,${(await readFile('public/fonts/onest-latin.woff2')).toString('base64')}`;
-const fan = ['umbreon', 'mew', 'charizard', 'gengar', 'pikachu'];
+// Everything is embedded: a page from setContent may not load files.
+const data = async (file, type) =>
+  `data:${type};base64,${(await readFile(file)).toString('base64')}`;
+const font = await data('public/fonts/onest-latin.woff2', 'font/woff2');
+const orbit = await data('public/assets/orbit.svg', 'image/svg+xml');
+const fan = await Promise.all(
+  ['umbreon', 'mew', 'charizard', 'gengar', 'pikachu'].map((name) =>
+    data(`public/assets/card-${name}-460.webp`, 'image/webp'),
+  ),
+);
+
 const page = (c) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Onest;src:url(${font}) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;overflow:hidden;font-family:Onest,sans-serif;color:#17161d;
- background:radial-gradient(60% 80% at 82% 70%,rgba(177,154,249,.55),rgba(177,154,249,0) 70%),#f5f4f8}
-.brand{position:absolute;left:72px;top:64px;display:flex;align-items:center;font-size:40px;font-weight:700;letter-spacing:-.03em}
-.brand img{width:36px;height:36px;margin:0 1px}.brand .d{color:#7554bd}
-main{position:absolute;left:72px;top:168px;width:540px}
-h1{font-size:${c.size}px;line-height:1.02;font-weight:650;letter-spacing:-.05em}
-h1 span{display:block}h1 span+span{background:linear-gradient(100deg,#5d3db8,#8564e0 55%,#b19af9);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{margin-top:30px;font-size:22px;line-height:1.4;color:#6b6676;font-weight:500}
-.fan{position:absolute;left:950px;top:258px;width:0;height:0}
-.fan img{position:absolute;width:236px;left:-118px;top:-140px;border-radius:12px/9px;transform-origin:50% 160%;
- box-shadow:0 2px 4px rgba(20,10,40,.2),0 30px 50px -20px rgba(30,14,70,.55)}
-.url{position:absolute;right:56px;bottom:40px;font-size:20px;font-weight:600;color:#7554bd}
+body{width:1200px;height:630px;overflow:hidden;font-family:Onest,sans-serif;color:#17161d;background:#f5f4f8}
+.brand{position:absolute;left:72px;top:60px;display:flex;align-items:center;font-size:42px;font-weight:700;letter-spacing:-.03em}
+.brand img{width:38px;height:38px;margin:0 1px}.brand .d{color:#7554bd}
+main{position:absolute;left:72px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+h1{font-size:58px;line-height:1.08;font-weight:650;letter-spacing:-.045em}
+h1 span{display:block;text-wrap:balance}
+p{margin-top:32px;font-size:34px;line-height:1.3;color:#55505f;font-weight:500}
+.fan{position:absolute;left:962px;top:315px}
+.fan img{position:absolute;width:230px;left:-115px;top:-160px;border-radius:12px/9px;transform-origin:50% 160%;
+ box-shadow:0 2px 4px rgba(20,10,40,.18),0 24px 40px -22px rgba(30,14,70,.5)}
 </style></head><body>
-<div class="brand"><span>M</span><img src="${server}/assets/orbit.svg"><span>n<span class="d">Dex</span></span></div>
-<main><h1>${c.lines.map((l) => `<span>${l}</span>`).join('')}</h1>
-<p>${c.sub.join('<br>')}</p></main>
-<div class="fan">${fan.map((a, i) => `<img src="${server}/assets/card-${a}-460.webp" style="transform:rotate(${(i - 2) * 13}deg) translateY(${Math.abs(i - 2) * 10}px);z-index:${i === 2 ? 9 : 5 - Math.abs(i - 2)}">`).join('')}</div>
-<span class="url">mondextcg.com</span>
+<div class="brand"><span>M</span><img src="${orbit}"><span>n<span class="d">Dex</span></span></div>
+<main><h1>${c.lines.map((line) => `<span>${line}</span>`).join('')}</h1><p>${c.sub}</p></main>
+<div class="fan">${fan.map((src, i) => `<img src="${src}" style="transform:rotate(${(i - 2) * 11}deg) translateY(${Math.abs(i - 2) * 8}px);z-index:${i === 2 ? 9 : 5 - Math.abs(i - 2)}">`).join('')}</div>
 </body></html>`;
+
 const browser = await chromium.launch({ channel: 'chrome' });
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const c of Object.values(copy)) {
-  await tab.setContent(page(c), { waitUntil: 'networkidle' });
-  await tab.evaluate(() => document.fonts.ready);
+  await tab.setContent(page(c), { waitUntil: 'load' });
+  await tab.evaluate(() =>
+    Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]),
+  );
   const png = await tab.screenshot({ type: 'png' });
   await sharp(png).jpeg({ quality: 86, mozjpeg: true }).toFile(c.file);
   console.log(c.file);
 }
 await browser.close();
+
+// favicon.ico: three sizes of the app icon with rounded corners, stored as PNGs.
+const sizes = [16, 32, 48];
+const images = await Promise.all(
+  sizes.map((size) => {
+    const mask = `<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * 0.22}"/></svg>`;
+    return sharp('public/assets/mondex-logo-512.png')
+      .resize(size, size)
+      .ensureAlpha()
+      .composite([{ input: Buffer.from(mask), blend: 'dest-in' }])
+      .png()
+      .toBuffer();
+  }),
+);
+const head = Buffer.alloc(6 + 16 * sizes.length);
+head.writeUInt16LE(1, 2);
+head.writeUInt16LE(sizes.length, 4);
+let offset = head.length;
+sizes.forEach((size, i) => {
+  const at = 6 + 16 * i;
+  head.writeUInt8(size, at);
+  head.writeUInt8(size, at + 1);
+  head.writeUInt16LE(1, at + 4);
+  head.writeUInt16LE(32, at + 6);
+  head.writeUInt32LE(images[i].length, at + 8);
+  head.writeUInt32LE(offset, at + 12);
+  offset += images[i].length;
+});
+await writeFile('public/favicon.ico', Buffer.concat([head, ...images]));
+console.log('public/favicon.ico');

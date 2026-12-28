@@ -30,17 +30,13 @@ for (const id of [1, 4, 7, 25, 133, 151]) {
     .toFile(`${out}/pokemon-${id}.webp`);
 }
 await copyFile('../mobile/assets/brand/orbit.svg', `${out}/orbit.svg`);
-await copyFile(
-  '../mobile/assets/fonts/Onest/Onest-VariableFont_wght.ttf',
-  'public/fonts/onest.ttf',
-);
 await copyFile('../mobile/assets/fonts/Onest/OFL.txt', 'public/fonts/OFL.txt');
 // Remove only this website's previous derivatives; original user files stay untouched.
 for (const name of ['home', 'dex', 'collection', 'portfolio', 'scanner', 'manaphy', 'pikachu'])
   await rm(`${out}/${name}.webp`, { force: true });
 const provenance = JSON.parse(await readFile('../mobile/assets/collector/provenance.json', 'utf8'));
 await writeFile(
-  `${out}/provenance.json`,
+  'docs/assets/provenance.json',
   JSON.stringify(
     provenance
       .filter((p) => cards.includes(p.name) || [1, 4, 7, 25, 133, 151].includes(p.id))
@@ -57,5 +53,5 @@ await writeFile(
   ),
 );
 console.log(
-  '12 original card artworks, 6 Pokémon portraits, Orbit and Onest prepared; all screenshot-derived assets removed.',
+  '12 original card artworks, 6 Pokémon portraits, Orbit and the font licence prepared; all screenshot-derived assets removed.',
 );
