@@ -46,6 +46,10 @@ export function appEntity(locale: Locale): Json {
   const plan = (name: string, price: string, duration: string): Json => ({
     '@type': 'Offer',
     name,
+    description: de
+      ? 'Scannen nach den 7 Gratistagen, mehr Preisalarme und tiefere Einblicke'
+      : 'Scanning after the 7 free days, more price alerts and deeper insights',
+    category: 'subscription',
     price,
     priceCurrency: currency,
     availability,
@@ -72,33 +76,40 @@ export function appEntity(locale: Locale): Json {
     publisher: { '@id': ORG },
     featureList: de
       ? [
-          'Pokémon-Karten scannen: Auto-Modus ohne Knopfdruck, Stapel mit bis zu 100 Karten',
-          'Englische und japanische Karten, auch offline',
+          'Pokémon-Karten scannen: Auto-Modus ohne Knopfdruck oder Stapel mit bis zu 100 Karten',
+          'Englische und japanische Karten; deutsche Karten werden am Bild erkannt',
+          'Scannen auch ohne Verbindung',
           'Pokédex mit allen 1.025 Pokémon, der sich beim Sammeln füllt',
-          'Preise von Cardmarket in Euro, TCGplayer und eBay inklusive PSA 10',
+          'Fortschritt für englische und japanische Sets',
+          'Deutsche Kartennamen, wo es einen deutschen Namen gibt',
+          'TCGplayer-Marktpreise und eBay-Verkäufe, für englische Karten auch Cardmarket in Euro',
           'Preisalarme per Mitteilung',
-          'Deutsche Kartennamen',
-          'Import aus anderen Apps und Tabellen',
+          'Import aus anderen Apps und Tabellen, Export jederzeit',
         ]
       : [
-          'Pokémon card scanner: hands-free Auto mode and Batch scanning of up to 100 cards',
-          'English and Japanese cards, also offline',
+          'Pokémon card scanner: hands-free Auto mode or Batch scanning of up to 100 cards',
+          'English and Japanese cards; German cards are recognised by their artwork',
+          'Scanning also without a connection',
           'A Pokédex of all 1,025 Pokémon that fills as you collect',
-          'Prices from TCGplayer, eBay including PSA 10, and Cardmarket in euros',
+          'Set progress for English and Japanese sets',
+          'German card names where a German name exists',
+          'TCGplayer market prices and eBay sales, and Cardmarket in euros for English cards',
           'Price alerts by push notification',
-          'Set completion for English and Japanese sets',
-          'Import from other apps and spreadsheets',
+          'Import from other apps and spreadsheets, export at any time',
         ],
     offers: [
       {
         '@type': 'Offer',
-        name: de ? 'MonDex (kostenlos)' : 'MonDex (free)',
+        name: de ? 'MonDex (kostenlos laden)' : 'MonDex (free download)',
+        description: de
+          ? 'Sammeln ist kostenlos. Scannen ist ab dem ersten Scan 7 Tage gratis.'
+          : 'Collecting is free. Scanning is free for 7 days from your first scan.',
         price: '0',
         priceCurrency: currency,
         availability,
       },
-      plan(de ? 'MonDex Plus monatlich' : 'MonDex Plus monthly', '3.99', 'P1M'),
-      plan(de ? 'MonDex Plus jährlich' : 'MonDex Plus yearly', '29.99', 'P1Y'),
+      plan(de ? 'MonDex Plus, monatlich' : 'MonDex Plus, monthly', '3.99', 'P1M'),
+      plan(de ? 'MonDex Plus, jährlich' : 'MonDex Plus, yearly', '29.99', 'P1Y'),
     ],
   };
 }
