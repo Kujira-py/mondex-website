@@ -1,36 +1,45 @@
 'use client';
-import { HomeScreen, Iphone } from '../Device';
+import { AppScreen, CardArt, Iphone } from '../Device';
 import type { HomeCopy } from '../copy';
 import { GetApp } from '../GetApp';
-import { Heading, css, Holo } from './shared';
+import { css, Heading } from './shared';
 
-// ——— Hero ———
-const FAN = ['umbreon', 'mew', 'charizard', 'gengar', 'pikachu', 'rayquaza'] as const;
+// The hand of cards, left to right, and the colour each place has until its
+// picture is there.
+const FAN = [
+  ['umbreon', '#2f7f78'],
+  ['mew', '#c79a3e'],
+  ['charizard', '#9d8bb8'],
+  ['gengar', '#8f86bd'],
+  ['pikachu', '#7d9a92'],
+  ['rayquaza', '#7f9fb4'],
+] as const;
 
-function HeroStage({ c }: { c: HomeCopy }) {
+function HeroStage({ locale }: { locale: 'en' | 'de' }) {
   return (
-    <div className="hs" data-play>
+    <div className="hs">
       <div className="hs-fan">
-        {FAN.map((art, i) => (
+        {FAN.map(([art, tint], i) => (
           <span
             key={art}
             className="hs-slot"
-            style={css({ '--k': i - 2.5, '--ak': Math.abs(i - 2.5), '--n': i })}
+            style={css({ '--k': i - 2.5, '--ak': Math.abs(i - 2.5), '--n': i, '--tint': tint })}
           >
-            <span className="hs-float">
-              <Holo
-                src={`/assets/card-${art}-460.webp`}
-                srcSet={`/assets/card-${art}-300.webp 300w, /assets/card-${art}-460.webp 460w`}
-                sizes="(min-width: 960px) 230px, 44vw"
-                lazy={false}
-              />
+            <span className="hs-lift">
+              <span className="holo-card" data-tilt="18">
+                <span className="tf">
+                  <CardArt art={art} lazy={false} />
+                  <span className="holo-foil" />
+                  <span className="holo-glare" />
+                </span>
+              </span>
             </span>
           </span>
         ))}
       </div>
-      <div className="hs-phone-wrap" data-tilt="8">
+      <div className="hs-phone-wrap" data-tilt="6">
         <Iphone className="hs-phone">
-          <HomeScreen t={c.home} />
+          <AppScreen name="home" locale={locale} lazy={false} />
         </Iphone>
       </div>
     </div>
@@ -48,11 +57,9 @@ export function Hero({ c, locale }: { c: HomeCopy; locale: 'en' | 'de' }) {
           {c.hero.title[1]}
         </Heading>
         <p className="lead hero-lead">{c.hero.body}</p>
-        <div className="hero-cta">
-          <GetApp store={c.store} locale={locale} placement="hero" />
-        </div>
+        <GetApp store={c.store} locale={locale} placement="hero" />
       </div>
-      <HeroStage c={c} />
+      <HeroStage locale={locale} />
     </section>
   );
 }
