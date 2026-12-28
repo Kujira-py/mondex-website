@@ -27,6 +27,8 @@ type LegalCopy = {
     phone: string;
     register: string;
     responsible: string;
+    appStore: string;
+    appStoreSeller: string;
   };
   sections: InfoSection[];
 };
@@ -36,39 +38,39 @@ const copy: Record<Locale, LegalCopy> = {
     label: 'Legal Notice',
     title: 'Legal Notice',
     intro:
-      'Who’s behind MonDex, how to reach us, and a few things to know about the prices, grades and Pokémon content you see in the app and on this site.',
+      'Who’s behind MonDex, how to reach us, and what to know about the prices and Pokémon content in the app and on this website. This notice applies to mondextcg.com, app.mondextcg.com and the MonDex app.',
     detailsTitle: 'Operator',
     fields: {
-      name: 'Operator',
+      name: 'Name',
       address: 'Address',
       email: 'Email',
       phone: 'Phone',
       register: 'Company register / UID / VAT',
       responsible: 'Responsible for content',
+      appStore: 'App Store',
+      appStoreSeller: `On the App Store, MonDex is offered under the seller name ${operator.appStoreSeller}.`,
     },
     sections: [
       {
         id: 'prices',
-        title: 'Prices and grades',
+        title: 'Prices',
         body: (
-          <>
-            <p>
-              Card prices in MonDex are market estimates from third-party sources, provided for
-              information only. They aren’t financial or investment advice, and they aren’t an offer
-              to buy or sell.
-            </p>
-            <p>Grade scores are uncalibrated estimates, not professional grading.</p>
-          </>
+          <p>
+            Card prices in MonDex are estimates based on third-party market data. They are not
+            investment advice or an offer to buy or sell.
+          </p>
         ),
       },
       {
         id: 'trademarks',
-        title: 'Pokémon trademarks',
+        title: 'Pokémon and other trademarks',
         body: (
           <>
             <p>{trademark.en}</p>
             <p>
-              Card data is provided by <Out href="https://pokemontcg.io/">pokemontcg.io</Out>.
+              Card data comes from <Out href="https://pokemontcg.io/">pokemontcg.io</Out>,{' '}
+              <Out href="https://tcgdex.dev/">TCGdex</Out> and TCGplayer. Prices come from
+              TCGplayer, eBay and Cardmarket.
             </p>
           </>
         ),
@@ -88,9 +90,9 @@ const copy: Record<Locale, LegalCopy> = {
         title: 'Copyright',
         body: (
           <p>
-            The text and design of this website and the MonDex name and logo: ©{' '}
-            <Fill>{COPYRIGHT_YEAR}</Fill> <Fill>{operator.name}</Fill>. Pokémon names and card
-            images belong to their owners (see above).
+            Text and design of this website: © <Fill>{COPYRIGHT_YEAR}</Fill>{' '}
+            <Fill>{operator.name}</Fill>. Card images and illustrations belong to their rights
+            holders (see above).
           </p>
         ),
       },
@@ -110,39 +112,39 @@ const copy: Record<Locale, LegalCopy> = {
     label: 'Impressum',
     title: 'Impressum',
     intro:
-      'Wer hinter MonDex steht, wie du uns erreichst, und was du über die Preise, Zustandsschätzungen und Pokémon-Inhalte in der App und auf dieser Website wissen solltest.',
+      'Wer hinter MonDex steht, wie du uns erreichst und was du über die Preise und Pokémon-Inhalte in der App und auf dieser Website wissen solltest. Dieses Impressum gilt für mondextcg.com, app.mondextcg.com und die MonDex-App.',
     detailsTitle: 'Betreiber',
     fields: {
-      name: 'Betreiber',
+      name: 'Name',
       address: 'Anschrift',
       email: 'E-Mail',
       phone: 'Telefon',
       register: 'Handelsregister / UID / USt-IdNr.',
       responsible: 'Verantwortlich für den Inhalt',
+      appStore: 'App Store',
+      appStoreSeller: `Im App Store wird MonDex unter dem Verkäufernamen ${operator.appStoreSeller} angeboten.`,
     },
     sections: [
       {
         id: 'prices',
-        title: 'Preise und Zustandsschätzungen',
+        title: 'Preise',
         body: (
-          <>
-            <p>
-              Kartenpreise in MonDex sind Marktschätzungen aus Quellen Dritter und dienen nur zur
-              Information. Sie sind keine Finanz- oder Anlageberatung und kein Angebot zum Kauf oder
-              Verkauf.
-            </p>
-            <p>Grade-Werte sind unkalibrierte Schätzungen, keine professionelle Bewertung.</p>
-          </>
+          <p>
+            Kartenpreise in MonDex sind Schätzungen auf Grundlage von Marktdaten Dritter. Sie sind
+            keine Anlageberatung und kein Angebot zum Kauf oder Verkauf.
+          </p>
         ),
       },
       {
         id: 'trademarks',
-        title: 'Pokémon-Markenhinweis',
+        title: 'Pokémon und andere Marken',
         body: (
           <>
             <p>{trademark.de}</p>
             <p>
-              Die Kartendaten stammen von <Out href="https://pokemontcg.io/">pokemontcg.io</Out>.
+              Die Kartendaten stammen von <Out href="https://pokemontcg.io/">pokemontcg.io</Out>,{' '}
+              <Out href="https://tcgdex.dev/">TCGdex</Out> und TCGplayer. Die Preise stammen von
+              TCGplayer, eBay und Cardmarket.
             </p>
           </>
         ),
@@ -163,9 +165,9 @@ const copy: Record<Locale, LegalCopy> = {
         title: 'Urheberrecht',
         body: (
           <p>
-            Texte und Gestaltung dieser Website sowie Name und Logo von MonDex: ©{' '}
-            <Fill>{COPYRIGHT_YEAR}</Fill> <Fill>{operator.name}</Fill>. Pokémon-Namen und
-            Kartenbilder gehören ihren Inhabern (siehe oben).
+            Texte und Gestaltung dieser Website: © <Fill>{COPYRIGHT_YEAR}</Fill>{' '}
+            <Fill>{operator.name}</Fill>. Kartenbilder und Illustrationen gehören ihren
+            Rechteinhabern (siehe oben).
           </p>
         ),
       },
@@ -205,6 +207,7 @@ export default function LegalNoticePage() {
       ? [[fields.register, <Fill key="register">{operator.register}</Fill>] as [string, ReactNode]]
       : []),
     [fields.responsible, <Fill key="responsible">{operator.responsible}</Fill>],
+    [fields.appStore, fields.appStoreSeller],
   ];
   return (
     <>

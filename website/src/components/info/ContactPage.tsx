@@ -45,9 +45,9 @@ const copy: Record<Locale, ContactCopy> = {
         subject: 'Support',
         text: (
           <>
-            Something not working as it should? Tell us what happened, and include your MonDex app
-            version and your iPhone model. If a scan didn’t recognise a card, a photo of the card
-            helps a lot.
+            Something not working as it should? In the app, use Settings → Report a problem. By
+            email, tell us what happened, and include your MonDex app version and your iPhone model.
+            If a scan didn’t recognise a card, a photo of the card helps a lot.
           </>
         ),
       },
@@ -121,9 +121,10 @@ const copy: Record<Locale, ContactCopy> = {
         subject: 'Support',
         text: (
           <>
-            Etwas funktioniert nicht wie gedacht? Beschreib kurz, was passiert ist, und nenn uns
-            deine MonDex-Version und dein iPhone-Modell. Wenn ein Scan eine Karte nicht erkannt hat,
-            hilft uns ein Foto der Karte sehr.
+            Etwas funktioniert nicht wie gedacht? In der App geht es über Einstellungen → Problem
+            melden. Per E-Mail beschreib kurz, was passiert ist, und nenn uns deine MonDex-Version
+            und dein iPhone-Modell. Wenn ein Scan eine Karte nicht erkannt hat, hilft uns ein Foto
+            der Karte sehr.
           </>
         ),
       },
