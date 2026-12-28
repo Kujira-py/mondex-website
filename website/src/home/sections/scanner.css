@@ -88,10 +88,6 @@
   left: calc(50% + var(--pw) / 2 + 8px);
   top: calc(var(--pw) * 2.086 - 56px);
 }
-/* Nothing moves with Reduce Motion or without JavaScript, so nothing to pause. */
-html:not(.mx-motion) .sc-stage .pause {
-  display: none;
-}
 .sc-found {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

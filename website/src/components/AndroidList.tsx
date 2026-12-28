@@ -24,7 +24,7 @@ const words = {
     limited: 'Too many tries. Please wait a few minutes and try again.',
     only: 'We only use your address to tell you about the Android version.',
     privacy: 'Privacy policy',
-    privacyHref: '/datenschutz/',
+    privacyHref: '/datenschutz/#android',
   },
   de: {
     ask: 'MonDex gibt es bisher fürs iPhone. Sollen wir dir schreiben, wenn die Android-Version da ist?',
@@ -37,7 +37,7 @@ const words = {
     limited: 'Zu viele Versuche. Warte ein paar Minuten und versuch es dann noch einmal.',
     only: 'Wir nutzen deine Adresse nur, um dir zur Android-Version zu schreiben.',
     privacy: 'Datenschutzerklärung',
-    privacyHref: '/de/datenschutz/',
+    privacyHref: '/de/datenschutz/#android',
   },
 };
 

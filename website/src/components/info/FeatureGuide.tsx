@@ -14,6 +14,9 @@ const SCREENS: Partial<Record<GuideId, string>> = {
   value: 'card',
   collection: 'cards',
   japanese: 'set',
+  identify: 'set',
+  editions: 'card',
+  fakes: 'card',
 };
 
 export function FeatureGuide({ id }: { id: GuideId }) {
