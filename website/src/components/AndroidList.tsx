@@ -108,7 +108,13 @@ export function AndroidList({
       <div className="android-list-else">{children}</div>
       <div className={`android-list ${dark ? 'is-dark' : ''}`}>
         {state === 'done' ? (
-          <p className="android-list-done" role="status">
+          /* The form is gone: focus goes to the answer, which is then read out. */
+          <p
+            className="android-list-done"
+            role="status"
+            tabIndex={-1}
+            ref={(el) => el?.focus({ preventScroll: true })}
+          >
             {t.done}
           </p>
         ) : (
