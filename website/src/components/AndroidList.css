@@ -1,44 +1,44 @@
 /* The email field Android visitors get instead of the App Store badge. */
-.al-else {
+.android-list-else {
   display: contents;
 }
-.al {
+.android-list {
   display: none;
   width: 100%;
   max-width: 420px;
   text-align: center;
 }
-html.is-android .al-else {
+html.is-android .android-list-else {
   display: none;
 }
-html.is-android .al {
+html.is-android .android-list {
   display: block;
 }
-.al p {
+.android-list p {
   margin: 0;
 }
-.al-ask,
-.al-done {
+.android-list-ask,
+.android-list-done {
   display: block;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.4;
   text-wrap: balance;
 }
-.al-row {
+.android-list-row {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 14px;
 }
-.al-row input,
-.al-row button {
+.android-list-row input,
+.android-list-row button {
   min-height: 48px;
   border-radius: 12px;
   font: inherit;
   font-size: 16px;
 }
-.al-row input {
+.android-list-row input {
   flex: 1 1 200px;
   min-width: 0;
   padding: 0 14px;
@@ -46,10 +46,10 @@ html.is-android .al {
   background: #fff;
   color: #17161d;
 }
-.al-row input[aria-invalid] {
+.android-list-row input[aria-invalid] {
   border-color: #b3261e;
 }
-.al-row button {
+.android-list-row button {
   flex: 1 0 auto;
   padding: 0 22px;
   border: 0;
@@ -58,37 +58,37 @@ html.is-android .al {
   font-weight: 600;
   cursor: pointer;
 }
-.al-row button:disabled {
+.android-list-row button:disabled {
   opacity: 0.6;
   cursor: default;
 }
-.al-row input:focus-visible,
-.al-row button:focus-visible {
+.android-list-row input:focus-visible,
+.android-list-row button:focus-visible {
   outline: 2px solid #7554bd;
   outline-offset: 2px;
 }
-.al-trap {
+.android-list-trap {
   position: absolute;
   left: -9999px;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
-.al-problem {
+.android-list-problem {
   color: #a5231c;
   font-size: 14px;
   line-height: 1.4;
 }
-.al-problem:not(:empty) {
+.android-list-problem:not(:empty) {
   margin-top: 10px;
 }
-.al .al-note {
+.android-list .android-list-note {
   margin-top: 10px;
   color: var(--muted, #6b6676);
   font-size: 13px;
   line-height: 1.5;
 }
-.al-note a {
+.android-list-note a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -97,13 +97,13 @@ html.is-android .al {
   padding-block: 12px;
   margin-block: -12px;
 }
-.al.is-dark .al-note {
+.android-list.is-dark .android-list-note {
   color: rgba(255, 255, 255, 0.66);
 }
-.al.is-dark .al-problem {
+.android-list.is-dark .android-list-problem {
   color: #ffb4ab;
 }
-.al.is-dark .al-row input:focus-visible,
-.al.is-dark .al-row button:focus-visible {
+.android-list.is-dark .android-list-row input:focus-visible,
+.android-list.is-dark .android-list-row button:focus-visible {
   outline-color: #b19af9;
 }

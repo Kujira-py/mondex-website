@@ -105,18 +105,18 @@ export function AndroidList({
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: MARK }}
       />
-      <div className="al-else">{children}</div>
-      <div className={`al ${dark ? 'is-dark' : ''}`}>
+      <div className="android-list-else">{children}</div>
+      <div className={`android-list ${dark ? 'is-dark' : ''}`}>
         {state === 'done' ? (
-          <p className="al-done" role="status">
+          <p className="android-list-done" role="status">
             {t.done}
           </p>
         ) : (
           <form onSubmit={send}>
-            <label className="al-ask" htmlFor={`${id}email`}>
+            <label className="android-list-ask" htmlFor={`${id}email`}>
               {t.ask}
             </label>
-            <div className="al-row">
+            <div className="android-list-row">
               <input
                 id={`${id}email`}
                 name="email"
@@ -134,17 +134,17 @@ export function AndroidList({
             </div>
             {/* Hidden from people; only automated senders fill it in. */}
             <input
-              className="al-trap"
+              className="android-list-trap"
               name="website"
               type="text"
               tabIndex={-1}
               autoComplete="off"
               aria-hidden="true"
             />
-            <p className="al-problem" role="alert">
+            <p className="android-list-problem" role="alert">
               {problem ? t[state] : ''}
             </p>
-            <p className="al-note" id={`${id}note`}>
+            <p className="android-list-note" id={`${id}note`}>
               {t.only} <a href={t.privacyHref}>{t.privacy}</a>
             </p>
           </form>
