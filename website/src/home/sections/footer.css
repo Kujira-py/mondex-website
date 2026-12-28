@@ -41,6 +41,19 @@
     min-height: 32px;
   }
 }
+/* On a phone the guides stand in two columns: seven rows would be a screen of links. */
+.ft-guides ul {
+  columns: 2;
+  column-gap: 24px;
+}
+.ft-guides li {
+  break-inside: avoid;
+}
+@media (min-width: 720px) and (max-width: 1099px) {
+  .ft-guides ul {
+    columns: 1;
+  }
+}
 @media (min-width: 720px) {
   .ft-top {
     grid-template-columns: 1fr 2fr 1fr;
@@ -48,11 +61,7 @@
 }
 @media (min-width: 1100px) {
   .ft-guides ul {
-    columns: 2;
     column-gap: 32px;
-  }
-  .ft-guides li {
-    break-inside: avoid;
   }
 }
 .ft-word {

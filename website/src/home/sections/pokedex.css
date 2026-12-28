@@ -2,7 +2,7 @@
    data-phase on .dx-scene is set by Pokedex.tsx (rest, wait, from, lift,
    card, colour, home). "rest" is the whole scene without any motion. */
 .dx {
-  padding: 120px var(--gutter) 96px;
+  padding: 84px var(--gutter) 72px;
   overflow: clip;
 }
 .dx .lead {
@@ -328,7 +328,7 @@ button.dx-tile {
 }
 @media (min-width: 760px) {
   .dx {
-    padding: 140px var(--gutter) 120px;
+    padding: 116px var(--gutter) 104px;
   }
   .dx-scene {
     margin-top: 48px;

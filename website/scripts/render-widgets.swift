@@ -4,7 +4,7 @@
 //   renamed main.swift, then on a Mac:
 //   swiftc *.swift -o render && ./render <art> <output folder>
 // Then save them as WebP, 510 px high. The figures are those of the example
-// collection on the page (15 cards, 10 Pokémon).
+// collection on the page (16 cards, 10 Pokémon).
 import AppKit
 import SwiftUI
 
@@ -29,7 +29,7 @@ func artwork(_ name: String) -> CGImage? {
 func example(german: Bool) -> WidgetSnapshot {
     WidgetSnapshot(
         language: german ? "de" : "en", hideValues: true,
-        totalCards: 15, uniqueCards: 10, pokemonOwned: 10,
+        totalCards: 16, uniqueCards: 14, pokemonOwned: 10,
         totalValue: nil, change30dPct: nil, change15dPct: nil, history: [], spotlightKind: .recent,
         spotlight: [
             .init(cardId: "magikarp", name: german ? "Karpador" : "Magikarp",
