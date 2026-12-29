@@ -28,7 +28,8 @@ function HeroStage({ locale }: { locale: 'en' | 'de' }) {
             <span className="hs-lift">
               <span className="holo-card" data-tilt="18">
                 <span className="tf">
-                  <CardArt art={art} lazy={false} />
+                  {/* The four a phone shows in full come before the scripts. */}
+                  <CardArt art={art} lazy={false} priority={i > 0 && i < 5 ? 'high' : undefined} />
                   <span className="holo-foil" />
                   <span className="holo-glare" />
                 </span>
@@ -39,7 +40,7 @@ function HeroStage({ locale }: { locale: 'en' | 'de' }) {
       </div>
       <div className="hs-phone-wrap" data-tilt="6">
         <Iphone className="hs-phone">
-          <AppScreen name="home" locale={locale} lazy={false} />
+          <AppScreen name="home" locale={locale} />
         </Iphone>
       </div>
     </div>

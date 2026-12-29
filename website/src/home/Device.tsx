@@ -58,7 +58,15 @@ function StatusBar({ light = false }: { light?: boolean }) {
 
 /** A card's picture: AVIF, WebP where a browser cannot read it. One file per
     card, so a card seen in the hero is already loaded in the scanner. */
-export function CardArt({ art, lazy = true }: { art: string; lazy?: boolean }) {
+export function CardArt({
+  art,
+  lazy = true,
+  priority,
+}: {
+  art: string;
+  lazy?: boolean;
+  priority?: 'high';
+}) {
   return (
     <picture className="card-art">
       <source type="image/avif" srcSet={`/assets/card-${art}-460.avif`} />
