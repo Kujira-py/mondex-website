@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import sharp from 'sharp';
 import { OLD_PATHS } from './redirects.mjs';
 
 const SITE = 'https://mondextcg.com';
@@ -178,6 +179,30 @@ for (const [file, css] of styles)
         `${file}: "animation: ${value.trim()}" names no @keyframes`,
       );
   }
+
+// The hero's app screen is served as AVIF: it must show the same picture as the
+// WebP beside it (both are replaced together, README).
+for (const lang of ['en', 'de']) {
+  const [webp, avif] = await Promise.all(
+    ['webp', 'avif'].map((type) =>
+      sharp(`public/assets/app/home-${lang}.${type}`)
+        .removeAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true }),
+    ),
+  );
+  assert.deepEqual(avif.info, { ...webp.info, size: avif.info.size }, `home-${lang}: same size`);
+  const { width, height } = webp.info;
+  // Compression changes a 16 px block by 1 or 2 levels, a new screen by dozens.
+  for (let top = 0; top + 16 <= height; top += 16)
+    for (let left = 0; left + 16 <= width; left += 16) {
+      let sum = 0;
+      for (let y = top; y < top + 16; y++)
+        for (let i = (y * width + left) * 3; i < (y * width + left + 16) * 3; i++)
+          sum += webp.data[i] - avif.data[i];
+      assert(Math.abs(sum) / 768 < 10, `home-${lang}.avif is not the picture in home-${lang}.webp`);
+    }
+}
 
 console.log(
   `PASS: ${pages.size} pages (${indexable.size} indexable), ${redirects} forwards, links, hreflang pairs, JSON-LD, sitemap, previews, App Store links, invitation links and CSS animations.`,

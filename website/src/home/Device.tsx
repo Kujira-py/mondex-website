@@ -76,6 +76,7 @@ export function CardArt({
         width={460}
         height={642}
         loading={lazy ? 'lazy' : 'eager'}
+        fetchPriority={priority}
         decoding="async"
       />
     </picture>
@@ -83,28 +84,23 @@ export function CardArt({
 }
 
 /** The app itself, in its own language. The picture has its status bar; the
-    phone's island lies over it. */
-export function AppScreen({
-  name,
-  locale,
-  lazy = true,
-}: {
-  name: string;
-  locale: 'en' | 'de';
-  lazy?: boolean;
-}) {
+    phone's island lies over it. The hero's screen also exists as AVIF, which is
+    40 % smaller (README). */
+export function AppScreen({ name, locale }: { name: 'home'; locale: 'en' | 'de' }) {
   return (
-    <img
-      className="ip-shot"
-      src={`/assets/app/${name}-${locale}.webp`}
-      alt=""
-      width={804}
-      height={1748}
-      loading={lazy ? 'lazy' : 'eager'}
-      // In the hero the cards around the phone come first.
-      fetchPriority="low"
-      decoding="async"
-    />
+    <picture style={{ display: 'contents' }}>
+      <source type="image/avif" srcSet={`/assets/app/${name}-${locale}.avif`} />
+      <img
+        className="ip-shot"
+        src={`/assets/app/${name}-${locale}.webp`}
+        alt=""
+        width={804}
+        height={1748}
+        // In the hero the cards around the phone come first.
+        fetchPriority="low"
+        decoding="async"
+      />
+    </picture>
   );
 }
 

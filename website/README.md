@@ -13,7 +13,9 @@ English is the default, with a German language switch.
 - `src/home/copy.ts` holds every word, English and German.
 - `art/` holds the card pictures in full size (not published); the page uses the 300 and 460 px versions in `public/assets/`.
 - The app is shown in real screenshots: `public/assets/app/<name>-<de|en>.webp`, 804 px wide,
-  iPhone proportions. Replace a file under the same name to update it.
+  iPhone proportions. Replace a file under the same name to update it. The first screen's
+  `home-<de|en>` also exists as AVIF; make it again after replacing the WebP (`verify:pages` checks it):
+  `node -e "for (const l of ['de','en']) require('sharp')('public/assets/app/home-'+l+'.webp').avif({quality:65,effort:9,chromaSubsampling:'4:4:4'}).toFile('public/assets/app/home-'+l+'.avif')"`
 - `src/home/motion.ts`: `data-reveal` (appears once), `data-play` (loops run only while on screen),
   `data-tilt`, `data-paused`. A scene that moves for more than five seconds carries a `PauseButton`;
   they all switch together. With Reduce Motion or without JavaScript every scene is still and complete.
