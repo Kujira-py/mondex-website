@@ -58,6 +58,11 @@
   color: #6b6676;
   font-variant-numeric: tabular-nums;
 }
+/* One line, also in Safari when Onest arrives late (see .pl-rows in plus.css). */
+.pr-side .pr-example {
+  justify-self: end;
+  white-space: nowrap;
+}
 /* Phone: two by two, divided by fine lines. */
 .pr-list {
   display: grid;
