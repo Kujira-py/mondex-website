@@ -30,8 +30,5 @@ for (const id of ids) {
     sha256: createHash('sha256').update(output).digest('hex'),
   });
 }
-await writeFile(
-  'public/assets/living-dex-provenance.json',
-  JSON.stringify(entries, null, 2) + '\n',
-);
+await writeFile('docs/assets/living-dex-provenance.json', JSON.stringify(entries, null, 2) + '\n');
 console.log(`Prepared ${entries.length} matching portraits.`);

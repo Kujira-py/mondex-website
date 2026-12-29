@@ -1,0 +1,22 @@
+# MonDex
+
+> MonDex is an iPhone app for collecting Pokémon cards. It scans cards, keeps your
+> Pokédex and sets, and shows what your cards are worth. Available in English and German.
+
+- Recognises English and Japanese cards; cards in other languages, such as German ones, by their artwork.
+- Free to download, and collecting is free. Scanning is free for 7 days from the first scan, then part of MonDex Plus ($3.99 / 3,99 € a month or $29.99 / 29,99 € a year).
+- MonDex is independent and not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company.
+
+## Pages
+
+- [Home](https://mondextcg.com/)
+- [Startseite auf Deutsch](https://mondextcg.com/de/)
+- [Pokémon TCG card scanner](https://mondextcg.com/pokemon-tcg-scanner/)
+- [Pokémon card value](https://mondextcg.com/pokemon-card-value/)
+- [Pokémon card collection tracker](https://mondextcg.com/pokemon-card-collection-tracker/)
+- [Japanese Pokémon card scanner](https://mondextcg.com/japanese-pokemon-card-scanner/)
+- [Identify a Pokémon card](https://mondextcg.com/identify-pokemon-card/)
+- [1st Edition, Shadowless and Unlimited](https://mondextcg.com/1st-edition-shadowless-unlimited/)
+- [Spot fake Pokémon cards](https://mondextcg.com/fake-pokemon-cards/)
+- [MonDex on the App Store](https://apps.apple.com/app/id6808037045)
+- [Contact](https://mondextcg.com/kontakt/)

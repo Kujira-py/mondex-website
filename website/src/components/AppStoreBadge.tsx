@@ -18,6 +18,8 @@ export function AppStoreBadge({
         alt={locale === 'de' ? 'Laden im App Store' : 'Download on the App Store'}
         width={162}
         height={54}
+        // The first screen's button: it comes with the page, not after the cards and scripts.
+        fetchPriority="high"
       />
     </a>
   );

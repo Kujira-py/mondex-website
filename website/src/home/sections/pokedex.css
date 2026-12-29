@@ -1,0 +1,369 @@
+/* ——— Pokédex: the app's discovery moment, then its place in the Dex ———
+   data-phase on .dx-scene is set by Pokedex.tsx (rest, wait, from, lift,
+   card, colour, home). "rest" is the whole scene without any motion. */
+.dx {
+  padding: 84px var(--gutter) 72px;
+  overflow: clip;
+}
+.dx .lead {
+  text-wrap: balance;
+}
+.dx-scene {
+  max-width: 1080px;
+  margin: 40px auto 0;
+}
+.dx-say {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dx-count {
+  position: relative;
+  text-align: center;
+  font-size: 17px;
+  color: var(--muted);
+}
+.dx-count b {
+  display: inline-block;
+  margin-right: 0.08em;
+  font-size: 44px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.dx-stage {
+  position: relative;
+  margin-top: 26px;
+  container-type: inline-size;
+}
+
+/* The Dex itself, as in the app: number, artwork, name, a fine line. */
+.dx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 12px;
+}
+.dx-tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: 100%;
+  padding: 12px 0 13px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: center;
+}
+.dx-tile::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.11);
+}
+.dx-no {
+  justify-self: start;
+  margin-left: 7px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.dx-art {
+  position: relative;
+  display: block;
+  width: min(80%, 136px);
+  aspect-ratio: 1;
+  margin: 4px 0 6px;
+}
+.dx-art img,
+.dx-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* One flat colour, light enough on black to read the outline at a glance. */
+.dx .is-shadow {
+  filter: brightness(0) invert(0.45) sepia(0.3) hue-rotate(212deg);
+}
+.dx .is-hidden {
+  opacity: 0;
+}
+.dx-name {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.dx-tile.is-open .dx-name {
+  color: var(--muted);
+}
+button.dx-tile {
+  cursor: pointer;
+}
+.mx .dx-tile:focus-visible {
+  outline: 2px solid var(--lilac);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+.dx-hint {
+  max-width: 22em;
+  margin: 26px auto 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* The moment, over the dimmed Dex. */
+.dx-moment {
+  --size: min(66cqw, 340px);
+  --aside: max(-18cqw, -136px);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  visibility: hidden;
+}
+.dx-kicker {
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--lilac);
+}
+.dx-spot {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+}
+.dx-hero {
+  position: absolute;
+  inset: 0;
+}
+.dx-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(35cqw, 226px);
+  margin-left: min(11cqw, 62px);
+  border-radius: 4.8% / 3.4%;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate(0, -50%) rotate(5deg);
+}
+.dx-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dx-title {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.dx-title b {
+  font-size: clamp(32px, 9cqw, 46px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.dx-title b.is-unknown {
+  color: var(--muted);
+}
+.dx-title span {
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.dx-foil {
+  position: absolute;
+  inset: -100%;
+  opacity: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 110, 180, 0.34) 44%,
+    rgba(255, 224, 130, 0.36) 47%,
+    rgba(255, 255, 255, 0.5) 49.5%,
+    rgba(120, 220, 255, 0.36) 52%,
+    rgba(180, 130, 255, 0.34) 55%,
+    transparent 59%
+  );
+  mix-blend-mode: color-dodge;
+}
+
+/* Everything below only moves with .mx-motion; without it the Dex is simply there. */
+.mx-motion .dx-art img,
+.mx-motion .dx-hero img {
+  transition: opacity 0.6s var(--ease);
+}
+.mx-motion :is(.dx-art, .dx-no, .dx-name, .dx-hint),
+.mx-motion .dx-tile::after {
+  transition: opacity 0.55s var(--ease);
+}
+.dx-scene:not([data-phase='rest'], [data-phase='from'], [data-phase='home'])
+  :is(.dx-no, .dx-name, .dx-hint) {
+  opacity: 0;
+}
+.dx-scene:not([data-phase='rest'], [data-phase='from'], [data-phase='home']) .dx-tile::after {
+  opacity: 0;
+}
+.dx-scene:not([data-phase='rest'], [data-phase='from'], [data-phase='home']) .dx-art {
+  opacity: 0.1;
+}
+.dx-scene[data-phase='home'] :is(.dx-art, .dx-no, .dx-name, .dx-tile) {
+  transition-delay: 0.2s;
+}
+/* While the Pokémon is in the middle, its place in the Dex is empty. */
+.dx-scene:not([data-phase='rest']) .is-current .dx-art {
+  visibility: hidden;
+}
+.dx-scene:not([data-phase='rest']) .dx-moment {
+  visibility: visible;
+}
+.dx-hero {
+  transform: translate(0, 0) scale(1);
+}
+.dx-scene:is([data-phase='card'], [data-phase='colour']) .dx-hero {
+  transform: translate(var(--aside), 0) scale(1);
+}
+.dx-scene:is([data-phase='from'], [data-phase='home']) .dx-hero {
+  transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--ts, 1));
+}
+.dx-scene:is([data-phase='lift'], [data-phase='home']) .dx-hero {
+  transition: transform 0.72s cubic-bezier(0.5, 0, 0.12, 1);
+}
+.dx-scene:is([data-phase='card'], [data-phase='colour']) .dx-hero {
+  transition: transform 0.95s var(--ease);
+}
+.dx-card {
+  opacity: 0;
+}
+.dx-scene:is([data-phase='card'], [data-phase='colour']) .dx-card {
+  opacity: 1;
+  transition:
+    opacity 0.4s linear,
+    transform 1s var(--ease);
+}
+.dx-scene:is([data-phase='rest'], [data-phase='wait'], [data-phase='from'], [data-phase='lift'])
+  .dx-card {
+  transform: translate(46%, -46%) rotate(13deg);
+}
+.dx-scene[data-phase='home'] .dx-card {
+  transform: translate(10%, -46%) rotate(8deg);
+  transition:
+    opacity 0.24s linear,
+    transform 0.5s var(--ease);
+}
+.dx-scene:is([data-phase='card'], [data-phase='colour']) .dx-foil {
+  animation-name: dx-foil;
+  animation-duration: 1.5s;
+  animation-delay: 0.45s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  animation-fill-mode: both;
+}
+@keyframes dx-foil {
+  0% {
+    opacity: 1;
+    transform: translate(-30%, -18%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(30%, 18%);
+  }
+}
+.dx-kicker,
+.dx-title {
+  opacity: 0;
+}
+.dx-scene:is([data-phase='wait'], [data-phase='card'], [data-phase='colour']) .dx-title,
+.dx-scene[data-phase='colour'] .dx-kicker {
+  opacity: 1;
+  transition: opacity 0.45s var(--ease);
+}
+.dx-scene[data-phase='home'] :is(.dx-title, .dx-kicker) {
+  transition: opacity 0.2s linear;
+}
+/* The colour arrives with the soft swell it has in the app. */
+.dx-scene[data-phase='colour'] .dx-hero img {
+  animation-name: dx-swell;
+  animation-duration: 0.9s;
+  animation-timing-function: var(--ease);
+}
+@keyframes dx-swell {
+  40% {
+    transform: scale(1.05);
+  }
+}
+.mx-motion .dx-count b,
+.mx-motion .dx-scene[data-phase='colour'] .dx-title b {
+  animation-name: dx-up;
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease);
+}
+@keyframes dx-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (hover: hover) {
+  .dx-tile.is-open .is-shadow {
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.35s var(--ease);
+  }
+  .dx-tile.is-open:hover .is-shadow {
+    filter: brightness(0) invert(0.6) sepia(0.3) hue-rotate(212deg);
+    transform: scale(1.05);
+  }
+}
+@media (min-width: 760px) {
+  .dx {
+    padding: 116px var(--gutter) 104px;
+  }
+  .dx-scene {
+    margin-top: 48px;
+  }
+  .dx-count {
+    font-size: 19px;
+  }
+  .dx-count b {
+    font-size: 56px;
+  }
+  .dx-stage {
+    margin-top: 34px;
+  }
+  .dx-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0 18px;
+  }
+  .dx-tile {
+    padding: 18px 0 20px;
+  }
+  .dx-art {
+    margin: 8px 0 12px;
+  }
+}
+@media (min-width: 960px) {
+  .dx-name {
+    font-size: 16px;
+  }
+}
+@media (max-width: 350px) {
+  .dx-grid {
+    gap: 0 6px;
+  }
+  .dx-name {
+    font-size: 13px;
+    letter-spacing: -0.02em;
+  }
+}

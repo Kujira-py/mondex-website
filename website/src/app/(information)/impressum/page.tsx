@@ -1,6 +1,4 @@
-import type { Metadata } from 'next';
-export const metadata: Metadata = {
-  alternates: { canonical: '/impressum/' },
-  robots: { index: false, follow: true },
-};
+import { infoMetadata } from '@/lib/info-pages';
+
+export const metadata = infoMetadata('imprint', 'en');
 export { default } from '@/components/info/LegalNoticePage';

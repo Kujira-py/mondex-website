@@ -1,0 +1,162 @@
+/* ——— Hero ———
+   The first screen: what MonDex is, how to get it, and the cards. The type
+   follows the window's height too, so the cards are in view on a laptop. */
+.hero {
+  position: relative;
+  padding: 88px var(--gutter) 0;
+  text-align: center;
+  overflow-x: clip;
+}
+.hd-hero {
+  margin: 0 auto;
+  max-width: none;
+  font-size: clamp(30px, 9.5vw, 56px);
+  /* Onest's descenders run ~0.22em; tighter than this, a "y" meets the line below. */
+  line-height: 1.06;
+}
+.hero-kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.3;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+/* The words are there with the first paint and stand still: they never wait
+   for a script and never fade, however slow the phone. */
+.mx-motion .hero .hd-hero {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+.hero-lead {
+  margin: 16px auto 0;
+  max-width: 31em;
+  font-size: 17px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.hero .mx-store {
+  margin-top: 22px;
+}
+
+/* The stage: a hand of cards behind the phone. The hand opens once, light
+   runs across it once, then it rests. Under a mouse a card tilts, catches the
+   light and rises out of the hand (it never passes the phone). */
+.hs {
+  --pw: min(62vw, 270px);
+  position: relative;
+  isolation: isolate;
+  height: calc(var(--pw) * 2.09 + 40px);
+  margin: calc(var(--pw) * 0.24 + 26px) auto 0;
+}
+.hs-fan {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--pw) * -0.24);
+  width: 0;
+  height: 0;
+}
+.hs-slot {
+  --cw: calc(var(--pw) * 0.72);
+  position: absolute;
+  left: calc(var(--cw) / -2);
+  top: 0;
+  z-index: calc(10 + var(--k) * 2);
+  width: var(--cw);
+  transform-origin: 50% 170%;
+  transform: translateY(calc(var(--ak) * var(--cw) * 0.04)) rotate(calc(var(--k) * 12deg));
+  transition: rotate 0.7s var(--ease);
+}
+.hs-slot .tf {
+  background: var(--tint);
+}
+.hs-lift {
+  display: block;
+  transition: translate 0.7s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hs-slot:hover .hs-lift {
+    translate: 0 calc(var(--cw) * -0.16);
+  }
+  .hs-slot:has(~ .hs-slot:hover) {
+    rotate: -2.5deg;
+  }
+  .hs-slot:hover ~ .hs-slot {
+    rotate: 2.5deg;
+  }
+}
+.hs-slot .holo-card {
+  transform-origin: 50% 170%;
+}
+.mx-motion .hs-slot .holo-card {
+  animation: fan-in 0.9s var(--ease) backwards;
+}
+@keyframes fan-in {
+  from {
+    opacity: 0;
+    rotate: calc(var(--k) * -9deg);
+    translate: 0 28px;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.mx-motion .hs-slot .holo-foil {
+  display: block;
+  animation: fan-light 1.5s ease-in-out backwards;
+  animation-delay: calc(1s + var(--n) * 0.13s);
+}
+@keyframes fan-light {
+  0% {
+    opacity: 0;
+    transform: translate(-34%, -10%);
+  }
+  35%,
+  60% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(34%, 10%);
+  }
+}
+.hs-phone-wrap {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 0;
+  width: var(--pw);
+  margin-left: calc(var(--pw) / -2);
+  perspective: 1600px;
+}
+.hs-phone {
+  --w: var(--pw);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+@media (min-width: 700px) {
+  .hero {
+    padding-top: clamp(82px, 12.4vh, 124px);
+  }
+  .hd-hero {
+    font-size: clamp(40px, min(6.1vw, 9vh), 80px);
+  }
+  .hero-kicker {
+    margin-bottom: clamp(8px, 1.4vh, 14px);
+    font-size: 16px;
+  }
+  .hero-lead {
+    max-width: 43em;
+    margin-top: clamp(12px, 2vh, 20px);
+    font-size: clamp(17px, 2.35vh, 21px);
+  }
+  .hero .mx-store {
+    margin-top: clamp(16px, 2.6vh, 26px);
+  }
+  .hs {
+    --pw: clamp(270px, 24vw, 340px);
+    margin-top: calc(var(--pw) * 0.24 + clamp(18px, 3.4vh, 40px));
+  }
+}

@@ -1,0 +1,128 @@
+/* ——— Final: a handful of cards, one question, one button ——— */
+.fin {
+  padding: 64px var(--gutter) 72px;
+  border-radius: 30px 30px 0 0 !important;
+}
+.fin-core {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+.fin-core .hd {
+  font-size: clamp(29px, 8.4vw, 64px);
+}
+.fin-core .lead {
+  margin-inline: auto;
+}
+.fin-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+/* On a phone: a small hand of cards above the question. */
+.fin-cards {
+  --cw: clamp(82px, 24vw, 104px);
+  position: relative;
+  height: calc(var(--cw) * 1.62 + 22px);
+}
+.fin-card {
+  --x: calc(var(--k) * var(--cw) * 0.62);
+  --y: calc(var(--k) * var(--k) * var(--cw) * 0.055);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--cw);
+  margin-left: calc(var(--cw) / -2);
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+}
+.fin-card img {
+  aspect-ratio: 300 / 419;
+  object-fit: cover;
+}
+.fin-card0 {
+  --k: -2;
+  --r: -14deg;
+}
+.fin-card1 {
+  --k: -1;
+  --r: -7deg;
+}
+.fin-card2 {
+  --k: 0;
+  --r: 0deg;
+}
+.fin-card3 {
+  --k: 1;
+  --r: 7deg;
+}
+.fin-card4 {
+  --k: 2;
+  --r: 14deg;
+}
+/* They slide in from the sides once, then rest. */
+.mx-motion .fin-cards[data-reveal] {
+  opacity: 1;
+  translate: none;
+}
+.mx-motion .fin-card {
+  transition:
+    transform 0.9s var(--ease),
+    opacity 0.5s var(--ease);
+}
+.mx-motion .fin-cards:not(.is-in) .fin-card {
+  opacity: 0;
+  transform: translate(calc(var(--x) * 1.6), calc(var(--y) + 24px)) rotate(calc(var(--r) * 1.6));
+}
+
+/* On a computer: laid out to the left and right of the question. */
+@media (min-width: 1240px) {
+  .fin {
+    --edge: min(50vw - 40px, 690px);
+    padding: 120px var(--gutter);
+  }
+  .fin-core {
+    max-width: min(640px, 2 * (var(--edge) - 310px));
+  }
+  .fin-cards {
+    --cw: 150px;
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .fin-card {
+    --x: 0px;
+    --y: 0px;
+    top: var(--top);
+    left: calc(50% + var(--side) - var(--cw) / 2);
+    margin: 0;
+  }
+  .fin-card0 {
+    --side: calc(100px - var(--edge));
+    --top: 13%;
+    --r: -11deg;
+  }
+  .fin-card1 {
+    --side: calc(195px - var(--edge));
+    --top: 47%;
+    --r: 6deg;
+  }
+  .fin-card2 {
+    --side: calc(var(--edge) - 205px);
+    --top: 9%;
+    --r: 8deg;
+  }
+  .fin-card3 {
+    --side: calc(var(--edge) - 95px);
+    --top: 33%;
+    --r: -5deg;
+  }
+  .fin-card4 {
+    --side: calc(var(--edge) - 210px);
+    --top: 54%;
+    --r: -9deg;
+  }
+  .mx-motion .fin-cards:not(.is-in) .fin-card {
+    transform: translateX(calc(var(--side) * 0.3)) rotate(calc(var(--r) * 1.8));
+  }
+}

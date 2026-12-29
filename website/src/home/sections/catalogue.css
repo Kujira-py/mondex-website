@@ -1,0 +1,182 @@
+/* ——— Catalogue: a wall of cards, and the sets ——— */
+.cg {
+  padding: 84px 0 56px;
+  overflow: clip;
+}
+/* The text starts on the page's text edge: the dark panel is inset by 6 px. */
+.cg .sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 20px;
+  max-width: calc(1160px + 2 * (var(--gutter) - 6px));
+  padding: 0 calc(var(--gutter) - 6px);
+}
+.cg .sec-head .lead {
+  grid-column: 1 / -1;
+}
+.mq {
+  display: grid;
+  gap: 18px;
+  margin-top: 52px;
+  rotate: -5deg;
+  scale: 1.1;
+}
+.mq-row1 {
+  transform: translateX(-12%);
+}
+.mq-track {
+  display: flex;
+  gap: 16px;
+  padding: 0 16px 0 0;
+  width: max-content;
+}
+.mq-card {
+  --lift: 0.14;
+  position: relative;
+  width: clamp(104px, 14vw, 188px);
+  flex-shrink: 0;
+}
+.mq-card img {
+  aspect-ratio: 300 / 419;
+  object-fit: cover;
+}
+/* Above its neighbours until it has fully settled back. */
+.mq-card:has(.is-tilting) {
+  z-index: 3;
+}
+.mx-motion .mq-track {
+  animation-name: mq;
+  animation-duration: 170s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+.mx-motion .mq-row1 .mq-track {
+  animation-direction: reverse;
+  animation-duration: 200s;
+}
+.mx-motion .mq.is-playing .mq-track {
+  animation-play-state: running;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* The sets: two slow rows of logos, English and Japanese. */
+.sr {
+  display: grid;
+  gap: 18px;
+  max-width: calc(1160px + 2 * (var(--gutter) - 6px));
+  margin: 48px auto 0;
+  padding: 0 calc(var(--gutter) - 6px);
+}
+.sr-row {
+  display: grid;
+  gap: 8px;
+}
+.sr-label {
+  font-size: 15px;
+}
+.sr-label b {
+  font-weight: 650;
+}
+.sr-label span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sr-view {
+  position: relative;
+  margin: 0 calc(6px - var(--gutter));
+  overflow: hidden;
+}
+/* Soft edges painted over the row (cheaper than a mask on a moving layer). */
+.sr-view::before,
+.sr-view::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 12%;
+  pointer-events: none;
+}
+.sr-view::before {
+  left: 0;
+  background: linear-gradient(90deg, #0b0a10, rgba(11, 10, 16, 0));
+}
+.sr-view::after {
+  right: 0;
+  background: linear-gradient(270deg, #0b0a10, rgba(11, 10, 16, 0));
+}
+.sr-track {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  width: max-content;
+  padding: 8px 34px 8px 0;
+}
+.sr-track img {
+  height: 28px;
+  width: auto;
+  flex-shrink: 0;
+}
+.mx-motion .sr-track {
+  animation-name: mq;
+  animation-duration: 150s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+.mx-motion .sr-ja .sr-track {
+  animation-direction: reverse;
+  animation-duration: 140s;
+}
+.mx-motion .sr.is-playing .sr-track {
+  animation-play-state: running;
+}
+
+@media (min-width: 960px) {
+  .cg {
+    padding: 110px 0 84px;
+  }
+  .cg .sec-head,
+  .sr {
+    max-width: 1160px;
+    padding: 0;
+  }
+  .cg .sec-head .lead {
+    grid-column: 1;
+  }
+  .sr {
+    gap: 16px;
+    margin-top: 92px;
+  }
+  .sr-row {
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+  }
+  .sr-label span {
+    display: block;
+  }
+  .sr-view {
+    margin: 0;
+  }
+  .sr-track {
+    gap: 52px;
+    padding-right: 52px;
+  }
+  .sr-track img {
+    height: 38px;
+  }
+}
+/* Between the phone layout and the full 1160 px: keep the gutter. */
+@media (min-width: 960px) and (max-width: 1275px) {
+  .cg .sec-head,
+  .sr {
+    max-width: none;
+    padding: 0 calc(var(--gutter) - 10px);
+  }
+}

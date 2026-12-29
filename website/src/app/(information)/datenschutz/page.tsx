@@ -1,6 +1,4 @@
-import type { Metadata } from 'next';
-export const metadata: Metadata = {
-  alternates: { canonical: '/datenschutz/' },
-  robots: { index: false, follow: true },
-};
+import { infoMetadata } from '@/lib/info-pages';
+
+export const metadata = infoMetadata('privacy', 'en');
 export { default } from '@/components/info/PrivacyPage';

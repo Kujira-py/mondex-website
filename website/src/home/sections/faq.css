@@ -1,0 +1,109 @@
+/* ——— Questions: hairlines, native <details> ——— */
+.fq-sec {
+  padding: 84px var(--gutter) 72px;
+}
+.fq-grid {
+  display: grid;
+  gap: 20px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.fq-item {
+  border-top: 1px solid rgba(23, 22, 29, 0.1);
+}
+.fq-item:last-child {
+  border-bottom: 1px solid rgba(23, 22, 29, 0.1);
+}
+.fq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 56px;
+  padding: 14px 0;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.fq-item summary::-webkit-details-marker {
+  display: none;
+}
+.fq-item h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+/* Plus turns into minus. */
+.fq-item summary > span {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  flex-shrink: 0;
+  color: var(--violet, #7554bd);
+}
+.fq-item summary > span::before,
+.fq-item summary > span::after {
+  content: '';
+  position: absolute;
+  inset: 7px 0;
+  border-radius: 1px;
+  background: currentColor;
+}
+.fq-item summary > span::after {
+  rotate: 90deg;
+}
+.fq-item[open] summary > span::after {
+  rotate: 0deg;
+}
+.fq-body {
+  min-height: 0;
+  overflow: hidden;
+}
+.fq-body p {
+  max-width: 42em;
+  margin: 0;
+  padding: 0 0 22px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--muted, #6b6676);
+}
+/* The answer opens on a grid row that grows from nothing. Browsers without
+   ::details-content open it at once. */
+.fq-item::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.fq-item[open]::details-content {
+  grid-template-rows: 1fr;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fq-item::details-content {
+    transition-property: grid-template-rows, content-visibility;
+    transition-duration: 0.4s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+  .fq-item summary > span::after {
+    transition: rotate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (forced-colors: active) {
+  .fq-item summary > span::before,
+  .fq-item summary > span::after {
+    background: ButtonText;
+  }
+}
+
+@media (min-width: 960px) {
+  .fq-sec {
+    padding: 116px var(--gutter) 104px;
+  }
+  .fq-grid {
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 736px);
+    gap: 48px;
+  }
+}

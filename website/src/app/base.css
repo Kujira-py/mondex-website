@@ -1,6 +1,6 @@
 /* Shared by every page: the typeface, a small reset and accessibility helpers.
-   Page styles live with their pages (home/home.css, globals.css and content.css
-   for the information pages), so the home page loads only what it draws. */
+   Page styles live with their pages (home/home.css; content.css for the guide,
+   contact and legal pages), so the home page loads only what it draws. */
 @font-face {
   font-family: Onest;
   /* Onest, Latin subset (OFL, public/fonts/OFL.txt), preloaded in layout.tsx. */
@@ -31,6 +31,10 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+/* A picture's sources draw nothing, but in a grid they would take a cell. */
+source {
+  display: none;
 }
 .sr-only {
   position: absolute;

@@ -18,8 +18,7 @@ import {
 
 const APPLE_REFUND = 'https://reportaproblem.apple.com/';
 const APPLE_TERMS = 'https://www.apple.com/legal/internet-services/itunes/';
-const GOOGLE_REFUND = 'https://support.google.com/googleplay/answer/2479637';
-const GOOGLE_TERMS = 'https://play.google.com/about/play-terms/';
+const ACCOUNT_SITE = 'https://app.mondextcg.com/';
 
 type TermsCopy = {
   label: string;
@@ -46,7 +45,7 @@ const copy: Record<Locale, TermsCopy> = {
     updated: 'Last updated',
     summaryTitle: 'The short version',
     summary:
-      'Collecting in MonDex is free. MonDex Plus is an optional subscription that you buy, manage and cancel in the App Store or Google Play. The Welcome Week is free and ends by itself. Prices are estimates, recognition can be wrong, and your cards, photos and notes stay yours.',
+      'Collecting in MonDex is free. You can try scanning free for 7 days in your Welcome Week, which ends by itself. After that, scanning is part of MonDex Plus, an optional subscription that you buy, manage and cancel in the App Store. Prices are estimates, recognition can be wrong, and your cards, photos and notes stay yours.',
     toc: 'On this page',
     sections: [
       {
@@ -55,15 +54,15 @@ const copy: Record<Locale, TermsCopy> = {
         body: (
           <>
             <p>
-              MonDex is an app for iPhone and Android for collecting Pokémon cards. You scan or
-              search your cards, and MonDex organises them as a Pokédex, sets, binders and lists,
-              with goals to collect towards and an estimate of what your collection is worth. This
-              website shows what the app does.
+              MonDex is an app for iPhone for collecting Pokémon cards. A version for Android is in
+              the works. You scan or search your cards, and MonDex organises them as a Pokédex, sets
+              and lists, with goals to collect towards and an estimate of what your collection is
+              worth. This website shows what the app does.
             </p>
             <p>
               MonDex is offered by <Fill>{operator.name}</Fill>, <Fill>{operator.address}</Fill>{' '}
               (“we”, “us”). These terms apply between you and us when you use the MonDex app, your
-              MonDex account or this website. Our full details are in the{' '}
+              MonDex account, this website or app.mondextcg.com. Our full details are in the{' '}
               <Local to="/impressum">Legal Notice</Local>. How we handle your data is explained in
               the <Local to="/datenschutz">Privacy Policy</Local>.
             </p>
@@ -75,10 +74,7 @@ const copy: Record<Locale, TermsCopy> = {
         title: 'Your account',
         body: (
           <>
-            <p>
-              You can try MonDex with a sample collection, without an account. To keep your own
-              collection, you create an account in one of two ways:
-            </p>
+            <p>To use MonDex, you create an account in one of two ways:</p>
             <ul>
               <li>with your email address and a password; we confirm the address with a code</li>
               <li>with Sign in with Apple or Sign in with Google</li>
@@ -101,50 +97,50 @@ const copy: Record<Locale, TermsCopy> = {
         body: (
           <>
             <p>
-              Your collection, Pokédex, sets, binders, lists and card prices are free. Adding cards
-              by hand is free too.
+              Your collection, Pokédex, sets, lists and card prices are free. Adding cards by hand
+              is free too.
             </p>
             <p>
-              MonDex Plus is an optional subscription for collectors who want more, such as scanning
-              and deeper analytics. The app shows which features are part of Plus before you buy it.
+              MonDex Plus is an optional subscription. After the Welcome Week, scanning is part of
+              it, as are more price alerts and deeper analytics. The app shows which features are
+              part of Plus before you buy it.
             </p>
             <h3>Price</h3>
             <p>
-              MonDex Plus costs €3.99 a month or €29.99 a year. Outside the euro area, the store
-              shows the price in your currency. The price the store shows before you confirm the
+              MonDex Plus costs €3.99 a month or €29.99 a year. Outside the euro area, the App Store
+              shows the price in your currency. The price the App Store shows before you confirm the
               purchase is the one that applies, including any VAT.
             </p>
-            <h3>Billing through Apple or Google</h3>
+            <h3>Billing through Apple</h3>
             <p>
-              You buy MonDex Plus in the app, through the Apple App Store or Google Play. Apple or
-              Google take the payment and handle billing under their own terms; we never see your
-              payment details. “Restore purchases” in the app links Plus to your MonDex account
-              again, for example on a new phone.
+              You buy MonDex Plus in the app, through the Apple App Store. Apple takes the payment
+              and handles billing under its own terms; we never see your payment details. “Restore
+              purchases” in the app links Plus to your MonDex account again, for example on a new
+              phone.
             </p>
             <h3>Renewal and cancelling</h3>
             <p>
               Plus renews automatically for the same period, a month or a year, until you cancel it.
-              You cancel in your App Store or Google Play account settings; the app takes you there
-              from Settings → MonDex Plus. To stop the next renewal, cancel at least 24 hours before
-              the current period ends. Cancelling takes effect at the end of the period you have
-              already paid for, and Plus stays active until then.
+              You cancel in your iPhone’s Settings under your name → Subscriptions; the app takes
+              you there from Settings → MonDex Plus. To stop the next renewal, cancel at least 24
+              hours before the current period ends. Cancelling takes effect at the end of the period
+              you have already paid for, and Plus stays active until then.
             </p>
             <p>
-              Deleting the app or your MonDex account doesn’t cancel a store subscription. Please
-              cancel it in the store as well.
+              Deleting the app or your MonDex account doesn’t cancel the subscription. Please cancel
+              it with Apple as well.
             </p>
             <h3>Refunds</h3>
             <p>
-              Because Apple or Google take the payment, they handle refunds under their own rules.
-              We can’t refund store purchases ourselves. You can ask Apple at{' '}
-              <Out href={APPLE_REFUND}>reportaproblem.apple.com</Out> or Google through{' '}
-              <Out href={GOOGLE_REFUND}>Google Play</Out>.
+              Because Apple takes the payment, Apple handles refunds under its own rules. We can’t
+              refund App Store purchases ourselves. You can ask for a refund at{' '}
+              <Out href={APPLE_REFUND}>reportaproblem.apple.com</Out>.
             </p>
             <h3>Price changes and offers</h3>
             <p>
-              If the price of Plus changes, the store tells you before it applies to you and, where
-              its rules require it, asks for your consent. Offers such as offer codes come with
-              their own conditions, shown with the offer.
+              If the price of Plus changes, Apple tells you before it applies to you and, where its
+              rules require it, asks for your consent. Offers such as offer codes come with their
+              own conditions, shown with the offer.
             </p>
           </>
         ),
@@ -159,7 +155,7 @@ const copy: Record<Locale, TermsCopy> = {
               Welcome Week.
             </p>
             <ul>
-              <li>It starts with your first scan, not when you sign up.</li>
+              <li>It starts with your first recognised scan, not when you sign up.</li>
               <li>It needs no payment details.</li>
               <li>
                 It ends by itself after 7 days. It doesn’t renew and doesn’t turn into a paid
@@ -184,10 +180,11 @@ const copy: Record<Locale, TermsCopy> = {
         body: (
           <>
             <p>
-              You can invite friends to MonDex with your personal invitation link. Once your friend
-              has really used MonDex, you both get 7 extra days of MonDex Plus. What counts as
-              really using it, for example a number of recognised scans on several days, is shown in
-              the app when you invite someone.
+              You can invite friends who are new to MonDex with your personal invitation link. You
+              find it on <Out href={ACCOUNT_SITE}>app.mondextcg.com</Out>, and invitations are
+              accepted there too, with a MonDex account. Once your friend has really used MonDex,
+              you both get 7 extra days of MonDex Plus. What counts as really using it, for example
+              a number of recognised cards on several days, is shown there with the invitation.
             </p>
             <ul>
               <li>
@@ -195,8 +192,8 @@ const copy: Record<Locale, TermsCopy> = {
                 transferred or exchanged.
               </li>
               <li>
-                Each device can receive one invitation reward, and the number of rewards per year is
-                limited. The app shows the current limit.
+                Each account can accept one invitation, and the number of rewards per year is
+                limited. You see the current limit on app.mondextcg.com.
               </li>
               <li>
                 Invitations are for real people. Inviting yourself, creating accounts to collect
@@ -219,8 +216,9 @@ const copy: Record<Locale, TermsCopy> = {
             <p>
               The market values in MonDex are estimates based on third-party market data, mainly
               TCGplayer market prices. They describe what comparable cards have recently sold for,
-              usually English, ungraded cards in near-mint condition, converted into your display
-              currency at a daily exchange rate.
+              usually ungraded cards in near-mint condition, converted into your display currency at
+              a daily exchange rate. For some cards, the app also shows the last sale on eBay and
+              prices from Cardmarket.
             </p>
             <p>
               What your own card would fetch can be quite different: its condition, language and
@@ -314,8 +312,8 @@ const copy: Record<Locale, TermsCopy> = {
             <p>
               We work hard to keep MonDex running, but we can’t promise that it will always be
               available or free of errors. Maintenance, updates, or problems at our service
-              providers, with the card catalogue, price sources, or at Apple and Google can
-              interrupt it. The catalogue can be incomplete; it holds the English printings.
+              providers, with the card catalogue, price sources, or at Apple can interrupt it. The
+              catalogue contains English and Japanese printings and may be incomplete.
             </p>
             <p>
               MonDex keeps developing, so features can change, be added or be removed. If a change
@@ -363,18 +361,20 @@ const copy: Record<Locale, TermsCopy> = {
               contract concluded online within 14 days, without giving a reason.
             </p>
             <p>
-              You buy MonDex Plus in the app through Apple or Google, so the withdrawal rules of the
-              store you bought it from apply: how you withdraw, how long you have, and when the
-              right ends early for digital content and services that you’ve asked to start straight
-              away. You’ll find them in the <Out href={APPLE_TERMS}>Apple Media Services Terms</Out>{' '}
-              and the <Out href={GOOGLE_TERMS}>Google Play Terms of Service</Out>. To withdraw or
-              ask for a refund, use <Out href={APPLE_REFUND}>reportaproblem.apple.com</Out> for the
-              App Store or the <Out href={GOOGLE_REFUND}>Google Play refund page</Out>.
+              You buy MonDex Plus in the app through Apple, so you withdraw with Apple: Apple
+              Account → purchase history → the order → withdraw from the transaction. How long you
+              have, and when the right ends early for digital content and services that you’ve asked
+              to start straight away, is explained in the{' '}
+              <Out href={APPLE_TERMS}>Apple Media Services Terms</Out>.
+            </p>
+            <p>
+              You can cancel your subscription at any time, whether or not you withdraw, in your
+              iPhone’s Settings under your name → Subscriptions.
             </p>
             <p>
               The Welcome Week and extra days from invitations are free, so there’s nothing to
-              withdraw from. If something about MonDex Plus itself isn’t right, write to us at{' '}
-              <Mail subject="MonDex Plus" /> and we’ll help.
+              withdraw from. If something doesn’t work or MonDex Plus itself isn’t right, write to
+              us at <Mail subject="MonDex Plus" /> and we’ll help.
             </p>
           </>
         ),
@@ -394,8 +394,8 @@ const copy: Record<Locale, TermsCopy> = {
               </li>
             </ul>
             <p>
-              Deleting your account doesn’t cancel a MonDex Plus subscription. Cancel it in the App
-              Store or Google Play first; any refund is up to Apple or Google.
+              Deleting your account doesn’t cancel a MonDex Plus subscription. Cancel it with Apple
+              first; any refund is up to Apple.
             </p>
             <p>
               We can close an account for an important reason, such as serious or repeated misuse
@@ -415,8 +415,9 @@ const copy: Record<Locale, TermsCopy> = {
           <>
             <p>{trademark.en}</p>
             <p>
-              Card data is provided by <Out href="https://pokemontcg.io/">pokemontcg.io</Out>.
-              Market prices are based on TCGplayer market data.
+              Card data comes from <Out href="https://pokemontcg.io/">pokemontcg.io</Out>,{' '}
+              <Out href="https://tcgdex.dev/">TCGdex</Out> and TCGplayer. Market prices are based on
+              TCGplayer market data.
             </p>
           </>
         ),
@@ -427,10 +428,10 @@ const copy: Record<Locale, TermsCopy> = {
         body: (
           <p>
             We may update these terms when MonDex, the law or our service providers change. We’ll
-            update the date at the top of this page and tell you about changes that matter in the
-            app before they take effect. Where the law requires your agreement to a change, we’ll
-            ask for it. If you don’t agree with a change, you can stop using MonDex, cancel Plus and
-            delete your account.
+            update the date at the top of this page and tell you about changes that matter, in the
+            app or by email, before they take effect. Where the law requires your agreement to a
+            change, we’ll ask for it. If you don’t agree with a change, you can stop using MonDex,
+            cancel Plus and delete your account.
           </p>
         ),
       },
@@ -462,10 +463,10 @@ const copy: Record<Locale, TermsCopy> = {
         <Mail subject="Nutzungsbedingungen" />.
       </>
     ),
-    updated: 'Zuletzt aktualisiert',
+    updated: 'Zuletzt geändert',
     summaryTitle: 'Kurz gesagt',
     summary:
-      'Sammeln ist in MonDex kostenlos. MonDex Plus ist ein freiwilliges Abo, das du im App Store oder bei Google Play abschließt, verwaltest und kündigst. Die Welcome Week ist kostenlos und endet von selbst. Preise sind Schätzungen, die Erkennung kann sich irren, und deine Karten, Fotos und Notizen bleiben deine.',
+      'Sammeln ist in MonDex kostenlos. Scannen kannst du in deiner Welcome Week 7 Tage lang kostenlos ausprobieren; sie endet von selbst. Danach gehört das Scannen zu MonDex Plus, einem freiwilligen Abo, das du im App Store abschließt, verwaltest und kündigst. Preise sind Schätzungen, die Erkennung kann sich irren, und deine Karten, Fotos und Notizen bleiben deine.',
     toc: 'Auf dieser Seite',
     sections: [
       {
@@ -474,18 +475,18 @@ const copy: Record<Locale, TermsCopy> = {
         body: (
           <>
             <p>
-              MonDex ist eine App für iPhone und Android, mit der du Pokémon-Karten sammelst. Du
-              scannst oder suchst deine Karten, und MonDex ordnet sie in Pokédex, Sets, Binder und
-              Listen, mit Sammelzielen und einer Schätzung, was deine Sammlung wert ist. Diese
-              Website zeigt, was die App kann.
+              MonDex ist eine App fürs iPhone, mit der du Pokémon-Karten sammelst. Eine Version für
+              Android ist in Arbeit. Du scannst oder suchst deine Karten, und MonDex ordnet sie in
+              Pokédex, Sets und Listen, mit Sammelzielen und einer Schätzung, was deine Sammlung
+              wert ist. Diese Website zeigt, was die App kann.
             </p>
             <p>
               MonDex wird angeboten von <Fill>{operator.name}</Fill>,{' '}
               <Fill>{operator.address}</Fill> („wir“, „uns“). Diese Bedingungen gelten zwischen dir
-              und uns, wenn du die MonDex-App, dein MonDex-Konto oder diese Website nutzt. Alle
-              Angaben zu uns findest du im <Local to="/impressum">Impressum</Local>. Wie wir mit
-              deinen Daten umgehen, erklärt die{' '}
-              <Local to="/datenschutz">Datenschutzerklärung</Local>.
+              und uns, wenn du die MonDex-App, dein MonDex-Konto, diese Website oder
+              app.mondextcg.com nutzt. Alle Angaben zu uns findest du im{' '}
+              <Local to="/impressum">Impressum</Local>. Wie wir mit deinen Daten umgehen, erklärt
+              die <Local to="/datenschutz">Datenschutzerklärung</Local>.
             </p>
           </>
         ),
@@ -495,10 +496,7 @@ const copy: Record<Locale, TermsCopy> = {
         title: 'Dein Konto',
         body: (
           <>
-            <p>
-              Du kannst MonDex mit einer Beispielsammlung ohne Konto ausprobieren. Für deine eigene
-              Sammlung legst du ein Konto an, auf eine von zwei Arten:
-            </p>
+            <p>Um MonDex zu nutzen, legst du ein Konto an, auf eine von zwei Arten:</p>
             <ul>
               <li>
                 mit deiner E-Mail-Adresse und einem Passwort; die Adresse bestätigen wir mit einem
@@ -524,52 +522,51 @@ const copy: Record<Locale, TermsCopy> = {
         body: (
           <>
             <p>
-              Deine Sammlung, dein Pokédex, Sets, Binder, Listen und Kartenpreise sind kostenlos.
-              Karten von Hand hinzuzufügen ist ebenfalls kostenlos.
+              Deine Sammlung, dein Pokédex, Sets, Listen und Kartenpreise sind kostenlos. Karten von
+              Hand hinzuzufügen ist ebenfalls kostenlos.
             </p>
             <p>
-              MonDex Plus ist ein freiwilliges Abo für alle, die mehr wollen, etwa Scannen und
-              tiefere Analysen. Welche Funktionen zu Plus gehören, zeigt dir die App, bevor du
-              kaufst.
+              MonDex Plus ist ein freiwilliges Abo. Nach der Welcome Week gehört das Scannen dazu,
+              außerdem mehr Preisalarme und tiefere Analysen. Welche Funktionen zu Plus gehören,
+              zeigt dir die App, bevor du kaufst.
             </p>
             <h3>Preis</h3>
             <p>
-              MonDex Plus kostet 3,99 € im Monat oder 29,99 € im Jahr. Außerhalb des Euroraums zeigt
-              dir der Store den Preis in deiner Währung. Es gilt der Preis, den der Store vor dem
-              Kauf anzeigt, einschließlich einer etwaigen Umsatzsteuer.
+              MonDex Plus kostet 3,99 € im Monat oder 29,99 € im Jahr. Außerhalb des Euroraums zeigt
+              dir der App Store den Preis in deiner Währung. Es gilt der Preis, den der App Store
+              vor dem Kauf anzeigt, einschließlich einer etwaigen Umsatzsteuer.
             </p>
-            <h3>Bezahlung über Apple oder Google</h3>
+            <h3>Bezahlung über Apple</h3>
             <p>
-              Du kaufst MonDex Plus in der App, über den Apple App Store oder Google Play. Apple
-              bzw. Google wickeln die Zahlung und Abrechnung nach ihren eigenen Bedingungen ab;
-              deine Zahlungsdaten sehen wir nie. Mit „Käufe wiederherstellen“ verknüpfst du Plus
-              wieder mit deinem MonDex-Konto, etwa auf einem neuen Handy.
+              Du kaufst MonDex Plus in der App, über den Apple App Store. Apple wickelt die Zahlung
+              und Abrechnung nach eigenen Bedingungen ab; deine Zahlungsdaten sehen wir nie. Mit
+              „Käufe wiederherstellen“ verknüpfst du Plus wieder mit deinem MonDex-Konto, etwa auf
+              einem neuen Handy.
             </p>
             <h3>Verlängerung und Kündigung</h3>
             <p>
               Plus verlängert sich automatisch um denselben Zeitraum, einen Monat oder ein Jahr, bis
-              du kündigst. Du kündigst in den Einstellungen deines App-Store- oder
-              Google-Play-Kontos; die App führt dich über Einstellungen → MonDex Plus dorthin. Damit
-              sich dein Abo nicht erneut verlängert, kündige spätestens 24 Stunden vor Ende des
-              laufenden Zeitraums. Die Kündigung wirkt zum Ende des bereits bezahlten Zeitraums; bis
-              dahin bleibt Plus aktiv.
+              du kündigst. Du kündigst in den Einstellungen deines iPhones unter deinem Namen →
+              Abonnements; die App führt dich über Einstellungen → MonDex Plus dorthin. Damit sich
+              dein Abo nicht erneut verlängert, kündige spätestens 24 Stunden vor Ende des laufenden
+              Zeitraums. Die Kündigung wirkt zum Ende des bereits bezahlten Zeitraums; bis dahin
+              bleibt Plus aktiv.
             </p>
             <p>
-              Wenn du die App oder dein MonDex-Konto löschst, wird ein Store-Abo nicht gekündigt.
-              Bitte kündige es zusätzlich im Store.
+              Wenn du die App oder dein MonDex-Konto löschst, wird das Abo nicht gekündigt. Bitte
+              kündige es zusätzlich bei Apple.
             </p>
             <h3>Erstattungen</h3>
             <p>
-              Da Apple bzw. Google die Zahlung abwickeln, entscheiden sie nach ihren eigenen Regeln
-              über Erstattungen. Store-Käufe können wir nicht selbst erstatten. Du kannst eine
-              Erstattung bei Apple unter <Out href={APPLE_REFUND}>reportaproblem.apple.com</Out>{' '}
-              oder bei <Out href={GOOGLE_REFUND}>Google Play</Out> beantragen.
+              Da Apple die Zahlung abwickelt, entscheidet Apple nach eigenen Regeln über
+              Erstattungen. Käufe im App Store können wir nicht selbst erstatten. Du kannst eine
+              Erstattung unter <Out href={APPLE_REFUND}>reportaproblem.apple.com</Out> beantragen.
             </p>
             <h3>Preisänderungen und Angebote</h3>
             <p>
-              Ändert sich der Preis von Plus, informiert dich der Store, bevor er für dich gilt, und
-              fragt nach deiner Zustimmung, wo seine Regeln das vorsehen. Angebote wie Angebotscodes
-              haben eigene Bedingungen, die beim Angebot stehen.
+              Ändert sich der Preis von Plus, informiert dich Apple, bevor er für dich gilt, und
+              fragt nach deiner Zustimmung, wo Apples Regeln das vorsehen. Angebote wie
+              Angebotscodes haben eigene Bedingungen, die beim Angebot stehen.
             </p>
           </>
         ),
@@ -584,7 +581,7 @@ const copy: Record<Locale, TermsCopy> = {
               kostenlos ausprobieren. Wir nennen das die Welcome Week.
             </p>
             <ul>
-              <li>Sie beginnt mit deinem ersten Scan, nicht mit der Registrierung.</li>
+              <li>Sie beginnt mit deinem ersten erkannten Scan, nicht mit der Registrierung.</li>
               <li>Du brauchst keine Zahlungsdaten.</li>
               <li>
                 Sie endet nach 7 Tagen von selbst. Sie verlängert sich nicht und wird nicht zu einem
@@ -609,11 +606,13 @@ const copy: Record<Locale, TermsCopy> = {
         body: (
           <>
             <p>
-              Du kannst Freundinnen und Freunde mit deinem persönlichen Einladungslink zu MonDex
-              einladen. Sobald die eingeladene Person MonDex wirklich nutzt, bekommt ihr beide 7
-              zusätzliche Tage MonDex Plus. Was als wirkliche Nutzung zählt, zum Beispiel eine
-              Anzahl erkannter Scans an mehreren Tagen, zeigt dir die App, wenn du jemanden
-              einlädst.
+              Du kannst Freundinnen und Freunde, die neu bei MonDex sind, mit deinem persönlichen
+              Einladungslink einladen. Du findest ihn auf{' '}
+              <Out href={ACCOUNT_SITE}>app.mondextcg.com</Out>, und dort werden Einladungen auch
+              angenommen, mit einem MonDex-Konto. Sobald die eingeladene Person MonDex wirklich
+              nutzt, bekommt ihr beide 7 zusätzliche Tage MonDex Plus. Was als wirkliche Nutzung
+              zählt, zum Beispiel eine Anzahl erkannter Karten an mehreren Tagen, steht dort bei der
+              Einladung.
             </p>
             <ul>
               <li>
@@ -621,8 +620,8 @@ const copy: Record<Locale, TermsCopy> = {
                 und lassen sich nicht übertragen oder eintauschen.
               </li>
               <li>
-                Jedes Gerät kann eine Einladungsprämie erhalten, und die Zahl der Prämien pro Jahr
-                ist begrenzt. Die aktuelle Grenze zeigt dir die App.
+                Jedes Konto kann eine Einladung annehmen, und die Zahl der Prämien pro Jahr ist
+                begrenzt. Die aktuelle Grenze siehst du auf app.mondextcg.com.
               </li>
               <li>
                 Einladungen sind für echte Menschen. Dich selbst einzuladen, Konten nur für Prämien
@@ -645,8 +644,9 @@ const copy: Record<Locale, TermsCopy> = {
             <p>
               Die Marktwerte in MonDex sind Schätzungen auf Grundlage von Marktdaten Dritter, vor
               allem der Marktpreise von TCGplayer. Sie beschreiben, wofür vergleichbare Karten
-              zuletzt verkauft wurden, meist englische, ungegradete Karten im Zustand Near Mint, und
-              werden zu einem täglichen Wechselkurs in deine Anzeigewährung umgerechnet.
+              zuletzt verkauft wurden, meist ungegradete Karten im Zustand Near Mint, und werden zu
+              einem täglichen Wechselkurs in deine Anzeigewährung umgerechnet. Bei manchen Karten
+              zeigt die App außerdem den letzten Verkauf bei eBay und Preise von Cardmarket.
             </p>
             <p>
               Was deine eigene Karte einbringen würde, kann deutlich abweichen: Zustand, Sprache und
@@ -744,9 +744,9 @@ const copy: Record<Locale, TermsCopy> = {
             <p>
               Wir geben uns viel Mühe, dass MonDex läuft, können aber nicht versprechen, dass es
               immer verfügbar und fehlerfrei ist. Wartung, Updates oder Probleme bei unseren
-              Dienstleistern, beim Kartenkatalog, bei Preisquellen oder bei Apple und Google können
-              es unterbrechen. Der Katalog kann unvollständig sein; er enthält die englischen
-              Drucke.
+              Dienstleistern, beim Kartenkatalog, bei Preisquellen oder bei Apple können es
+              unterbrechen. Der Katalog enthält englische und japanische Drucke und kann
+              unvollständig sein.
             </p>
             <p>
               MonDex entwickelt sich weiter, deshalb können Funktionen sich ändern, hinzukommen oder
@@ -797,20 +797,20 @@ const copy: Record<Locale, TermsCopy> = {
               Gründen widerrufen.
             </p>
             <p>
-              MonDex Plus kaufst du in der App über Apple oder Google. Deshalb gelten die
-              Widerrufsregeln des Stores, in dem du gekauft hast: wie du widerrufst, wie lange du
-              Zeit hast und wann das Widerrufsrecht bei digitalen Inhalten und Diensten vorzeitig
-              erlischt, die auf deinen Wunsch sofort beginnen. Du findest sie in den{' '}
-              <Out href={APPLE_TERMS}>Bedingungen für Apple-Medienservices</Out> und in den{' '}
-              <Out href={GOOGLE_TERMS}>Nutzungsbedingungen von Google Play</Out>. Für einen Widerruf
-              oder eine Erstattung nutzt du <Out href={APPLE_REFUND}>reportaproblem.apple.com</Out>{' '}
-              für den App Store oder die{' '}
-              <Out href={GOOGLE_REFUND}>Erstattungsseite von Google Play</Out>.
+              MonDex Plus kaufst du in der App über Apple. Deshalb widerrufst du bei Apple: Apple
+              Account → Kaufhistorie → Bestellung → „Transaktion widerrufen“. Wie lange du Zeit hast
+              und wann das Widerrufsrecht bei digitalen Inhalten und Diensten vorzeitig erlischt,
+              die auf deinen Wunsch sofort beginnen, steht in den{' '}
+              <Out href={APPLE_TERMS}>Bedingungen für Apple-Medienservices</Out>.
+            </p>
+            <p>
+              Kündigen kannst du dein Abo jederzeit, unabhängig vom Widerruf: in den Einstellungen
+              deines iPhones unter deinem Namen → Abonnements.
             </p>
             <p>
               Die Welcome Week und zusätzliche Tage aus Einladungen sind kostenlos, da gibt es
-              nichts zu widerrufen. Wenn mit MonDex Plus selbst etwas nicht stimmt, schreib uns an{' '}
-              <Mail subject="MonDex Plus" />, und wir helfen dir.
+              nichts zu widerrufen. Klappt etwas nicht oder stimmt mit MonDex Plus selbst etwas
+              nicht, schreib uns an <Mail subject="MonDex Plus" />, und wir helfen dir.
             </p>
           </>
         ),
@@ -832,8 +832,8 @@ const copy: Record<Locale, TermsCopy> = {
               </li>
             </ul>
             <p>
-              Das Löschen deines Kontos kündigt kein MonDex-Plus-Abo. Kündige es vorher im App Store
-              oder bei Google Play; über eine Erstattung entscheiden Apple bzw. Google.
+              Das Löschen deines Kontos kündigt kein MonDex-Plus-Abo. Kündige es vorher bei Apple;
+              über eine Erstattung entscheidet Apple.
             </p>
             <p>
               Aus wichtigem Grund, etwa bei ernsthaftem oder wiederholtem Missbrauch (siehe{' '}
@@ -852,8 +852,9 @@ const copy: Record<Locale, TermsCopy> = {
           <>
             <p>{trademark.de}</p>
             <p>
-              Die Kartendaten stammen von <Out href="https://pokemontcg.io/">pokemontcg.io</Out>.
-              Die Marktpreise beruhen auf Marktdaten von TCGplayer.
+              Die Kartendaten stammen von <Out href="https://pokemontcg.io/">pokemontcg.io</Out>,{' '}
+              <Out href="https://tcgdex.dev/">TCGdex</Out> und TCGplayer. Die Marktpreise beruhen
+              auf Marktdaten von TCGplayer.
             </p>
           </>
         ),
@@ -865,9 +866,9 @@ const copy: Record<Locale, TermsCopy> = {
           <p>
             Wir können diese Bedingungen anpassen, wenn sich MonDex, die Rechtslage oder unsere
             Dienstleister ändern. Dann aktualisieren wir das Datum oben auf dieser Seite und sagen
-            dir wichtige Änderungen in der App, bevor sie gelten. Wo das Gesetz deine Zustimmung zu
-            einer Änderung verlangt, fragen wir dich. Bist du mit einer Änderung nicht
-            einverstanden, kannst du aufhören, MonDex zu nutzen, Plus kündigen und dein Konto
+            dir wichtige Änderungen in der App oder per E-Mail, bevor sie gelten. Wo das Gesetz
+            deine Zustimmung zu einer Änderung verlangt, fragen wir dich. Bist du mit einer Änderung
+            nicht einverstanden, kannst du aufhören, MonDex zu nutzen, Plus kündigen und dein Konto
             löschen.
           </p>
         ),

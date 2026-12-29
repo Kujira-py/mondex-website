@@ -1,0 +1,109 @@
+/* The email field Android visitors get instead of the App Store badge. */
+.android-list-else {
+  display: contents;
+}
+.android-list {
+  display: none;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+html.is-android .android-list-else {
+  display: none;
+}
+html.is-android .android-list {
+  display: block;
+}
+.android-list p {
+  margin: 0;
+}
+.android-list-ask,
+.android-list-done {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.android-list-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.android-list-row input,
+.android-list-row button {
+  min-height: 48px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+}
+.android-list-row input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 0 14px;
+  border: 1px solid rgba(23, 22, 29, 0.22);
+  background: #fff;
+  color: #17161d;
+}
+.android-list-row input[aria-invalid] {
+  border-color: #b3261e;
+}
+.android-list-row button {
+  flex: 1 0 auto;
+  padding: 0 22px;
+  border: 0;
+  background: #7554bd;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.android-list-row button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.android-list-row input:focus-visible,
+.android-list-row button:focus-visible {
+  outline: 2px solid #7554bd;
+  outline-offset: 2px;
+}
+.android-list-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.android-list-problem {
+  color: #a5231c;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.android-list-problem:not(:empty) {
+  margin-top: 10px;
+}
+.android-list .android-list-note {
+  margin-top: 10px;
+  color: var(--muted, #6b6676);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.android-list-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  /* A finger-sized target without moving the line. */
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
+}
+.android-list.is-dark .android-list-note {
+  color: rgba(255, 255, 255, 0.66);
+}
+.android-list.is-dark .android-list-problem {
+  color: #ffb4ab;
+}
+.android-list.is-dark .android-list-row input:focus-visible,
+.android-list.is-dark .android-list-row button:focus-visible {
+  outline-color: #b19af9;
+}

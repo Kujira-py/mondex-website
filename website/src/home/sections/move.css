@@ -1,0 +1,210 @@
+/* ——— Bring your collection with you ——— */
+.mv {
+  padding: 84px var(--gutter) 0;
+}
+.mv-top,
+.mv-row {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.mv .lead {
+  text-wrap: balance;
+}
+.mv-top {
+  display: grid;
+  gap: 28px;
+  border-bottom: 1px solid rgba(23, 22, 29, 0.1);
+}
+/* Three lines and hairlines, no tiles. */
+.mv-formats {
+  max-width: 30em;
+  margin-top: 22px;
+}
+.mv-formats li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(23, 22, 29, 0.1);
+  font-weight: 600;
+}
+.mv-formats span {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+}
+/* The phone stands behind the line that opens the next row. */
+.mv-stage {
+  height: 316px;
+  clip-path: inset(0 -4px);
+}
+.mv-phone {
+  --w: 278px;
+  margin: 0 auto;
+}
+.mv-phone .ip-band {
+  box-shadow:
+    inset 0 0 0 calc(var(--w) * 0.0035) rgba(255, 255, 255, 0.45),
+    inset 0 0 0 calc(var(--w) * 0.008) rgba(0, 0, 0, 0.35);
+}
+.mv-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.mv-row {
+  display: grid;
+  gap: 20px;
+  padding: 30px 0;
+}
+.mv-row + .mv-row {
+  border-top: 1px solid rgba(23, 22, 29, 0.1);
+}
+.mv-row h3 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.mv-row h3 + p {
+  margin-top: 8px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+/* On a phone the two cards lie on each other, both name bars in sight. */
+.mv-row.is-twins {
+  --cw: clamp(86px, 27.6vw, 108px);
+  grid-template-columns: minmax(0, 1fr) calc(var(--cw) * 1.52);
+  align-items: center;
+}
+.mv-twins {
+  position: relative;
+  height: calc(var(--cw) * 1.73);
+}
+.mv-twins li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cw);
+}
+.mv-twins li + li {
+  top: calc(var(--cw) / 3);
+  left: calc(var(--cw) * 0.52);
+}
+.mv-twins img {
+  aspect-ratio: 460 / 642;
+  object-fit: cover;
+}
+.mv-twins p {
+  display: none;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.mv-twins b {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+.mv-twins p span {
+  display: block;
+}
+/* The widgets at their size on a Home Screen; the wide one needs more room. */
+.mv-widgets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  max-width: 364px;
+}
+.mv-widgets img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 1px rgba(23, 22, 29, 0.05),
+    0 14px 30px -20px rgba(30, 18, 70, 0.4);
+}
+.mv-widgets .mv-w-cards {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .mv-widgets {
+    grid-template-columns: 170fr 170fr 364fr;
+    gap: 16px;
+    max-width: none;
+  }
+  .mv-widgets .mv-w-cards {
+    display: block;
+  }
+}
+@media (min-width: 960px) {
+  .mv {
+    padding-top: 110px;
+  }
+  .mv-top {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 60px;
+  }
+  .mv-copy {
+    padding-bottom: 56px;
+    align-self: center;
+  }
+  .mv-stage {
+    align-self: end;
+    height: 490px;
+  }
+  .mv-phone {
+    --w: 330px;
+    margin-right: 4px;
+  }
+  .mv-row,
+  .mv-row.is-twins {
+    grid-template-columns: minmax(0, 1fr) 736px;
+    align-items: center;
+    gap: 48px;
+    padding: 44px 0;
+  }
+  .mv-row h3 {
+    font-size: 26px;
+  }
+  .mv-twins {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    height: auto;
+  }
+  .mv-twins li {
+    position: static;
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: end;
+    gap: 20px;
+    width: auto;
+  }
+  .mv-twins p {
+    display: block;
+    margin: 0 0 4px;
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .mv-row,
+  .mv-row.is-twins {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+    gap: 36px;
+  }
+  .mv-twins li {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .mv-widgets img {
+    border-radius: 18px;
+  }
+}

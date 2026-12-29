@@ -1,0 +1,180 @@
+/* ——— Scanning: the promise, and a phone that keeps it by itself ——— */
+.ss {
+  --line: rgba(23, 22, 29, 0.13);
+  padding: 80px var(--gutter) 72px;
+  overflow: clip;
+}
+/* On a phone the scene comes right after the promise, the details after it. */
+.sc {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.sc-copy {
+  display: contents;
+}
+.sc-stage {
+  order: 1;
+}
+.sc-time {
+  order: 2;
+}
+.sc-points {
+  order: 3;
+}
+.sc-time {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 40px;
+}
+.sc-time strong {
+  flex-shrink: 0;
+  font-size: clamp(56px, 16vw, 76px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sc-time span {
+  max-width: 17em;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.sc-points {
+  margin-top: 28px;
+}
+.sc-points li {
+  display: grid;
+  grid-template-columns: 6.6em minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.sc-points li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.sc-points b {
+  font-weight: 600;
+}
+.sc-points span {
+  color: var(--muted);
+}
+
+/* The scene: the phone, and beside it a pocket for each card it recognises. */
+.sc-stage {
+  --pw: min(62vw, 300px);
+  position: relative;
+  margin-top: 36px;
+}
+.sc-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+.sc-phone {
+  --w: var(--pw);
+}
+/* Beside the phone's lower corner, never on it. */
+.sc-stage .pause {
+  position: absolute;
+  left: calc(50% + var(--pw) / 2 + 8px);
+  top: calc(var(--pw) * 2.086 - 56px);
+}
+.sc-found {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+.sc-slot {
+  position: relative;
+  display: block;
+}
+.sc-slot::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 460 / 642;
+  border-radius: 4.8% / 3.4%;
+  background: rgba(117, 84, 189, 0.07);
+}
+.sc-card {
+  position: relative;
+  display: grid;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.sc-card .card-art {
+  display: block;
+  margin-bottom: 8px;
+  border-radius: 4.8% / 3.4%;
+  overflow: hidden;
+  box-shadow: 0 12px 22px -12px rgba(40, 20, 90, 0.5);
+}
+.sc-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sc-card b {
+  font-weight: 600;
+}
+.sc-card > span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 620px) {
+  .sc-scene {
+    flex-direction: row;
+    justify-content: center;
+    gap: 40px;
+  }
+  .sc-found {
+    grid-template-columns: 1fr;
+    width: calc(var(--pw) * 0.375);
+    gap: 14px;
+  }
+  .sc-stage .pause {
+    left: calc(50% - var(--pw) * 0.6875 - 20px - 60px);
+  }
+}
+@media (min-width: 960px) {
+  .ss {
+    padding: 112px var(--gutter);
+  }
+  .sc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(76px, 8vw, 110px);
+  }
+  .sc-copy {
+    display: block;
+  }
+  .sc .hd {
+    font-size: clamp(42px, 4.6vw, 64px);
+  }
+  .sc-stage {
+    --pw: clamp(270px, 24vw, 316px);
+    margin-top: 0;
+  }
+  .sc-time {
+    margin-top: 34px;
+  }
+  .sc-points {
+    margin-top: 30px;
+  }
+  .sc-stage .pause {
+    left: -60px;
+  }
+}
